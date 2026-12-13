@@ -338,9 +338,11 @@ def plot_height(data: pd.DataFrame):
             ax.plot(rows["t_centre_fs"], rows["mean_height_ang"], color=color, label=site_label(site))
         ax.set_title(f"{temperature:g} K", fontsize=9.5)
         ax.set_xlabel("Time from the start of the AIMD (fs)")
+        # Each panel stands alone: its own y tick labels, y label and legend.
+        ax.tick_params(labelleft=True)
+        ax.set_ylabel("C height above the top plane (Å)")
+        ax.legend(loc="lower left")  # the lower-left corner holds no curve or band at either temperature
         panel_letter(ax, letter)
-    axes[0][0].set_ylabel("C height above the top plane (Å)")
-    axes[0][-1].legend(loc="upper right")
     return fig
 
 
