@@ -1,10 +1,25 @@
 # CO₂ adsorption on ZnO and site memory
 
-This project studies how long the initial CO₂ adsorption site on ZnO (10-10) remains identifiable during molecular dynamics. Classical support vector machines and quantum-kernel SVMs classify the starting site from trajectory geometry. Selected quantum kernels were also measured on IBM Quantum hardware.
+Code, data and results for the study *Exploring CO₂ Adsorption Sites on ZnO: From Atomistic Simulations to Classical and Quantum Machine Learning*.
+
+![Relaxed top-metal, top-oxygen and bridge configurations of CO₂ on ZnO(10-10)](results/analyses/zno_ic_final_paper_v2/paper/fig01_adsorption_structures_contact.png)
+
+The study asks whether three starting configurations of CO₂ on ZnO(10-10), top metal, top oxygen and bridge, are physically distinct, and how long the starting configuration remains identifiable at finite temperature.
+
+- **Atomistic simulations.** DFT with and without the D3(BJ) dispersion correction, TDDFT, CO₂ reduction free energies, NEB, and AIMD at 100 and 300 K (six seeds per site).
+- **Site memory.** In consecutive 40 fs windows of the AIMD, classifiers recover the starting configuration from the CO₂–surface geometry. The site memory is the time over which this stays significantly above random guessing (leave-one-seed-out validation, within-seed permutation tests).
+- **Classical and quantum kernels.** An RBF SVM is compared with quantum-kernel SVMs (ZZ feature map) in ideal simulation and on the IBM Quantum `ibm_marrakesh` processor.
+
+## Main results
+
+- The three configurations are nearly linear and physisorbed. Their adsorption energies differ by less than 0.07 eV with PBE and with PBE-D3(BJ), and no migration barrier was resolved along the NEB paths examined.
+- The classical SVM recovers the starting configuration for 320 fs at 300 K and for at least 1 ps at 100 K.
+- The standard quantum-kernel SVM loses the site information earlier; widening the kernel or changing the entanglement extends its memory.
+- In 25 hardware runs, the hardware and ideal quantum-kernel SVMs differ by at most two correct classifications out of 18 trajectories. The results show no quantum advantage for this task.
 
 ## Quick start
 
-Use Python 3.10 or newer to analyze the saved data. GPAW is only needed to rerun the simulations.
+Python 3.10 or newer is enough to analyze the saved data. GPAW is only needed to rerun the simulations.
 
 ```bash
 python3 -m venv .venv
@@ -17,28 +32,42 @@ python -m scripts.workflows.run_analysis paper \
   --run-id zno_paper_reproduction
 ```
 
-Choose a new run ID to repeat the analysis. The paper workflow writes its figures and tables to `results/analyses/zno_paper_reproduction/paper/`. The AIMD post-processor also refreshes the per-frame descriptor CSVs in the selected simulation run.
+`zno_ic_final` is the reference simulation run of the manuscript. Choose a new run ID to repeat the analysis; the paper workflow writes its figures and tables to `results/analyses/zno_paper_reproduction/paper/`.
 
-## Study outputs
+## Saved results
 
-- [Site-memory curves, features and kernels](results/analyses/site_memory/) for the 100 K and 300 K simulations.
-- [IBM results at 100 K](results/analyses/site_memory/ibm_summary_100k/ibm_summary.csv) and [300 K](results/analyses/site_memory/ibm_summary_300k/ibm_summary.csv), covering 25 hardware evaluations.
-- [Site-memory figures and tables](results/analyses/site_memory/paper/) and [atomistic figures](results/analyses/zno_ic_final_paper_v2/paper/).
-
-The saved runs include the inputs used for analysis. GPAW checkpoints and verbose calculator logs are omitted. Superseded runs are available in Git history.
-
-## Workflows and notebooks
-
-| Task | Entry point |
+| Output | Location |
 | --- | --- |
-| Rerun DFT, TDDFT, CO₂ reduction, AIMD or NEB | [Simulation setup and commands](docs/simulations.md) |
-| Rebuild datasets | [Dataset workflow](docs/datasets.md) |
+| Simulation runs (DFT, TDDFT, CO₂ reduction, NEB, AIMD) | [results/simulations/](results/simulations/README.md) |
+| Site-memory features, predictions and per-window statistics | [results/analyses/site_memory/](results/analyses/site_memory/) |
+| IBM hardware results at 100 K and 300 K | [100 K](results/analyses/site_memory/ibm_summary_100k/ibm_summary.csv), [300 K](results/analyses/site_memory/ibm_summary_300k/ibm_summary.csv) |
+| Manuscript figures and tables | [site memory](results/analyses/site_memory/paper/), [atomistic](results/analyses/zno_ic_final_paper_v2/paper/) |
+
+GPAW checkpoints and verbose calculator logs are not stored. Superseded runs are available in the Git history.
+
+## Repository layout
+
+| Path | Content |
+| --- | --- |
+| `bin/` | Shell launchers for each stage (`run_simulations.sh`, `run_analysis.sh`, `run_datasets.sh`, `run_models.sh`, `run_all.sh`) |
+| `scripts/` | Python modules behind the launchers |
+| `configs/` | YAML configurations of each stage |
+| `environments/` | Conda environments and the extra pip requirements |
+| `notebooks/` | Notebooks that call the same modules |
+| `data/`, `results/` | Starting geometries, datasets and saved runs |
+| `docs/` | Documentation of each workflow |
+| `tests/` | Test suite |
+
+| Task | Documentation |
+| --- | --- |
+| Rerun DFT, TDDFT, CO₂ reduction, AIMD or NEB | [Simulations](docs/simulations.md) |
 | Run site-memory models or replay saved IBM kernels | [Site-memory and IBM workflows](docs/analysis.md#site-memory-time-resolved-site-identification) |
-| Run the same Python modules in Jupyter | [Notebooks](notebooks/README.md) |
+| Rebuild datasets | [Datasets](docs/datasets.md) |
+| Run the modules in Jupyter | [Notebooks](notebooks/README.md) |
 | Configure GPAW/MPI or Qiskit | [Environments](environments/README.md) |
 
 > [!NOTE]
-> IBM submission is opt-in and uses QPU time. Replay the published kernels to test the hardware analysis without an IBM account.
+> IBM submission is opt-in and uses QPU time. Replay the saved kernels to test the hardware analysis without an IBM account.
 
 ## Tests
 
@@ -47,4 +76,6 @@ python -m pip install -r environments/requirements-dev.txt
 python -m pytest tests -q
 ```
 
-See the [documentation index](docs/README.md) for the grouped model workflow, figure generation and the repository layout.
+## Citation
+
+The manuscript is in preparation. Until it is published, cite this repository.
