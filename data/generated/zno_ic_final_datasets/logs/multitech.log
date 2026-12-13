@@ -1,0 +1,54 @@
+[2026-11-06T19:19:22+00:00] /home/bpdtec/miniconda3/envs/gpaw-dft/bin/python -m scripts.datasets.prepare_multitech_dataset --results-dir /home/bpdtec/Documents/QML_ZnO/results/simulations/zno_ic_final --output-dir /home/bpdtec/Documents/QML_ZnO/data/generated/zno_ic_final_datasets/multitech --targets summary md_windows --md-windows-per-site 10 --block-tau-factor 2.0 --min-block-length-fs 0.0 --equilibration-fs 0.0
+
+Saved: /home/bpdtec/Documents/QML_ZnO/data/generated/zno_ic_final_datasets/multitech/multitech_selected_features_dataset.csv
+Samples: 3
+Columns: 29
+Features: 15
+Labels: 2
+Groups (independent trajectories or calculations): 3
+label_site
+bridge        1
+top_metal     1
+top_oxygen    1
+Name: groups, dtype: int64
+label_site
+bridge        1
+top_metal     1
+top_oxygen    1
+Name: count, dtype: int64
+[dataset] common block length: 56 frames = 1120 fs (block_tau_factor_x_max_statistical_inefficiency; max g = 27.7 frames in ZnO/top_oxygen/seed_1234 / c_min_slab_distance_ang)
+
+Saved: /home/bpdtec/Documents/QML_ZnO/data/generated/zno_ic_final_datasets/multitech/md_window_unique_dataset.csv
+Samples: 9
+Columns: 24
+Features: 6
+Labels: 2
+Groups (independent trajectories or calculations): 9
+label_site
+bridge        3
+top_metal     3
+top_oxygen    3
+Name: groups, dtype: int64
+label_site
+bridge        3
+top_metal     3
+top_oxygen    3
+Name: count, dtype: int64
+Saved: /home/bpdtec/Documents/QML_ZnO/data/generated/zno_ic_final_datasets/multitech/md_window_unique_dataset_metadata.json
+
+Saved: /home/bpdtec/Documents/QML_ZnO/data/generated/zno_ic_final_datasets/multitech/md_trajectory_dataset.csv
+Samples: 9
+Columns: 21
+Features: 6
+Labels: 2
+Groups (independent trajectories or calculations): 9
+label_site
+bridge        3
+top_metal     3
+top_oxygen    3
+Name: groups, dtype: int64
+label_site
+bridge        3
+top_metal     3
+top_oxygen    3
+Name: count, dtype: int64

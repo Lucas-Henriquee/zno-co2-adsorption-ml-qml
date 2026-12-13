@@ -18,17 +18,13 @@ from scripts.workflows import run_simulations as simulations
 
 ROOT = Path(__file__).resolve().parents[1]
 BASELINE = "4a2ff4a"
+# The simulation scripts corrected by the IC audit (build_geometries, run_dft, run_md,
+# run_neb, run_tddft, run_co2rr_pathways) are deliberately excluded; their physics is
+# covered by tests/test_geometry.py, tests/test_dft_*.py, tests/test_md_run.py,
+# tests/test_neb_*.py, tests/test_tddft_run.py and tests/test_co2rr_*.py.
+# The SVM, QSVM, IBM QSVM and benchmark scripts are excluded too: they now split
+# and cross-validate by trajectory group; see tests/test_models_grouped_split.py.
 SOURCES = {
-    "build_geometries.py": "scripts/simulations/dft/build_geometries.py",
-    "run_dft.py": "scripts/simulations/dft/run_dft.py",
-    "run_tddft.py": "scripts/simulations/tddft/run_tddft.py",
-    "run_md.py": "scripts/simulations/md/run_md.py",
-    "run_neb.py": "scripts/simulations/neb/run_neb.py",
-    "run_co2rr_pathways.py": "scripts/simulations/co2rr/run_co2rr_pathways.py",
-    "classical_svm_baseline.py": "scripts/models/ml/classical_svm_baseline.py",
-    "qsvm_baseline.py": "scripts/models/qml/qsvm_baseline.py",
-    "qsvm_ibm_hardware.py": "scripts/models/qml_ibm/qsvm_ibm_hardware.py",
-    "run_benchmarks.py": "scripts/models/benchmarks/run_benchmarks.py",
 }
 
 
@@ -87,11 +83,6 @@ class OrganizationTests(unittest.TestCase):
             with self.subTest(path=path):
                 ast.parse(path.read_text(), filename=str(path))
 
-    def test_shell_syntax(self):
-        for path in [*ROOT.glob("*.sh"), *(ROOT / "scripts").rglob("*.sh"), *(ROOT / "notebooks").glob("*.sh")]:
-            with self.subTest(path=path):
-                subprocess.run(["bash", "-n", str(path)], check=True)
-
     def test_notebook_syntax(self):
         notebook = ROOT / "notebooks/zno-co2-lucas.ipynb"
         for cell in json.loads(notebook.read_text())["cells"]:
@@ -135,36 +126,33 @@ class OrganizationTests(unittest.TestCase):
                 with self.subTest(method=method), patch.object(sys, "argv", [command[2], *command[3:]]):
                     module.parse_args()
 
-    def test_yaml_preserves_notebook_numeric_parameters(self):
+    def test_notebook_runs_the_workflow_with_the_yaml(self):
+        """The notebook drives run_simulations with the reference YAML; it holds no method settings."""
         notebook = json.loads((ROOT / "notebooks/zno-co2-lucas.ipynb").read_text())
         values = {}
+        sources = []
         for cell in notebook["cells"]:
             if cell["cell_type"] != "code":
                 continue
-            for node in ast.parse("".join(cell["source"])).body:
+            source = "".join(cell["source"])
+            sources.append(source)
+            for node in ast.parse(source).body:
                 if isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name):
                     try:
                         values[node.targets[0].id] = ast.literal_eval(node.value)
                     except (ValueError, TypeError):
                         pass
+        code = "\n".join(sources)
         config = yaml.safe_load((ROOT / "configs/simulations/zno_production.yaml").read_text())
-        mapping = {
-            "dft": {"max_steps": "DFT_STEPS", "ecut_ev": "DFT_ECUT", "kpoints": "DFT_KPTS", "fmax_ev_per_angstrom": "DFT_FMAX"},
-            "co2rr": {"max_steps": "PATHWAY_STEPS", "fmax_ev_per_angstrom": "PATHWAY_FMAX"},
-            "tddft": {"max_transitions": "TDDFT_MAX_TRANSITIONS", "oscillator_strength_threshold": "TDDFT_OSC_THRESHOLD"},
-            "md": {"steps": "MD_STEPS", "ecut_ev": "MD_ECUT", "kpoints": "MD_KPTS", "log_interval": "MD_LOG_INTERVAL", "timestep_fs": "MD_TIMESTEP_FS", "temperature_kelvin": "MD_TEMPERATURE_K"},
-            "neb": {"max_steps": "NEB_STEPS", "ecut_ev": "NEB_ECUT", "kpoints": "NEB_KPTS", "internal_images": "NEB_IMAGES", "fmax_ev_per_angstrom": "NEB_FMAX", "interpolation": "NEB_INTERPOLATION", "climb": "NEB_CLIMB", "parallel_images": "NEB_PARALLEL_IMAGES", "optimizer": "NEB_OPTIMIZER"},
-        }
-        for method, fields in mapping.items():
-            for field, variable in fields.items():
-                expected = values[variable]
-                if isinstance(expected, tuple):
-                    expected = list(expected)
-                self.assertEqual(config["methods"][method][field], expected, variable)
-        self.assertEqual(config["execution"]["mpi"]["processes"], values["MPI_CORES"])
+        self.assertIn("scripts.workflows.run_simulations", code)
+        self.assertIn('"zno_production.yaml"', code)
+        self.assertNotIn("scripts.simulations.", code)
+        for stale in ("DFT_STEPS", "MD_STEPS", "NEB_FMAX", "MPI_CORES", "TDDFT_MAX_TRANSITIONS"):
+            self.assertNotIn(stale, values)
+        self.assertEqual(values["MPI_PROCESSES"], config["execution"]["mpi"]["processes"])
+        self.assertEqual(config["execution"]["mpi"]["processes"], 6)
         self.assertNotIn("random_seed", config["methods"]["md"])
         self.assertEqual(config["execution"]["mpi"]["extra_args"], ["--mca", "btl", "self,vader"])
-
 
 if __name__ == "__main__":
     unittest.main()

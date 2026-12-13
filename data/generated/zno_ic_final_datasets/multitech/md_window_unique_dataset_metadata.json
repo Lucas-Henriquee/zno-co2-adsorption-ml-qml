@@ -1,0 +1,86 @@
+{
+  "block_length_frames": 56,
+  "block_length_fs": 1120.0,
+  "frame_interval_fs": 20.0,
+  "source": "block_tau_factor_x_max_statistical_inefficiency",
+  "requested_block_length_fs": null,
+  "block_tau_factor": 2.0,
+  "min_block_length_fs": 0.0,
+  "max_windows_per_trajectory": 10,
+  "capped_by_max_windows": false,
+  "max_statistical_inefficiency_frames": 27.658288711984266,
+  "max_statistical_inefficiency_fs": 553.1657742396853,
+  "max_statistical_inefficiency_group": "ZnO/top_oxygen/seed_1234",
+  "max_statistical_inefficiency_descriptor": "c_min_slab_distance_ang",
+  "statistical_inefficiency_definition": "g = 1 + 2 sum_k rho_k (Sokal tau_int = g / 2)",
+  "trajectories_shorter_than_block": [],
+  "per_trajectory": {
+    "ZnO/bridge/seed_1234": {
+      "n_production_frames": 76,
+      "statistical_inefficiency_frames": 25.985148058526615,
+      "statistical_inefficiency_fs": 519.7029611705323,
+      "lag1_autocorrelation": 0.9823928070843454,
+      "g_descriptor": "o_min_metal_distance_ang"
+    },
+    "ZnO/bridge/seed_2345": {
+      "n_production_frames": 76,
+      "statistical_inefficiency_frames": 15.419901313152486,
+      "statistical_inefficiency_fs": 308.3980262630497,
+      "lag1_autocorrelation": 0.9403190348604109,
+      "g_descriptor": "c_surface_distance_ang"
+    },
+    "ZnO/bridge/seed_3456": {
+      "n_production_frames": 76,
+      "statistical_inefficiency_frames": 25.648083414425777,
+      "statistical_inefficiency_fs": 512.9616682885155,
+      "lag1_autocorrelation": 0.9611394007541352,
+      "g_descriptor": "o_min_metal_distance_ang"
+    },
+    "ZnO/top_metal/seed_1234": {
+      "n_production_frames": 76,
+      "statistical_inefficiency_frames": 26.333925556695338,
+      "statistical_inefficiency_fs": 526.6785111339068,
+      "lag1_autocorrelation": 0.985034459734384,
+      "g_descriptor": "o_min_metal_distance_ang"
+    },
+    "ZnO/top_metal/seed_2345": {
+      "n_production_frames": 76,
+      "statistical_inefficiency_frames": 16.807853304604212,
+      "statistical_inefficiency_fs": 336.1570660920842,
+      "lag1_autocorrelation": 0.938383667993363,
+      "g_descriptor": "c_surface_distance_ang"
+    },
+    "ZnO/top_metal/seed_3456": {
+      "n_production_frames": 76,
+      "statistical_inefficiency_frames": 14.335520837707884,
+      "statistical_inefficiency_fs": 286.7104167541577,
+      "lag1_autocorrelation": 0.9521234341815581,
+      "g_descriptor": "c_surface_distance_ang"
+    },
+    "ZnO/top_oxygen/seed_1234": {
+      "n_production_frames": 76,
+      "statistical_inefficiency_frames": 27.658288711984266,
+      "statistical_inefficiency_fs": 553.1657742396853,
+      "lag1_autocorrelation": 0.9768874481682317,
+      "g_descriptor": "c_min_slab_distance_ang"
+    },
+    "ZnO/top_oxygen/seed_2345": {
+      "n_production_frames": 76,
+      "statistical_inefficiency_frames": 23.545762303255668,
+      "statistical_inefficiency_fs": 470.91524606511337,
+      "lag1_autocorrelation": 0.982578816295802,
+      "g_descriptor": "o_min_metal_distance_ang"
+    },
+    "ZnO/top_oxygen/seed_3456": {
+      "n_production_frames": 76,
+      "statistical_inefficiency_frames": 17.973209828959526,
+      "statistical_inefficiency_fs": 359.4641965791905,
+      "lag1_autocorrelation": 0.9664460795991814,
+      "g_descriptor": "o_min_metal_distance_ang"
+    }
+  },
+  "statistical_unit": "trajectory (group = material/site/seed); rows are pseudo-replicates",
+  "n_rows": 9,
+  "n_groups": 9,
+  "site_analysis_available": true
+}

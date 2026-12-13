@@ -1,0 +1,2512 @@
+
+  ___ ___ ___ _ _ _  
+ |   |   |_  | | | | 
+ | | | | | . | | | | 
+ |__ |  _|___|_____|  25.7.0
+ |___|_|             
+
+User:   bpdtec@projeto-H610M-H-DDR4
+Date:   Tue Oct 27 12:46:30 2026
+Arch:   x86_64
+Pid:    433475
+CWD:    /home/bpdtec/Documents/QML_ZnO
+Python: 3.10.20
+gpaw:   /home/bpdtec/miniconda3/envs/gpaw-dft/lib/python3.10/site-packages/gpaw
+_gpaw:  /home/bpdtec/miniconda3/envs/gpaw-dft/lib/python3.10/site-packages/
+        _gpaw.cpython-310-x86_64-linux-gnu.so
+ase:    /home/bpdtec/miniconda3/envs/gpaw-dft/lib/python3.10/site-packages/ase (version 3.28.0)
+numpy:  /home/bpdtec/.local/lib/python3.10/site-packages/numpy (version 2.1.3)
+scipy:  /home/bpdtec/miniconda3/envs/gpaw-dft/lib/python3.10/site-packages/scipy (version 1.15.2)
+libxc:  7.0.0
+units:  Angstrom and eV
+cores: 6
+OpenMP: True
+OMP_NUM_THREADS: 1
+
+Input parameters:
+  kpts: [1 1 1]
+  maxiter: 180
+  mixer: {backend: pulay,
+          beta: 0.05,
+          method: separate,
+          nmaxold: 5,
+          weight: 50}
+  mode: {ecut: 500.0,
+         name: pw}
+  occupations: {fixmagmom: False,
+                name: fermi-dirac,
+                width: 0.05}
+  symmetry: off
+  xc: PBE
+
+System changes: positions, numbers, cell, pbc, initial_charges, initial_magmoms 
+
+Initialize ...
+
+species:
+  O:
+    name: Oxygen
+    id: 32ecd46bf208036f09c70b0ec9a88b78
+    Z: 8.0
+    valence: 6
+    core: 2
+    charge: 0.0
+    file: /home/bpdtec/gpaw-datasets/gpaw-setups-24.11.0/O.PBE.gz
+    compensation charges: {type: gauss,
+                           rc: 0.21,
+                           lmax: 2}
+    cutoffs: {filter: 1.17,
+              core: 0.83}
+    projectors:
+      #              energy  rcut
+      - 2s(2.00)   -23.961   0.688
+      - 2p(4.00)    -9.029   0.598
+      -  s           3.251   0.688
+      -  p          18.182   0.598
+      -  d           0.000   0.619
+  
+    # Using partial waves for O as LCAO basis
+
+  C:
+    name: Carbon
+    id: 4aa54d4b901d75f77cc0ea3eec22967b
+    Z: 6.0
+    valence: 4
+    core: 2
+    charge: 0.0
+    file: /home/bpdtec/gpaw-datasets/gpaw-setups-24.11.0/C.PBE.gz
+    compensation charges: {type: gauss,
+                           rc: 0.20,
+                           lmax: 2}
+    cutoffs: {filter: 1.14,
+              core: 1.14}
+    projectors:
+      #              energy  rcut
+      - 2s(2.00)   -13.751   0.635
+      - 2p(2.00)    -5.284   0.635
+      -  s          13.461   0.635
+      -  p          21.927   0.635
+      -  d           0.000   0.635
+  
+    # Using partial waves for C as LCAO basis
+
+Reference energy: -5109.332718  # eV
+
+Spin-paired calculation
+
+Convergence criteria:
+ Maximum [total energy] change in last 3 cyles: 0.0005 eV / valence electron
+ Maximum integral of absolute [dens]ity change: 0.0001 electrons / valence electron
+ Maximum integral of absolute [eigenst]ate change: 4e-08 eV^2 / valence electron
+ Maximum number of scf [iter]ations: 180
+ (Square brackets indicate name in SCF output, whereas a 'c' in
+ the SCF output indicates the quantity has converged.)
+
+Symmetries present (total): 1
+
+  ( 1  0  0)
+  ( 0  1  0)
+  ( 0  0  1)
+
+1 k-point (Gamma)
+1 k-point in the irreducible part of the Brillouin zone
+       k-points in crystal coordinates                weights
+   0:     0.00000000    0.00000000    0.00000000          1/1
+
+Wave functions: Plane wave expansion
+  Cutoff energy: 500.000 eV
+  Number of coefficients: 119151 (reduced to 59576)
+  Pulay-stress correction: 0.000000 eV/Ang^3 (de/decut=0.000000)
+  Using FFTW library
+  ScaLapack parameters: grid=1x1, blocksize=None
+  Wavefunction extrapolation:
+    Improved wavefunction reuse through dual PAW basis 
+
+Occupation numbers: Fermi-Dirac:
+  width: 0.0500  # eV
+ 
+
+Eigensolver
+   Davidson(niter=2) 
+
+Densities:
+  Coarse grid: 96*84*84 grid
+  Fine grid: 192*168*168 grid
+  Total Charge: 0.000000 
+
+Density mixing:
+  Method: separate
+  Backend: pulay
+  Linear mixing parameter: 0.05
+  old densities: 5
+  Damping of long wavelength oscillations: 50 
+
+Hamiltonian:
+  XC and Coulomb potentials evaluated on a 192*168*168 grid
+  Using the PBE Exchange-Correlation functional
+  External potential:
+    NoExternalPotential
+ 
+
+XC parameters: PBE with 2 nearest neighbor stencil
+
+Memory estimate:
+  Process memory now: 1282.86 MiB
+  Calculator: 91.92 MiB
+    Density: 57.35 MiB
+      Arrays: 22.39 MiB
+      Localized functions: 26.34 MiB
+      Mixer: 8.61 MiB
+    Hamiltonian: 15.29 MiB
+      Arrays: 14.64 MiB
+      XC: 0.00 MiB
+      Poisson: 0.00 MiB
+      vbar: 0.64 MiB
+    Wavefunctions: 19.29 MiB
+      Arrays psit_nG: 1.82 MiB
+      Eigensolver: 2.59 MiB
+      Projections: 0.00 MiB
+      Projectors: 1.44 MiB
+      PW-descriptor: 13.45 MiB
+
+Total number of cores used: 6
+Domain decomposition: 3 x 2 x 1
+
+Number of atoms: 3
+Number of atomic orbitals: 12
+Number of bands in calculation: 12
+Number of valence electrons: 16
+Bands to converge: occupied
+
+... initialized
+
+Initializing position-dependent things.
+
+Density initialized from atomic densities
+Creating initial wave functions:
+  12 bands from LCAO basis set
+
+           .--------------------------------------------.  
+          /|                                            |  
+         / |                                            |  
+        /  |                                            |  
+       /   |                                            |  
+      /    |                                            |  
+     /     |                                            |  
+    /      |                                            |  
+   /       |                                            |  
+  /        |                                            |  
+ *         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |              O C  O                        |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         .--------------------------------------------.  
+ |        /                                            /   
+ |       /                                            /    
+ |      /                                            /     
+ |     /                                            /      
+ |    /                                            /       
+ |   /                                            /        
+ |  /                                            /         
+ | /                                            /          
+ |/                                            /           
+ *--------------------------------------------*            
+
+Atomic positions and initial magnetic moments
+
+Positions:
+   0 O      8.000000    8.000000    8.000000    ( 0.0000,  0.0000,  0.0000)
+   1 C      9.160000    8.000000    8.000000    ( 0.0000,  0.0000,  0.0000)
+   2 O     10.320000    8.000000    8.000000    ( 0.0000,  0.0000,  0.0000)
+
+Unit cell:
+           periodic     x           y           z      points  spacing
+  1. axis:    yes   18.320000    0.000000    0.000000    96     0.1908
+  2. axis:    yes    0.000000   16.000000    0.000000    84     0.1905
+  3. axis:    yes    0.000000    0.000000   16.000000    84     0.1905
+
+  Lengths:  18.320000  16.000000  16.000000
+  Angles:   90.000000  90.000000  90.000000
+
+Effective grid spacing dv^(1/3) = 0.1906
+
+     iter     time        total  log10-change:
+                         energy   eigst   dens
+iter:   1 12:46:34   -24.183539
+iter:   2 12:46:35   -23.885141   -1.32  -0.89
+iter:   3 12:46:35   -22.847511   -1.13  -0.93
+iter:   4 12:46:36   -22.813758   -2.24  -1.31
+iter:   5 12:46:37   -22.807810   -1.24  -1.36
+iter:   6 12:46:37   -22.767661   -2.17  -1.69
+iter:   7 12:46:38   -22.739362   -2.50  -1.72
+iter:   8 12:46:38   -22.721806   -2.48  -1.88
+iter:   9 12:46:39   -22.722187   -3.75  -2.79
+iter:  10 12:46:39   -22.723161c  -3.71  -2.70
+iter:  11 12:46:40   -22.721922c  -3.89  -2.55
+iter:  12 12:46:41   -22.721904c  -4.89  -3.04
+iter:  13 12:46:41   -22.722031c  -4.75  -3.11
+iter:  14 12:46:42   -22.721938c  -4.25  -2.99
+iter:  15 12:46:42   -22.721876c  -5.37  -3.21
+iter:  16 12:46:43   -22.721875c  -6.29  -3.81
+iter:  17 12:46:43   -22.721876c  -6.99  -3.92
+iter:  18 12:46:44   -22.721875c  -7.03  -3.96
+iter:  19 12:46:45   -22.721875c  -7.44c -4.30c
+
+Converged after 19 iterations.
+
+Dipole moment: (-0.000000, 0.000000, 0.000000) |e|*Ang
+
+Energy contributions relative to reference atoms: (reference = -5109.332718)
+
+Kinetic:        +24.032951
+Potential:      -26.238395
+External:        +0.000000
+XC:             -20.599959
+Entropy (-ST):   -0.000000
+Local:           +0.083528
+SIC:             +0.000000
+--------------------------
+Free energy:    -22.721875
+Extrapolated:   -22.721875
+
+ Band  Eigenvalues  Occupancy
+    0    -29.22385    2.00000
+    1    -28.22140    2.00000
+    2    -13.75350    2.00000
+    3    -12.71134    2.00000
+    4    -12.71134    2.00000
+    5    -12.63816    2.00000
+    6     -9.02355    2.00000
+    7     -9.02355    2.00000
+    8     -0.89458    0.00000
+    9     -0.23507    0.00000
+   10     -0.23507    0.00000
+   11      0.01828    0.00000
+
+Fermi level: -6.71137
+
+Gap: 8.129 eV
+Transition (v -> c):
+  (s=0, k=0, n=7, [0.00, 0.00, 0.00]) -> (s=0, k=0, n=8, [0.00, 0.00, 0.00])
+No difference between direct/indirect transitions
+
+Forces in eV/Ang:
+  0 O    -1.40837    0.00000   -0.00000
+  1 C     0.00000    0.00000    0.00000
+  2 O     1.40837   -0.00000   -0.00000
+
+System changes: positions 
+
+Initializing position-dependent things.
+
+Density initialized from wave functions
+           .--------------------------------------------.  
+          /|                                            |  
+         / |                                            |  
+        /  |                                            |  
+       /   |                                            |  
+      /    |                                            |  
+     /     |                                            |  
+    /      |                                            |  
+   /       |                                            |  
+  /        |                                            |  
+ *         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |              O  C O                        |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         .--------------------------------------------.  
+ |        /                                            /   
+ |       /                                            /    
+ |      /                                            /     
+ |     /                                            /      
+ |    /                                            /       
+ |   /                                            /        
+ |  /                                            /         
+ | /                                            /          
+ |/                                            /           
+ *--------------------------------------------*            
+
+Atomic positions and initial magnetic moments
+
+Positions:
+   0 O      7.979880    8.000000    8.000000    ( 0.0000,  0.0000,  0.0000)
+   1 C      9.160000    8.000000    8.000000    ( 0.0000,  0.0000,  0.0000)
+   2 O     10.340120    8.000000    8.000000    ( 0.0000,  0.0000,  0.0000)
+
+Unit cell:
+           periodic     x           y           z      points  spacing
+  1. axis:    yes   18.320000    0.000000    0.000000    96     0.1908
+  2. axis:    yes    0.000000   16.000000    0.000000    84     0.1905
+  3. axis:    yes    0.000000    0.000000   16.000000    84     0.1905
+
+  Lengths:  18.320000  16.000000  16.000000
+  Angles:   90.000000  90.000000  90.000000
+
+Effective grid spacing dv^(1/3) = 0.1906
+
+     iter     time        total  log10-change:
+                         energy   eigst   dens
+iter:   1 12:46:45   -22.753663   -1.85
+iter:   2 12:46:46   -22.748474   -3.59  -1.93
+iter:   3 12:46:47   -22.735565   -2.81  -1.98
+iter:   4 12:46:47   -22.735693   -4.04  -2.48
+iter:   5 12:46:48   -22.734861c  -3.96  -2.48
+iter:   6 12:46:48   -22.734706c  -4.41  -2.89
+iter:   7 12:46:49   -22.734770c  -5.10  -3.42
+iter:   8 12:46:49   -22.734705c  -4.92  -3.10
+iter:   9 12:46:50   -22.734702c  -6.69  -3.86
+iter:  10 12:46:50   -22.734702c  -7.65c -4.16c
+
+Converged after 10 iterations.
+
+Dipole moment: (0.000000, -0.000000, -0.000000) |e|*Ang
+
+Energy contributions relative to reference atoms: (reference = -5109.332718)
+
+Kinetic:        +18.953372
+Potential:      -22.273410
+External:        +0.000000
+XC:             -19.500990
+Entropy (-ST):   -0.000000
+Local:           +0.086326
+SIC:             +0.000000
+--------------------------
+Free energy:    -22.734702
+Extrapolated:   -22.734702
+
+ Band  Eigenvalues  Occupancy
+    0    -28.99115    2.00000
+    1    -27.98650    2.00000
+    2    -13.86231    2.00000
+    3    -12.64322    2.00000
+    4    -12.53391    2.00000
+    5    -12.53391    2.00000
+    6     -9.01148    2.00000
+    7     -9.01148    2.00000
+    8     -0.97498    0.00000
+    9     -0.58457    0.00000
+   10     -0.58457    0.00000
+   11      0.01202    0.00000
+
+Fermi level: -6.71137
+
+Gap: 8.036 eV
+Transition (v -> c):
+  (s=0, k=0, n=7, [0.00, 0.00, 0.00]) -> (s=0, k=0, n=8, [0.00, 0.00, 0.00])
+No difference between direct/indirect transitions
+
+Forces in eV/Ang:
+  0 O     0.71465   -0.00000   -0.00000
+  1 C    -0.00000   -0.00000   -0.00000
+  2 O    -0.71465    0.00000   -0.00000
+
+System changes: positions 
+
+Initializing position-dependent things.
+
+Density initialized from wave functions
+           .--------------------------------------------.  
+          /|                                            |  
+         / |                                            |  
+        /  |                                            |  
+       /   |                                            |  
+      /    |                                            |  
+     /     |                                            |  
+    /      |                                            |  
+   /       |                                            |  
+  /        |                                            |  
+ *         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |              O C  O                        |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         .--------------------------------------------.  
+ |        /                                            /   
+ |       /                                            /    
+ |      /                                            /     
+ |     /                                            /      
+ |    /                                            /       
+ |   /                                            /        
+ |  /                                            /         
+ | /                                            /          
+ |/                                            /           
+ *--------------------------------------------*            
+
+Atomic positions and initial magnetic moments
+
+Positions:
+   0 O      7.986653    8.000000    8.000000    ( 0.0000,  0.0000,  0.0000)
+   1 C      9.160000    8.000000    8.000000    ( 0.0000,  0.0000,  0.0000)
+   2 O     10.333347    8.000000    8.000000    ( 0.0000,  0.0000,  0.0000)
+
+Unit cell:
+           periodic     x           y           z      points  spacing
+  1. axis:    yes   18.320000    0.000000    0.000000    96     0.1908
+  2. axis:    yes    0.000000   16.000000    0.000000    84     0.1905
+  3. axis:    yes    0.000000    0.000000   16.000000    84     0.1905
+
+  Lengths:  18.320000  16.000000  16.000000
+  Angles:   90.000000  90.000000  90.000000
+
+Effective grid spacing dv^(1/3) = 0.1906
+
+     iter     time        total  log10-change:
+                         energy   eigst   dens
+iter:   1 12:46:51   -22.741833   -2.86
+iter:   2 12:46:52   -22.741304   -4.57  -2.42
+iter:   3 12:46:52   -22.739955c  -3.81  -2.47
+iter:   4 12:46:53   -22.739968c  -5.08  -2.96
+iter:   5 12:46:53   -22.739883c  -4.91  -2.97
+iter:   6 12:46:54   -22.739866c  -5.36  -3.38
+iter:   7 12:46:55   -22.739873c  -6.05  -3.87
+iter:   8 12:46:55   -22.739865c  -5.79  -3.56
+iter:   9 12:46:56   -22.739864c  -7.57c -4.25c
+
+Converged after 9 iterations.
+
+Dipole moment: (0.000000, -0.000000, 0.000000) |e|*Ang
+
+Energy contributions relative to reference atoms: (reference = -5109.332718)
+
+Kinetic:        +20.556820
+Potential:      -23.533673
+External:        +0.000000
+XC:             -19.858504
+Entropy (-ST):   -0.000000
+Local:           +0.095493
+SIC:             +0.000000
+--------------------------
+Free energy:    -22.739864
+Extrapolated:   -22.739864
+
+ Band  Eigenvalues  Occupancy
+    0    -29.07140    2.00000
+    1    -28.06689    2.00000
+    2    -13.82777    2.00000
+    3    -12.64368    2.00000
+    4    -12.59439    2.00000
+    5    -12.59439    2.00000
+    6     -9.01736    2.00000
+    7     -9.01736    2.00000
+    8     -0.94705    0.00000
+    9     -0.47020    0.00000
+   10     -0.47020    0.00000
+   11      0.01414    0.00000
+
+Fermi level: -6.71137
+
+Gap: 8.070 eV
+Transition (v -> c):
+  (s=0, k=0, n=7, [0.00, 0.00, 0.00]) -> (s=0, k=0, n=8, [0.00, 0.00, 0.00])
+No difference between direct/indirect transitions
+
+Forces in eV/Ang:
+  0 O     0.03717    0.00000    0.00000
+  1 C     0.00000   -0.00000   -0.00000
+  2 O    -0.03717   -0.00000   -0.00000
+
+Writing to /home/bpdtec/Documents/QML_ZnO/results/simulations/zno_ic_final/pathways/_references/base/co2/co2.gpw (mode='all')
+
+System changes: positions 
+
+Initializing position-dependent things.
+
+Density initialized from wave functions
+           .--------------------------------------------.  
+          /|                                            |  
+         / |                                            |  
+        /  |                                            |  
+       /   |                                            |  
+      /    |                                            |  
+     /     |                                            |  
+    /      |                                            |  
+   /       |                                            |  
+  /        |                                            |  
+ *         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |              O C  O                        |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         .--------------------------------------------.  
+ |        /                                            /   
+ |       /                                            /    
+ |      /                                            /     
+ |     /                                            /      
+ |    /                                            /       
+ |   /                                            /        
+ |  /                                            /         
+ | /                                            /          
+ |/                                            /           
+ *--------------------------------------------*            
+
+Atomic positions and initial magnetic moments
+
+Positions:
+   0 O      7.976653    8.000000    8.000000    ( 0.0000,  0.0000,  0.0000)
+   1 C      9.160000    8.000000    8.000000    ( 0.0000,  0.0000,  0.0000)
+   2 O     10.333347    8.000000    8.000000    ( 0.0000,  0.0000,  0.0000)
+
+Unit cell:
+           periodic     x           y           z      points  spacing
+  1. axis:    yes   18.320000    0.000000    0.000000    96     0.1908
+  2. axis:    yes    0.000000   16.000000    0.000000    84     0.1905
+  3. axis:    yes    0.000000    0.000000   16.000000    84     0.1905
+
+  Lengths:  18.320000  16.000000  16.000000
+  Angles:   90.000000  90.000000  90.000000
+
+Effective grid spacing dv^(1/3) = 0.1906
+
+     iter     time        total  log10-change:
+                         energy   eigst   dens
+iter:   1 12:46:57   -22.740996   -2.85
+iter:   2 12:46:57   -22.738784   -4.27  -2.24
+iter:   3 12:46:58   -22.735155c  -3.65  -2.31
+iter:   4 12:46:58   -22.735085c  -5.06  -2.73
+iter:   5 12:46:59   -22.734829c  -4.41  -2.77
+iter:   6 12:46:59   -22.734847c  -5.16  -3.18
+iter:   7 12:47:00   -22.734781c  -5.25  -3.10
+iter:   8 12:47:00   -22.734780c  -6.58  -3.64
+iter:   9 12:47:01   -22.734781c  -6.99  -3.73
+iter:  10 12:47:01   -22.734781c  -6.75  -3.88
+iter:  11 12:47:02   -22.734781c  -8.16c -4.49c
+
+Converged after 11 iterations.
+
+Dipole moment: (0.011072, -0.000000, 0.000000) |e|*Ang
+
+Energy contributions relative to reference atoms: (reference = -5109.332718)
+
+Kinetic:        +19.349721
+Potential:      -22.585071
+External:        +0.000000
+XC:             -19.592036
+Entropy (-ST):   -0.000000
+Local:           +0.092606
+SIC:             +0.000000
+--------------------------
+Free energy:    -22.734781
+Extrapolated:   -22.734781
+
+ Band  Eigenvalues  Occupancy
+    0    -29.02264    2.00000
+    1    -27.99920    2.00000
+    2    -13.85485    2.00000
+    3    -12.64381    2.00000
+    4    -12.55196    2.00000
+    5    -12.55196    2.00000
+    6     -9.01267    2.00000
+    7     -9.01267    2.00000
+    8     -0.96783    0.00000
+    9     -0.55519    0.00000
+   10     -0.55519    0.00000
+   11      0.01256    0.00000
+
+Fermi level: -6.71137
+
+Gap: 8.045 eV
+Transition (v -> c):
+  (s=0, k=0, n=7, [0.00, 0.00, 0.00]) -> (s=0, k=0, n=8, [0.00, 0.00, 0.00])
+No difference between direct/indirect transitions
+
+Forces in eV/Ang:
+  0 O     0.96531    0.00000    0.00000
+  1 C    -0.85484    0.00000   -0.00000
+  2 O    -0.10795   -0.00000    0.00000
+
+System changes: positions 
+
+Initializing position-dependent things.
+
+Density initialized from wave functions
+           .--------------------------------------------.  
+          /|                                            |  
+         / |                                            |  
+        /  |                                            |  
+       /   |                                            |  
+      /    |                                            |  
+     /     |                                            |  
+    /      |                                            |  
+   /       |                                            |  
+  /        |                                            |  
+ *         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |              O C  O                        |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         .--------------------------------------------.  
+ |        /                                            /   
+ |       /                                            /    
+ |      /                                            /     
+ |     /                                            /      
+ |    /                                            /       
+ |   /                                            /        
+ |  /                                            /         
+ | /                                            /          
+ |/                                            /           
+ *--------------------------------------------*            
+
+Atomic positions and initial magnetic moments
+
+Positions:
+   0 O      7.996653    8.000000    8.000000    ( 0.0000,  0.0000,  0.0000)
+   1 C      9.160000    8.000000    8.000000    ( 0.0000,  0.0000,  0.0000)
+   2 O     10.333347    8.000000    8.000000    ( 0.0000,  0.0000,  0.0000)
+
+Unit cell:
+           periodic     x           y           z      points  spacing
+  1. axis:    yes   18.320000    0.000000    0.000000    96     0.1908
+  2. axis:    yes    0.000000   16.000000    0.000000    84     0.1905
+  3. axis:    yes    0.000000    0.000000   16.000000    84     0.1905
+
+  Lengths:  18.320000  16.000000  16.000000
+  Angles:   90.000000  90.000000  90.000000
+
+Effective grid spacing dv^(1/3) = 0.1906
+
+     iter     time        total  log10-change:
+                         energy   eigst   dens
+iter:   1 12:47:03   -22.759653   -2.30
+iter:   2 12:47:03   -22.751160   -3.70  -1.95
+iter:   3 12:47:04   -22.736712   -3.05  -2.02
+iter:   4 12:47:04   -22.736533   -4.41  -2.43
+iter:   5 12:47:05   -22.735482c  -3.70  -2.46
+iter:   6 12:47:06   -22.735464c  -4.86  -2.90
+iter:   7 12:47:06   -22.735324c  -4.56  -2.87
+iter:   8 12:47:07   -22.735290c  -5.34  -3.19
+iter:   9 12:47:07   -22.735295c  -6.04  -3.45
+iter:  10 12:47:08   -22.735292c  -6.08  -3.56
+iter:  11 12:47:08   -22.735292c  -7.58c -4.24c
+
+Converged after 11 iterations.
+
+Dipole moment: (-0.011324, -0.000000, 0.000000) |e|*Ang
+
+Energy contributions relative to reference atoms: (reference = -5109.332718)
+
+Kinetic:        +21.859875
+Potential:      -24.551842
+External:        +0.000000
+XC:             -20.136047
+Entropy (-ST):   -0.000000
+Local:           +0.092722
+SIC:             +0.000000
+--------------------------
+Free energy:    -22.735292
+Extrapolated:   -22.735292
+
+ Band  Eigenvalues  Occupancy
+    0    -29.13817    2.00000
+    1    -28.11491    2.00000
+    2    -13.80058    2.00000
+    3    -12.64094    2.00000
+    4    -12.63939    2.00000
+    5    -12.63939    2.00000
+    6     -9.01849    2.00000
+    7     -9.01849    2.00000
+    8     -0.92707    0.00000
+    9     -0.38246    0.00000
+   10     -0.38246    0.00000
+   11      0.01570    0.00000
+
+Fermi level: -6.71137
+
+Gap: 8.091 eV
+Transition (v -> c):
+  (s=0, k=0, n=7, [0.00, 0.00, 0.00]) -> (s=0, k=0, n=8, [0.00, 0.00, 0.00])
+No difference between direct/indirect transitions
+
+Forces in eV/Ang:
+  0 O    -0.95675    0.00000   -0.00000
+  1 C     0.91928    0.00000   -0.00000
+  2 O     0.04083   -0.00000   -0.00000
+
+System changes: positions 
+
+Initializing position-dependent things.
+
+Density initialized from wave functions
+           .--------------------------------------------.  
+          /|                                            |  
+         / |                                            |  
+        /  |                                            |  
+       /   |                                            |  
+      /    |                                            |  
+     /     |                                            |  
+    /      |                                            |  
+   /       |                                            |  
+  /        |                                            |  
+ *         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |              O C  O                        |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         .--------------------------------------------.  
+ |        /                                            /   
+ |       /                                            /    
+ |      /                                            /     
+ |     /                                            /      
+ |    /                                            /       
+ |   /                                            /        
+ |  /                                            /         
+ | /                                            /          
+ |/                                            /           
+ *--------------------------------------------*            
+
+Atomic positions and initial magnetic moments
+
+Positions:
+   0 O      7.986653    7.990000    8.000000    ( 0.0000,  0.0000,  0.0000)
+   1 C      9.160000    8.000000    8.000000    ( 0.0000,  0.0000,  0.0000)
+   2 O     10.333347    8.000000    8.000000    ( 0.0000,  0.0000,  0.0000)
+
+Unit cell:
+           periodic     x           y           z      points  spacing
+  1. axis:    yes   18.320000    0.000000    0.000000    96     0.1908
+  2. axis:    yes    0.000000   16.000000    0.000000    84     0.1905
+  3. axis:    yes    0.000000    0.000000   16.000000    84     0.1905
+
+  Lengths:  18.320000  16.000000  16.000000
+  Angles:   90.000000  90.000000  90.000000
+
+Effective grid spacing dv^(1/3) = 0.1906
+
+     iter     time        total  log10-change:
+                         energy   eigst   dens
+iter:   1 12:47:09   -22.745903   -2.60
+iter:   2 12:47:10   -22.743725   -4.10  -2.23
+iter:   3 12:47:10   -22.740037c  -3.63  -2.31
+iter:   4 12:47:11   -22.739981c  -4.94  -2.71
+iter:   5 12:47:11   -22.739678c  -4.42  -2.74
+iter:   6 12:47:12   -22.739695c  -5.10  -3.16
+iter:   7 12:47:12   -22.739627c  -5.22  -3.08
+iter:   8 12:47:13   -22.739627c  -6.57  -3.62
+iter:   9 12:47:13   -22.739628c  -6.76  -3.70
+iter:  10 12:47:14   -22.739627c  -6.71  -3.88
+iter:  11 12:47:15   -22.739627c  -8.19c -4.43c
+
+Converged after 11 iterations.
+
+Dipole moment: (0.000133, 0.002196, 0.000000) |e|*Ang
+
+Energy contributions relative to reference atoms: (reference = -5109.332718)
+
+Kinetic:        +20.579312
+Potential:      -23.548887
+External:        +0.000000
+XC:             -19.860438
+Entropy (-ST):   -0.000000
+Local:           +0.090387
+SIC:             +0.000000
+--------------------------
+Free energy:    -22.739627
+Extrapolated:   -22.739627
+
+ Band  Eigenvalues  Occupancy
+    0    -29.07014    2.00000
+    1    -28.06554    2.00000
+    2    -13.82707    2.00000
+    3    -12.64284    2.00000
+    4    -12.59342    2.00000
+    5    -12.59339    2.00000
+    6     -9.01651    2.00000
+    7     -9.01643    2.00000
+    8     -0.94911    0.00000
+    9     -0.46984    0.00000
+   10     -0.46837    0.00000
+   11      0.01435    0.00000
+
+Fermi level: -6.71137
+
+Gap: 8.067 eV
+Transition (v -> c):
+  (s=0, k=0, n=7, [0.00, 0.00, 0.00]) -> (s=0, k=0, n=8, [0.00, 0.00, 0.00])
+No difference between direct/indirect transitions
+
+Forces in eV/Ang:
+  0 O     0.03896    0.04129   -0.00000
+  1 C    -0.00237   -0.06886   -0.00000
+  2 O    -0.04023    0.03173    0.00000
+
+System changes: positions 
+
+Initializing position-dependent things.
+
+Density initialized from wave functions
+           .--------------------------------------------.  
+          /|                                            |  
+         / |                                            |  
+        /  |                                            |  
+       /   |                                            |  
+      /    |                                            |  
+     /     |                                            |  
+    /      |                                            |  
+   /       |                                            |  
+  /        |                                            |  
+ *         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |              O C  O                        |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         .--------------------------------------------.  
+ |        /                                            /   
+ |       /                                            /    
+ |      /                                            /     
+ |     /                                            /      
+ |    /                                            /       
+ |   /                                            /        
+ |  /                                            /         
+ | /                                            /          
+ |/                                            /           
+ *--------------------------------------------*            
+
+Atomic positions and initial magnetic moments
+
+Positions:
+   0 O      7.986653    8.010000    8.000000    ( 0.0000,  0.0000,  0.0000)
+   1 C      9.160000    8.000000    8.000000    ( 0.0000,  0.0000,  0.0000)
+   2 O     10.333347    8.000000    8.000000    ( 0.0000,  0.0000,  0.0000)
+
+Unit cell:
+           periodic     x           y           z      points  spacing
+  1. axis:    yes   18.320000    0.000000    0.000000    96     0.1908
+  2. axis:    yes    0.000000   16.000000    0.000000    84     0.1905
+  3. axis:    yes    0.000000    0.000000   16.000000    84     0.1905
+
+  Lengths:  18.320000  16.000000  16.000000
+  Angles:   90.000000  90.000000  90.000000
+
+Effective grid spacing dv^(1/3) = 0.1906
+
+     iter     time        total  log10-change:
+                         energy   eigst   dens
+iter:   1 12:47:15   -22.739900   -2.58
+iter:   2 12:47:16   -22.739933   -4.11  -2.79
+iter:   3 12:47:17   -22.739730c  -4.96  -2.81
+iter:   4 12:47:17   -22.739631c  -4.96  -3.00
+iter:   5 12:47:18   -22.739628c  -6.02  -3.49
+iter:   6 12:47:18   -22.739628c  -6.63  -3.78
+iter:   7 12:47:19   -22.739627c  -6.72  -3.80
+iter:   8 12:47:19   -22.739627c  -7.49c -4.36c
+
+Converged after 8 iterations.
+
+Dipole moment: (0.000065, -0.002157, 0.000000) |e|*Ang
+
+Energy contributions relative to reference atoms: (reference = -5109.332718)
+
+Kinetic:        +20.579334
+Potential:      -23.550554
+External:        +0.000000
+XC:             -19.860705
+Entropy (-ST):   -0.000000
+Local:           +0.092298
+SIC:             +0.000000
+--------------------------
+Free energy:    -22.739627
+Extrapolated:   -22.739627
+
+ Band  Eigenvalues  Occupancy
+    0    -29.07038    2.00000
+    1    -28.06567    2.00000
+    2    -13.82696    2.00000
+    3    -12.64267    2.00000
+    4    -12.59363    2.00000
+    5    -12.59360    2.00000
+    6     -9.01635    2.00000
+    7     -9.01626    2.00000
+    8     -0.94922    0.00000
+    9     -0.47009    0.00000
+   10     -0.46856    0.00000
+   11      0.01435    0.00000
+
+Fermi level: -6.71137
+
+Gap: 8.067 eV
+Transition (v -> c):
+  (s=0, k=0, n=7, [0.00, 0.00, 0.00]) -> (s=0, k=0, n=8, [0.00, 0.00, 0.00])
+No difference between direct/indirect transitions
+
+Forces in eV/Ang:
+  0 O     0.03758   -0.04401    0.00000
+  1 C    -0.00451    0.07022   -0.00000
+  2 O    -0.03412   -0.02548    0.00000
+
+System changes: positions 
+
+Initializing position-dependent things.
+
+Density initialized from wave functions
+           .--------------------------------------------.  
+          /|                                            |  
+         / |                                            |  
+        /  |                                            |  
+       /   |                                            |  
+      /    |                                            |  
+     /     |                                            |  
+    /      |                                            |  
+   /       |                                            |  
+  /        |                                            |  
+ *         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |              O C  O                        |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         .--------------------------------------------.  
+ |        /                                            /   
+ |       /                                            /    
+ |      /                                            /     
+ |     /                                            /      
+ |    /                                            /       
+ |   /                                            /        
+ |  /                                            /         
+ | /                                            /          
+ |/                                            /           
+ *--------------------------------------------*            
+
+Atomic positions and initial magnetic moments
+
+Positions:
+   0 O      7.986653    8.000000    7.990000    ( 0.0000,  0.0000,  0.0000)
+   1 C      9.160000    8.000000    8.000000    ( 0.0000,  0.0000,  0.0000)
+   2 O     10.333347    8.000000    8.000000    ( 0.0000,  0.0000,  0.0000)
+
+Unit cell:
+           periodic     x           y           z      points  spacing
+  1. axis:    yes   18.320000    0.000000    0.000000    96     0.1908
+  2. axis:    yes    0.000000   16.000000    0.000000    84     0.1905
+  3. axis:    yes    0.000000    0.000000   16.000000    84     0.1905
+
+  Lengths:  18.320000  16.000000  16.000000
+  Angles:   90.000000  90.000000  90.000000
+
+Effective grid spacing dv^(1/3) = 0.1906
+
+     iter     time        total  log10-change:
+                         energy   eigst   dens
+iter:   1 12:47:20   -22.739760   -2.88
+iter:   2 12:47:21   -22.739778   -4.40  -2.94
+iter:   3 12:47:21   -22.739681c  -5.27  -2.96
+iter:   4 12:47:22   -22.739628c  -5.23  -3.14
+iter:   5 12:47:22   -22.739627c  -6.29  -3.68
+iter:   6 12:47:23   -22.739627c  -7.02  -4.18c
+iter:   7 12:47:23   -22.739627c  -7.73c -4.46c
+
+Converged after 7 iterations.
+
+Dipole moment: (0.000009, 0.000027, 0.002150) |e|*Ang
+
+Energy contributions relative to reference atoms: (reference = -5109.332718)
+
+Kinetic:        +20.573316
+Potential:      -23.545413
+External:        +0.000000
+XC:             -19.859803
+Entropy (-ST):   -0.000000
+Local:           +0.092273
+SIC:             +0.000000
+--------------------------
+Free energy:    -22.739627
+Extrapolated:   -22.739627
+
+ Band  Eigenvalues  Occupancy
+    0    -29.07043    2.00000
+    1    -28.06580    2.00000
+    2    -13.82722    2.00000
+    3    -12.64298    2.00000
+    4    -12.59364    2.00000
+    5    -12.59360    2.00000
+    6     -9.01668    2.00000
+    7     -9.01659    2.00000
+    8     -0.94920    0.00000
+    9     -0.47004    0.00000
+   10     -0.46855    0.00000
+   11      0.01435    0.00000
+
+Fermi level: -6.71137
+
+Gap: 8.067 eV
+Transition (v -> c):
+  (s=0, k=0, n=7, [0.00, 0.00, 0.00]) -> (s=0, k=0, n=8, [0.00, 0.00, 0.00])
+No difference between direct/indirect transitions
+
+Forces in eV/Ang:
+  0 O     0.04042   -0.00125    0.04602
+  1 C    -0.00338   -0.00139   -0.06678
+  2 O    -0.03615   -0.00305    0.03069
+
+System changes: positions 
+
+Initializing position-dependent things.
+
+Density initialized from wave functions
+           .--------------------------------------------.  
+          /|                                            |  
+         / |                                            |  
+        /  |                                            |  
+       /   |                                            |  
+      /    |                                            |  
+     /     |                                            |  
+    /      |                                            |  
+   /       |                                            |  
+  /        |                                            |  
+ *         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |              O C  O                        |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         .--------------------------------------------.  
+ |        /                                            /   
+ |       /                                            /    
+ |      /                                            /     
+ |     /                                            /      
+ |    /                                            /       
+ |   /                                            /        
+ |  /                                            /         
+ | /                                            /          
+ |/                                            /           
+ *--------------------------------------------*            
+
+Atomic positions and initial magnetic moments
+
+Positions:
+   0 O      7.986653    8.000000    8.010000    ( 0.0000,  0.0000,  0.0000)
+   1 C      9.160000    8.000000    8.000000    ( 0.0000,  0.0000,  0.0000)
+   2 O     10.333347    8.000000    8.000000    ( 0.0000,  0.0000,  0.0000)
+
+Unit cell:
+           periodic     x           y           z      points  spacing
+  1. axis:    yes   18.320000    0.000000    0.000000    96     0.1908
+  2. axis:    yes    0.000000   16.000000    0.000000    84     0.1905
+  3. axis:    yes    0.000000    0.000000   16.000000    84     0.1905
+
+  Lengths:  18.320000  16.000000  16.000000
+  Angles:   90.000000  90.000000  90.000000
+
+Effective grid spacing dv^(1/3) = 0.1906
+
+     iter     time        total  log10-change:
+                         energy   eigst   dens
+iter:   1 12:47:24   -22.739897   -2.58
+iter:   2 12:47:25   -22.739931   -4.11  -2.79
+iter:   3 12:47:25   -22.739733c  -4.96  -2.81
+iter:   4 12:47:26   -22.739633c  -4.97  -3.00
+iter:   5 12:47:26   -22.739628c  -5.96  -3.46
+iter:   6 12:47:27   -22.739628c  -6.60  -3.75
+iter:   7 12:47:28   -22.739627c  -6.69  -3.73
+iter:   8 12:47:28   -22.739627c  -7.54c -4.35c
+
+Converged after 8 iterations.
+
+Dipole moment: (0.000079, 0.000000, -0.002099) |e|*Ang
+
+Energy contributions relative to reference atoms: (reference = -5109.332718)
+
+Kinetic:        +20.578422
+Potential:      -23.549789
+External:        +0.000000
+XC:             -19.860566
+Entropy (-ST):   -0.000000
+Local:           +0.092306
+SIC:             +0.000000
+--------------------------
+Free energy:    -22.739627
+Extrapolated:   -22.739627
+
+ Band  Eigenvalues  Occupancy
+    0    -29.07038    2.00000
+    1    -28.06568    2.00000
+    2    -13.82700    2.00000
+    3    -12.64272    2.00000
+    4    -12.59362    2.00000
+    5    -12.59359    2.00000
+    6     -9.01640    2.00000
+    7     -9.01631    2.00000
+    8     -0.94921    0.00000
+    9     -0.47008    0.00000
+   10     -0.46856    0.00000
+   11      0.01435    0.00000
+
+Fermi level: -6.71137
+
+Gap: 8.067 eV
+Transition (v -> c):
+  (s=0, k=0, n=7, [0.00, 0.00, 0.00]) -> (s=0, k=0, n=8, [0.00, 0.00, 0.00])
+No difference between direct/indirect transitions
+
+Forces in eV/Ang:
+  0 O     0.03807    0.00001   -0.05071
+  1 C    -0.00471   -0.00002    0.06681
+  2 O    -0.03477   -0.00002   -0.02718
+
+System changes: positions 
+
+Initializing position-dependent things.
+
+Density initialized from wave functions
+           .--------------------------------------------.  
+          /|                                            |  
+         / |                                            |  
+        /  |                                            |  
+       /   |                                            |  
+      /    |                                            |  
+     /     |                                            |  
+    /      |                                            |  
+   /       |                                            |  
+  /        |                                            |  
+ *         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |              O C  O                        |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         .--------------------------------------------.  
+ |        /                                            /   
+ |       /                                            /    
+ |      /                                            /     
+ |     /                                            /      
+ |    /                                            /       
+ |   /                                            /        
+ |  /                                            /         
+ | /                                            /          
+ |/                                            /           
+ *--------------------------------------------*            
+
+Atomic positions and initial magnetic moments
+
+Positions:
+   0 O      7.986653    8.000000    8.000000    ( 0.0000,  0.0000,  0.0000)
+   1 C      9.150000    8.000000    8.000000    ( 0.0000,  0.0000,  0.0000)
+   2 O     10.333347    8.000000    8.000000    ( 0.0000,  0.0000,  0.0000)
+
+Unit cell:
+           periodic     x           y           z      points  spacing
+  1. axis:    yes   18.320000    0.000000    0.000000    96     0.1908
+  2. axis:    yes    0.000000   16.000000    0.000000    84     0.1905
+  3. axis:    yes    0.000000    0.000000   16.000000    84     0.1905
+
+  Lengths:  18.320000  16.000000  16.000000
+  Angles:   90.000000  90.000000  90.000000
+
+Effective grid spacing dv^(1/3) = 0.1906
+
+     iter     time        total  log10-change:
+                         energy   eigst   dens
+iter:   1 12:47:29   -22.740415   -2.47
+iter:   2 12:47:30   -22.737156   -3.83  -2.19
+iter:   3 12:47:30   -22.731759   -3.48  -2.25
+iter:   4 12:47:31   -22.731612c  -4.56  -2.50
+iter:   5 12:47:31   -22.730963c  -4.22  -2.57
+iter:   6 12:47:32   -22.730943c  -5.26  -3.22
+iter:   7 12:47:32   -22.730960c  -5.56  -3.31
+iter:   8 12:47:33   -22.730944c  -5.82  -3.31
+iter:   9 12:47:33   -22.730944c  -6.69  -3.94
+iter:  10 12:47:34   -22.730944c  -7.74c -4.34c
+
+Converged after 10 iterations.
+
+Dipole moment: (-0.022165, -0.000000, 0.000048) |e|*Ang
+
+Energy contributions relative to reference atoms: (reference = -5109.332718)
+
+Kinetic:        +20.634379
+Potential:      -23.589792
+External:        +0.000000
+XC:             -19.867625
+Entropy (-ST):   -0.000000
+Local:           +0.092093
+SIC:             +0.000000
+--------------------------
+Free energy:    -22.730944
+Extrapolated:   -22.730944
+
+ Band  Eigenvalues  Occupancy
+    0    -29.10841    2.00000
+    1    -28.02988    2.00000
+    2    -13.82958    2.00000
+    3    -12.64075    2.00000
+    4    -12.60025    2.00000
+    5    -12.60025    2.00000
+    6     -9.01195    2.00000
+    7     -9.01195    2.00000
+    8     -0.94745    0.00000
+    9     -0.46818    0.00000
+   10     -0.46818    0.00000
+   11      0.01407    0.00000
+
+Fermi level: -6.71137
+
+Gap: 8.064 eV
+Transition (v -> c):
+  (s=0, k=0, n=7, [0.00, 0.00, 0.00]) -> (s=0, k=0, n=8, [0.00, 0.00, 0.00])
+No difference between direct/indirect transitions
+
+Forces in eV/Ang:
+  0 O    -0.88421    0.00000   -0.00555
+  1 C     1.78300    0.00001   -0.00344
+  2 O    -0.88850    0.00000   -0.00164
+
+System changes: positions 
+
+Initializing position-dependent things.
+
+Density initialized from wave functions
+           .--------------------------------------------.  
+          /|                                            |  
+         / |                                            |  
+        /  |                                            |  
+       /   |                                            |  
+      /    |                                            |  
+     /     |                                            |  
+    /      |                                            |  
+   /       |                                            |  
+  /        |                                            |  
+ *         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |              O  C O                        |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         .--------------------------------------------.  
+ |        /                                            /   
+ |       /                                            /    
+ |      /                                            /     
+ |     /                                            /      
+ |    /                                            /       
+ |   /                                            /        
+ |  /                                            /         
+ | /                                            /          
+ |/                                            /           
+ *--------------------------------------------*            
+
+Atomic positions and initial magnetic moments
+
+Positions:
+   0 O      7.986653    8.000000    8.000000    ( 0.0000,  0.0000,  0.0000)
+   1 C      9.170000    8.000000    8.000000    ( 0.0000,  0.0000,  0.0000)
+   2 O     10.333347    8.000000    8.000000    ( 0.0000,  0.0000,  0.0000)
+
+Unit cell:
+           periodic     x           y           z      points  spacing
+  1. axis:    yes   18.320000    0.000000    0.000000    96     0.1908
+  2. axis:    yes    0.000000   16.000000    0.000000    84     0.1905
+  3. axis:    yes    0.000000    0.000000   16.000000    84     0.1905
+
+  Lengths:  18.320000  16.000000  16.000000
+  Angles:   90.000000  90.000000  90.000000
+
+Effective grid spacing dv^(1/3) = 0.1906
+
+     iter     time        total  log10-change:
+                         energy   eigst   dens
+iter:   1 12:47:35   -22.768616   -2.00
+iter:   2 12:47:35   -22.755540   -3.30  -1.90
+iter:   3 12:47:36   -22.734081   -2.89  -1.96
+iter:   4 12:47:36   -22.733394   -4.10  -2.21
+iter:   5 12:47:37   -22.731004c  -3.60  -2.27
+iter:   6 12:47:38   -22.730945c  -4.68  -2.94
+iter:   7 12:47:38   -22.731000c  -4.99  -3.01
+iter:   8 12:47:39   -22.730944c  -5.25  -2.99
+iter:   9 12:47:39   -22.730945c  -5.80  -3.46
+iter:  10 12:47:40   -22.730944c  -6.99  -3.87
+iter:  11 12:47:40   -22.730944c  -7.91c -4.01c
+
+Converged after 11 iterations.
+
+Dipole moment: (0.022360, -0.000000, -0.000001) |e|*Ang
+
+Energy contributions relative to reference atoms: (reference = -5109.332718)
+
+Kinetic:        +20.633056
+Potential:      -23.588716
+External:        +0.000000
+XC:             -19.867350
+Entropy (-ST):   -0.000000
+Local:           +0.092066
+SIC:             +0.000000
+--------------------------
+Free energy:    -22.730944
+Extrapolated:   -22.730944
+
+ Band  Eigenvalues  Occupancy
+    0    -29.10842    2.00000
+    1    -28.02987    2.00000
+    2    -13.82973    2.00000
+    3    -12.64081    2.00000
+    4    -12.60024    2.00000
+    5    -12.60024    2.00000
+    6     -9.01204    2.00000
+    7     -9.01204    2.00000
+    8     -0.94744    0.00000
+    9     -0.46814    0.00000
+   10     -0.46814    0.00000
+   11      0.01407    0.00000
+
+Fermi level: -6.71137
+
+Gap: 8.065 eV
+Transition (v -> c):
+  (s=0, k=0, n=7, [0.00, 0.00, 0.00]) -> (s=0, k=0, n=8, [0.00, 0.00, 0.00])
+No difference between direct/indirect transitions
+
+Forces in eV/Ang:
+  0 O     0.88157    0.00000    0.00010
+  1 C    -1.77899    0.00000    0.00009
+  2 O     0.87501    0.00000    0.00006
+
+System changes: positions 
+
+Initializing position-dependent things.
+
+Density initialized from wave functions
+           .--------------------------------------------.  
+          /|                                            |  
+         / |                                            |  
+        /  |                                            |  
+       /   |                                            |  
+      /    |                                            |  
+     /     |                                            |  
+    /      |                                            |  
+   /       |                                            |  
+  /        |                                            |  
+ *         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |              O C  O                        |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         .--------------------------------------------.  
+ |        /                                            /   
+ |       /                                            /    
+ |      /                                            /     
+ |     /                                            /      
+ |    /                                            /       
+ |   /                                            /        
+ |  /                                            /         
+ | /                                            /          
+ |/                                            /           
+ *--------------------------------------------*            
+
+Atomic positions and initial magnetic moments
+
+Positions:
+   0 O      7.986653    8.000000    8.000000    ( 0.0000,  0.0000,  0.0000)
+   1 C      9.160000    7.990000    8.000000    ( 0.0000,  0.0000,  0.0000)
+   2 O     10.333347    8.000000    8.000000    ( 0.0000,  0.0000,  0.0000)
+
+Unit cell:
+           periodic     x           y           z      points  spacing
+  1. axis:    yes   18.320000    0.000000    0.000000    96     0.1908
+  2. axis:    yes    0.000000   16.000000    0.000000    84     0.1905
+  3. axis:    yes    0.000000    0.000000   16.000000    84     0.1905
+
+  Lengths:  18.320000  16.000000  16.000000
+  Angles:   90.000000  90.000000  90.000000
+
+Effective grid spacing dv^(1/3) = 0.1906
+
+     iter     time        total  log10-change:
+                         energy   eigst   dens
+iter:   1 12:47:41   -22.748693   -2.43
+iter:   2 12:47:42   -22.745481   -3.76  -2.17
+iter:   3 12:47:42   -22.740088   -3.48  -2.24
+iter:   4 12:47:43   -22.739892c  -4.58  -2.49
+iter:   5 12:47:44   -22.739232c  -4.18  -2.56
+iter:   6 12:47:44   -22.739207c  -5.21  -3.19
+iter:   7 12:47:45   -22.739221c  -5.49  -3.26
+iter:   8 12:47:45   -22.739205c  -5.81  -3.31
+iter:   9 12:47:46   -22.739205c  -6.47  -3.83
+iter:  10 12:47:46   -22.739205c  -7.51c -4.16c
+
+Converged after 10 iterations.
+
+Dipole moment: (0.000004, -0.004245, 0.000000) |e|*Ang
+
+Energy contributions relative to reference atoms: (reference = -5109.332718)
+
+Kinetic:        +20.572619
+Potential:      -23.544726
+External:        +0.000000
+XC:             -19.859147
+Entropy (-ST):   -0.000000
+Local:           +0.092050
+SIC:             +0.000000
+--------------------------
+Free energy:    -22.739205
+Extrapolated:   -22.739205
+
+ Band  Eigenvalues  Occupancy
+    0    -29.07025    2.00000
+    1    -28.06525    2.00000
+    2    -13.82722    2.00000
+    3    -12.64283    2.00000
+    4    -12.59342    2.00000
+    5    -12.59340    2.00000
+    6     -9.01644    2.00000
+    7     -9.01627    2.00000
+    8     -0.95595    0.00000
+    9     -0.47051    0.00000
+   10     -0.46484    0.00000
+   11      0.01491    0.00000
+
+Fermi level: -6.71137
+
+Gap: 8.060 eV
+Transition (v -> c):
+  (s=0, k=0, n=7, [0.00, 0.00, 0.00]) -> (s=0, k=0, n=8, [0.00, 0.00, 0.00])
+No difference between direct/indirect transitions
+
+Forces in eV/Ang:
+  0 O     0.04164   -0.07260   -0.00000
+  1 C    -0.00148    0.12560   -0.00000
+  2 O    -0.03540   -0.07236   -0.00000
+
+System changes: positions 
+
+Initializing position-dependent things.
+
+Density initialized from wave functions
+           .--------------------------------------------.  
+          /|                                            |  
+         / |                                            |  
+        /  |                                            |  
+       /   |                                            |  
+      /    |                                            |  
+     /     |                                            |  
+    /      |                                            |  
+   /       |                                            |  
+  /        |                                            |  
+ *         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |              O  C O                        |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         .--------------------------------------------.  
+ |        /                                            /   
+ |       /                                            /    
+ |      /                                            /     
+ |     /                                            /      
+ |    /                                            /       
+ |   /                                            /        
+ |  /                                            /         
+ | /                                            /          
+ |/                                            /           
+ *--------------------------------------------*            
+
+Atomic positions and initial magnetic moments
+
+Positions:
+   0 O      7.986653    8.000000    8.000000    ( 0.0000,  0.0000,  0.0000)
+   1 C      9.160000    8.010000    8.000000    ( 0.0000,  0.0000,  0.0000)
+   2 O     10.333347    8.000000    8.000000    ( 0.0000,  0.0000,  0.0000)
+
+Unit cell:
+           periodic     x           y           z      points  spacing
+  1. axis:    yes   18.320000    0.000000    0.000000    96     0.1908
+  2. axis:    yes    0.000000   16.000000    0.000000    84     0.1905
+  3. axis:    yes    0.000000    0.000000   16.000000    84     0.1905
+
+  Lengths:  18.320000  16.000000  16.000000
+  Angles:   90.000000  90.000000  90.000000
+
+Effective grid spacing dv^(1/3) = 0.1906
+
+     iter     time        total  log10-change:
+                         energy   eigst   dens
+iter:   1 12:47:47   -22.739997   -2.23
+iter:   2 12:47:48   -22.740054   -3.75  -2.55
+iter:   3 12:47:48   -22.739508c  -4.55  -2.57
+iter:   4 12:47:49   -22.739237c  -4.39  -2.75
+iter:   5 12:47:49   -22.739207c  -5.57  -3.17
+iter:   6 12:47:50   -22.739206c  -6.70  -3.66
+iter:   7 12:47:51   -22.739205c  -6.69  -3.80
+iter:   8 12:47:51   -22.739205c  -7.00  -4.07c
+iter:   9 12:47:52   -22.739205c  -7.14  -4.24c
+iter:  10 12:47:52   -22.739205c  -8.01c -4.38c
+
+Converged after 10 iterations.
+
+Dipole moment: (0.000029, 0.004355, -0.000000) |e|*Ang
+
+Energy contributions relative to reference atoms: (reference = -5109.332718)
+
+Kinetic:        +20.570993
+Potential:      -23.543356
+External:        +0.000000
+XC:             -19.858980
+Entropy (-ST):   -0.000000
+Local:           +0.092138
+SIC:             +0.000000
+--------------------------
+Free energy:    -22.739205
+Extrapolated:   -22.739205
+
+ Band  Eigenvalues  Occupancy
+    0    -29.07027    2.00000
+    1    -28.06528    2.00000
+    2    -13.82727    2.00000
+    3    -12.64287    2.00000
+    4    -12.59343    2.00000
+    5    -12.59342    2.00000
+    6     -9.01649    2.00000
+    7     -9.01632    2.00000
+    8     -0.95598    0.00000
+    9     -0.47052    0.00000
+   10     -0.46482    0.00000
+   11      0.01491    0.00000
+
+Fermi level: -6.71137
+
+Gap: 8.060 eV
+Transition (v -> c):
+  (s=0, k=0, n=7, [0.00, 0.00, 0.00]) -> (s=0, k=0, n=8, [0.00, 0.00, 0.00])
+No difference between direct/indirect transitions
+
+Forces in eV/Ang:
+  0 O     0.03846    0.06906    0.00000
+  1 C    -0.00025   -0.13281    0.00000
+  2 O    -0.03906    0.06906    0.00000
+
+System changes: positions 
+
+Initializing position-dependent things.
+
+Density initialized from wave functions
+           .--------------------------------------------.  
+          /|                                            |  
+         / |                                            |  
+        /  |                                            |  
+       /   |                                            |  
+      /    |                                            |  
+     /     |                                            |  
+    /      |                                            |  
+   /       |                                            |  
+  /        |                                            |  
+ *         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |              O C  O                        |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         .--------------------------------------------.  
+ |        /                                            /   
+ |       /                                            /    
+ |      /                                            /     
+ |     /                                            /      
+ |    /                                            /       
+ |   /                                            /        
+ |  /                                            /         
+ | /                                            /          
+ |/                                            /           
+ *--------------------------------------------*            
+
+Atomic positions and initial magnetic moments
+
+Positions:
+   0 O      7.986653    8.000000    8.000000    ( 0.0000,  0.0000,  0.0000)
+   1 C      9.160000    8.000000    7.990000    ( 0.0000,  0.0000,  0.0000)
+   2 O     10.333347    8.000000    8.000000    ( 0.0000,  0.0000,  0.0000)
+
+Unit cell:
+           periodic     x           y           z      points  spacing
+  1. axis:    yes   18.320000    0.000000    0.000000    96     0.1908
+  2. axis:    yes    0.000000   16.000000    0.000000    84     0.1905
+  3. axis:    yes    0.000000    0.000000   16.000000    84     0.1905
+
+  Lengths:  18.320000  16.000000  16.000000
+  Angles:   90.000000  90.000000  90.000000
+
+Effective grid spacing dv^(1/3) = 0.1906
+
+     iter     time        total  log10-change:
+                         energy   eigst   dens
+iter:   1 12:47:53   -22.739594   -2.53
+iter:   2 12:47:54   -22.739625   -4.04  -2.70
+iter:   3 12:47:54   -22.739364c  -4.84  -2.71
+iter:   4 12:47:55   -22.739221c  -4.66  -2.88
+iter:   5 12:47:55   -22.739206c  -5.88  -3.32
+iter:   6 12:47:56   -22.739206c  -6.99  -3.76
+iter:   7 12:47:56   -22.739205c  -6.97  -3.90
+iter:   8 12:47:57   -22.739205c  -7.27  -4.22c
+iter:   9 12:47:57   -22.739205c  -7.16  -4.34c
+iter:  10 12:47:58   -22.739205c  -7.87c -4.36c
+
+Converged after 10 iterations.
+
+Dipole moment: (-0.000021, -0.000002, -0.004350) |e|*Ang
+
+Energy contributions relative to reference atoms: (reference = -5109.332718)
+
+Kinetic:        +20.570894
+Potential:      -23.543280
+External:        +0.000000
+XC:             -19.858961
+Entropy (-ST):   -0.000000
+Local:           +0.092142
+SIC:             +0.000000
+--------------------------
+Free energy:    -22.739205
+Extrapolated:   -22.739205
+
+ Band  Eigenvalues  Occupancy
+    0    -29.07027    2.00000
+    1    -28.06529    2.00000
+    2    -13.82727    2.00000
+    3    -12.64288    2.00000
+    4    -12.59344    2.00000
+    5    -12.59342    2.00000
+    6     -9.01650    2.00000
+    7     -9.01632    2.00000
+    8     -0.95598    0.00000
+    9     -0.47050    0.00000
+   10     -0.46485    0.00000
+   11      0.01491    0.00000
+
+Fermi level: -6.71137
+
+Gap: 8.060 eV
+Transition (v -> c):
+  (s=0, k=0, n=7, [0.00, 0.00, 0.00]) -> (s=0, k=0, n=8, [0.00, 0.00, 0.00])
+No difference between direct/indirect transitions
+
+Forces in eV/Ang:
+  0 O     0.03891   -0.00175   -0.06709
+  1 C     0.00035    0.00041    0.13238
+  2 O    -0.03862   -0.00177   -0.06711
+
+System changes: positions 
+
+Initializing position-dependent things.
+
+Density initialized from wave functions
+           .--------------------------------------------.  
+          /|                                            |  
+         / |                                            |  
+        /  |                                            |  
+       /   |                                            |  
+      /    |                                            |  
+     /     |                                            |  
+    /      |                                            |  
+   /       |                                            |  
+  /        |                                            |  
+ *         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |              O C  O                        |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         .--------------------------------------------.  
+ |        /                                            /   
+ |       /                                            /    
+ |      /                                            /     
+ |     /                                            /      
+ |    /                                            /       
+ |   /                                            /        
+ |  /                                            /         
+ | /                                            /          
+ |/                                            /           
+ *--------------------------------------------*            
+
+Atomic positions and initial magnetic moments
+
+Positions:
+   0 O      7.986653    8.000000    8.000000    ( 0.0000,  0.0000,  0.0000)
+   1 C      9.160000    8.000000    8.010000    ( 0.0000,  0.0000,  0.0000)
+   2 O     10.333347    8.000000    8.000000    ( 0.0000,  0.0000,  0.0000)
+
+Unit cell:
+           periodic     x           y           z      points  spacing
+  1. axis:    yes   18.320000    0.000000    0.000000    96     0.1908
+  2. axis:    yes    0.000000   16.000000    0.000000    84     0.1905
+  3. axis:    yes    0.000000    0.000000   16.000000    84     0.1905
+
+  Lengths:  18.320000  16.000000  16.000000
+  Angles:   90.000000  90.000000  90.000000
+
+Effective grid spacing dv^(1/3) = 0.1906
+
+     iter     time        total  log10-change:
+                         energy   eigst   dens
+iter:   1 12:47:59   -22.739989   -2.23
+iter:   2 12:47:59   -22.740047   -3.75  -2.55
+iter:   3 12:48:00   -22.739508c  -4.56  -2.57
+iter:   4 12:48:00   -22.739236c  -4.39  -2.75
+iter:   5 12:48:01   -22.739206c  -5.57  -3.18
+iter:   6 12:48:01   -22.739206c  -6.71  -3.70
+iter:   7 12:48:02   -22.739205c  -6.73  -3.84
+iter:   8 12:48:03   -22.739205c  -7.02  -4.07c
+iter:   9 12:48:03   -22.739205c  -7.19  -4.27c
+iter:  10 12:48:04   -22.739205c  -7.93c -4.38c
+
+Converged after 10 iterations.
+
+Dipole moment: (0.000030, -0.000000, 0.004353) |e|*Ang
+
+Energy contributions relative to reference atoms: (reference = -5109.332718)
+
+Kinetic:        +20.570535
+Potential:      -23.542963
+External:        +0.000000
+XC:             -19.858914
+Entropy (-ST):   -0.000000
+Local:           +0.092138
+SIC:             +0.000000
+--------------------------
+Free energy:    -22.739205
+Extrapolated:   -22.739205
+
+ Band  Eigenvalues  Occupancy
+    0    -29.07028    2.00000
+    1    -28.06529    2.00000
+    2    -13.82728    2.00000
+    3    -12.64290    2.00000
+    4    -12.59343    2.00000
+    5    -12.59342    2.00000
+    6     -9.01651    2.00000
+    7     -9.01634    2.00000
+    8     -0.95598    0.00000
+    9     -0.47052    0.00000
+   10     -0.46483    0.00000
+   11      0.01491    0.00000
+
+Fermi level: -6.71137
+
+Gap: 8.060 eV
+Transition (v -> c):
+  (s=0, k=0, n=7, [0.00, 0.00, 0.00]) -> (s=0, k=0, n=8, [0.00, 0.00, 0.00])
+No difference between direct/indirect transitions
+
+Forces in eV/Ang:
+  0 O     0.03858   -0.00000    0.06803
+  1 C    -0.00028   -0.00000   -0.13237
+  2 O    -0.03924   -0.00000    0.06805
+
+System changes: positions 
+
+Initializing position-dependent things.
+
+Density initialized from wave functions
+           .--------------------------------------------.  
+          /|                                            |  
+         / |                                            |  
+        /  |                                            |  
+       /   |                                            |  
+      /    |                                            |  
+     /     |                                            |  
+    /      |                                            |  
+   /       |                                            |  
+  /        |                                            |  
+ *         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |              O C  O                        |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         .--------------------------------------------.  
+ |        /                                            /   
+ |       /                                            /    
+ |      /                                            /     
+ |     /                                            /      
+ |    /                                            /       
+ |   /                                            /        
+ |  /                                            /         
+ | /                                            /          
+ |/                                            /           
+ *--------------------------------------------*            
+
+Atomic positions and initial magnetic moments
+
+Positions:
+   0 O      7.986653    8.000000    8.000000    ( 0.0000,  0.0000,  0.0000)
+   1 C      9.160000    8.000000    8.000000    ( 0.0000,  0.0000,  0.0000)
+   2 O     10.323347    8.000000    8.000000    ( 0.0000,  0.0000,  0.0000)
+
+Unit cell:
+           periodic     x           y           z      points  spacing
+  1. axis:    yes   18.320000    0.000000    0.000000    96     0.1908
+  2. axis:    yes    0.000000   16.000000    0.000000    84     0.1905
+  3. axis:    yes    0.000000    0.000000   16.000000    84     0.1905
+
+  Lengths:  18.320000  16.000000  16.000000
+  Angles:   90.000000  90.000000  90.000000
+
+Effective grid spacing dv^(1/3) = 0.1906
+
+     iter     time        total  log10-change:
+                         energy   eigst   dens
+iter:   1 12:48:05   -22.741745   -2.54
+iter:   2 12:48:05   -22.739576   -4.01  -2.24
+iter:   3 12:48:06   -22.735747c  -3.60  -2.31
+iter:   4 12:48:06   -22.735693c  -4.91  -2.68
+iter:   5 12:48:07   -22.735349c  -4.33  -2.72
+iter:   6 12:48:07   -22.735347c  -5.17  -3.15
+iter:   7 12:48:08   -22.735296c  -5.14  -3.11
+iter:   8 12:48:08   -22.735293c  -6.20  -3.54
+iter:   9 12:48:09   -22.735294c  -6.38  -3.67
+iter:  10 12:48:09   -22.735292c  -6.48  -3.79
+iter:  11 12:48:10   -22.735292c  -8.07c -4.41c
+
+Converged after 11 iterations.
+
+Dipole moment: (0.011199, -0.000000, 0.000083) |e|*Ang
+
+Energy contributions relative to reference atoms: (reference = -5109.332718)
+
+Kinetic:        +21.863411
+Potential:      -24.554201
+External:        +0.000000
+XC:             -20.136475
+Entropy (-ST):   -0.000000
+Local:           +0.091974
+SIC:             +0.000000
+--------------------------
+Free energy:    -22.735292
+Extrapolated:   -22.735292
+
+ Band  Eigenvalues  Occupancy
+    0    -29.13803    2.00000
+    1    -28.11473    2.00000
+    2    -13.80045    2.00000
+    3    -12.64085    2.00000
+    4    -12.63926    2.00000
+    5    -12.63926    2.00000
+    6     -9.01836    2.00000
+    7     -9.01836    2.00000
+    8     -0.92701    0.00000
+    9     -0.38232    0.00000
+   10     -0.38229    0.00000
+   11      0.01570    0.00000
+
+Fermi level: -6.71137
+
+Gap: 8.091 eV
+Transition (v -> c):
+  (s=0, k=0, n=7, [0.00, 0.00, 0.00]) -> (s=0, k=0, n=8, [0.00, 0.00, 0.00])
+No difference between direct/indirect transitions
+
+Forces in eV/Ang:
+  0 O    -0.03454   -0.00000   -0.00623
+  1 C    -0.92246   -0.00000   -0.00527
+  2 O     0.96330    0.00000   -0.00609
+
+System changes: positions 
+
+Initializing position-dependent things.
+
+Density initialized from wave functions
+           .--------------------------------------------.  
+          /|                                            |  
+         / |                                            |  
+        /  |                                            |  
+       /   |                                            |  
+      /    |                                            |  
+     /     |                                            |  
+    /      |                                            |  
+   /       |                                            |  
+  /        |                                            |  
+ *         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |              O C  O                        |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         .--------------------------------------------.  
+ |        /                                            /   
+ |       /                                            /    
+ |      /                                            /     
+ |     /                                            /      
+ |    /                                            /       
+ |   /                                            /        
+ |  /                                            /         
+ | /                                            /          
+ |/                                            /           
+ *--------------------------------------------*            
+
+Atomic positions and initial magnetic moments
+
+Positions:
+   0 O      7.986653    8.000000    8.000000    ( 0.0000,  0.0000,  0.0000)
+   1 C      9.160000    8.000000    8.000000    ( 0.0000,  0.0000,  0.0000)
+   2 O     10.343347    8.000000    8.000000    ( 0.0000,  0.0000,  0.0000)
+
+Unit cell:
+           periodic     x           y           z      points  spacing
+  1. axis:    yes   18.320000    0.000000    0.000000    96     0.1908
+  2. axis:    yes    0.000000   16.000000    0.000000    84     0.1905
+  3. axis:    yes    0.000000    0.000000   16.000000    84     0.1905
+
+  Lengths:  18.320000  16.000000  16.000000
+  Angles:   90.000000  90.000000  90.000000
+
+Effective grid spacing dv^(1/3) = 0.1906
+
+     iter     time        total  log10-change:
+                         energy   eigst   dens
+iter:   1 12:48:11   -22.759662   -2.22
+iter:   2 12:48:11   -22.750773   -3.65  -1.93
+iter:   3 12:48:12   -22.736299   -3.06  -2.01
+iter:   4 12:48:12   -22.735975   -4.49  -2.43
+iter:   5 12:48:13   -22.734982c  -3.85  -2.48
+iter:   6 12:48:14   -22.735072c  -4.51  -2.87
+iter:   7 12:48:14   -22.734782c  -4.63  -2.78
+iter:   8 12:48:15   -22.734779c  -5.90  -3.33
+iter:   9 12:48:15   -22.734783c  -6.45  -3.43
+iter:  10 12:48:16   -22.734781c  -6.15  -3.58
+iter:  11 12:48:16   -22.734781c  -7.44c -4.17c
+
+Converged after 11 iterations.
+
+Dipole moment: (-0.011125, 0.000000, -0.000001) |e|*Ang
+
+Energy contributions relative to reference atoms: (reference = -5109.332718)
+
+Kinetic:        +19.356829
+Potential:      -22.589452
+External:        +0.000000
+XC:             -19.592796
+Entropy (-ST):   -0.000000
+Local:           +0.090638
+SIC:             +0.000000
+--------------------------
+Free energy:    -22.734781
+Extrapolated:   -22.734781
+
+ Band  Eigenvalues  Occupancy
+    0    -29.02235    2.00000
+    1    -27.99899    2.00000
+    2    -13.85465    2.00000
+    3    -12.64361    2.00000
+    4    -12.55177    2.00000
+    5    -12.55177    2.00000
+    6     -9.01250    2.00000
+    7     -9.01250    2.00000
+    8     -0.96776    0.00000
+    9     -0.55499    0.00000
+   10     -0.55499    0.00000
+   11      0.01256    0.00000
+
+Fermi level: -6.71137
+
+Gap: 8.045 eV
+Transition (v -> c):
+  (s=0, k=0, n=7, [0.00, 0.00, 0.00]) -> (s=0, k=0, n=8, [0.00, 0.00, 0.00])
+No difference between direct/indirect transitions
+
+Forces in eV/Ang:
+  0 O     0.11153   -0.00000    0.00010
+  1 C     0.85124   -0.00000    0.00009
+  2 O    -0.96114   -0.00000    0.00009
+
+System changes: positions 
+
+Initializing position-dependent things.
+
+Density initialized from wave functions
+           .--------------------------------------------.  
+          /|                                            |  
+         / |                                            |  
+        /  |                                            |  
+       /   |                                            |  
+      /    |                                            |  
+     /     |                                            |  
+    /      |                                            |  
+   /       |                                            |  
+  /        |                                            |  
+ *         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |              O C  O                        |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         .--------------------------------------------.  
+ |        /                                            /   
+ |       /                                            /    
+ |      /                                            /     
+ |     /                                            /      
+ |    /                                            /       
+ |   /                                            /        
+ |  /                                            /         
+ | /                                            /          
+ |/                                            /           
+ *--------------------------------------------*            
+
+Atomic positions and initial magnetic moments
+
+Positions:
+   0 O      7.986653    8.000000    8.000000    ( 0.0000,  0.0000,  0.0000)
+   1 C      9.160000    8.000000    8.000000    ( 0.0000,  0.0000,  0.0000)
+   2 O     10.333347    7.990000    8.000000    ( 0.0000,  0.0000,  0.0000)
+
+Unit cell:
+           periodic     x           y           z      points  spacing
+  1. axis:    yes   18.320000    0.000000    0.000000    96     0.1908
+  2. axis:    yes    0.000000   16.000000    0.000000    84     0.1905
+  3. axis:    yes    0.000000    0.000000   16.000000    84     0.1905
+
+  Lengths:  18.320000  16.000000  16.000000
+  Angles:   90.000000  90.000000  90.000000
+
+Effective grid spacing dv^(1/3) = 0.1906
+
+     iter     time        total  log10-change:
+                         energy   eigst   dens
+iter:   1 12:48:17   -22.745737   -2.67
+iter:   2 12:48:18   -22.743618   -4.16  -2.25
+iter:   3 12:48:18   -22.740013c  -3.64  -2.32
+iter:   4 12:48:19   -22.739974c  -4.92  -2.72
+iter:   5 12:48:19   -22.739671c  -4.34  -2.75
+iter:   6 12:48:20   -22.739676c  -5.29  -3.19
+iter:   7 12:48:20   -22.739630c  -5.23  -3.13
+iter:   8 12:48:21   -22.739627c  -6.30  -3.59
+iter:   9 12:48:21   -22.739628c  -6.54  -3.72
+iter:  10 12:48:22   -22.739627c  -6.62  -3.85
+iter:  11 12:48:23   -22.739627c  -8.13c -4.45c
+
+Converged after 11 iterations.
+
+Dipole moment: (0.000057, 0.002195, 0.000000) |e|*Ang
+
+Energy contributions relative to reference atoms: (reference = -5109.332718)
+
+Kinetic:        +20.567438
+Potential:      -23.541840
+External:        +0.000000
+XC:             -19.859103
+Entropy (-ST):   -0.000000
+Local:           +0.093879
+SIC:             +0.000000
+--------------------------
+Free energy:    -22.739627
+Extrapolated:   -22.739627
+
+ Band  Eigenvalues  Occupancy
+    0    -29.07072    2.00000
+    1    -28.06608    2.00000
+    2    -13.82739    2.00000
+    3    -12.64314    2.00000
+    4    -12.59384    2.00000
+    5    -12.59381    2.00000
+    6     -9.01689    2.00000
+    7     -9.01680    2.00000
+    8     -0.94929    0.00000
+    9     -0.47025    0.00000
+   10     -0.46877    0.00000
+   11      0.01434    0.00000
+
+Fermi level: -6.71137
+
+Gap: 8.068 eV
+Transition (v -> c):
+  (s=0, k=0, n=7, [0.00, 0.00, 0.00]) -> (s=0, k=0, n=8, [0.00, 0.00, 0.00])
+No difference between direct/indirect transitions
+
+Forces in eV/Ang:
+  0 O     0.03304    0.03154   -0.00000
+  1 C     0.00429   -0.06916   -0.00000
+  2 O    -0.04115    0.04122   -0.00000
+
+System changes: positions 
+
+Initializing position-dependent things.
+
+Density initialized from wave functions
+           .--------------------------------------------.  
+          /|                                            |  
+         / |                                            |  
+        /  |                                            |  
+       /   |                                            |  
+      /    |                                            |  
+     /     |                                            |  
+    /      |                                            |  
+   /       |                                            |  
+  /        |                                            |  
+ *         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |              O C  O                        |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         .--------------------------------------------.  
+ |        /                                            /   
+ |       /                                            /    
+ |      /                                            /     
+ |     /                                            /      
+ |    /                                            /       
+ |   /                                            /        
+ |  /                                            /         
+ | /                                            /          
+ |/                                            /           
+ *--------------------------------------------*            
+
+Atomic positions and initial magnetic moments
+
+Positions:
+   0 O      7.986653    8.000000    8.000000    ( 0.0000,  0.0000,  0.0000)
+   1 C      9.160000    8.000000    8.000000    ( 0.0000,  0.0000,  0.0000)
+   2 O     10.333347    8.010000    8.000000    ( 0.0000,  0.0000,  0.0000)
+
+Unit cell:
+           periodic     x           y           z      points  spacing
+  1. axis:    yes   18.320000    0.000000    0.000000    96     0.1908
+  2. axis:    yes    0.000000   16.000000    0.000000    84     0.1905
+  3. axis:    yes    0.000000    0.000000   16.000000    84     0.1905
+
+  Lengths:  18.320000  16.000000  16.000000
+  Angles:   90.000000  90.000000  90.000000
+
+Effective grid spacing dv^(1/3) = 0.1906
+
+     iter     time        total  log10-change:
+                         energy   eigst   dens
+iter:   1 12:48:23   -22.739902   -2.58
+iter:   2 12:48:24   -22.739934   -4.11  -2.79
+iter:   3 12:48:25   -22.739729c  -4.95  -2.81
+iter:   4 12:48:25   -22.739633c  -4.98  -3.01
+iter:   5 12:48:26   -22.739628c  -5.97  -3.46
+iter:   6 12:48:26   -22.739628c  -6.66  -3.74
+iter:   7 12:48:27   -22.739627c  -6.71  -3.74
+iter:   8 12:48:27   -22.739627c  -7.53c -4.35c
+
+Converged after 8 iterations.
+
+Dipole moment: (-0.000082, -0.002100, 0.000000) |e|*Ang
+
+Energy contributions relative to reference atoms: (reference = -5109.332718)
+
+Kinetic:        +20.578525
+Potential:      -23.549880
+External:        +0.000000
+XC:             -19.860575
+Entropy (-ST):   -0.000000
+Local:           +0.092303
+SIC:             +0.000000
+--------------------------
+Free energy:    -22.739627
+Extrapolated:   -22.739627
+
+ Band  Eigenvalues  Occupancy
+    0    -29.07038    2.00000
+    1    -28.06568    2.00000
+    2    -13.82700    2.00000
+    3    -12.64271    2.00000
+    4    -12.59362    2.00000
+    5    -12.59358    2.00000
+    6     -9.01639    2.00000
+    7     -9.01631    2.00000
+    8     -0.94921    0.00000
+    9     -0.47008    0.00000
+   10     -0.46855    0.00000
+   11      0.01435    0.00000
+
+Fermi level: -6.71137
+
+Gap: 8.067 eV
+Transition (v -> c):
+  (s=0, k=0, n=7, [0.00, 0.00, 0.00]) -> (s=0, k=0, n=8, [0.00, 0.00, 0.00])
+No difference between direct/indirect transitions
+
+Forces in eV/Ang:
+  0 O     0.03481   -0.02714   -0.00000
+  1 C     0.00478    0.06697   -0.00000
+  2 O    -0.03809   -0.05066    0.00000
+
+System changes: positions 
+
+Initializing position-dependent things.
+
+Density initialized from wave functions
+           .--------------------------------------------.  
+          /|                                            |  
+         / |                                            |  
+        /  |                                            |  
+       /   |                                            |  
+      /    |                                            |  
+     /     |                                            |  
+    /      |                                            |  
+   /       |                                            |  
+  /        |                                            |  
+ *         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |              O C  O                        |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         .--------------------------------------------.  
+ |        /                                            /   
+ |       /                                            /    
+ |      /                                            /     
+ |     /                                            /      
+ |    /                                            /       
+ |   /                                            /        
+ |  /                                            /         
+ | /                                            /          
+ |/                                            /           
+ *--------------------------------------------*            
+
+Atomic positions and initial magnetic moments
+
+Positions:
+   0 O      7.986653    8.000000    8.000000    ( 0.0000,  0.0000,  0.0000)
+   1 C      9.160000    8.000000    8.000000    ( 0.0000,  0.0000,  0.0000)
+   2 O     10.333347    8.000000    7.990000    ( 0.0000,  0.0000,  0.0000)
+
+Unit cell:
+           periodic     x           y           z      points  spacing
+  1. axis:    yes   18.320000    0.000000    0.000000    96     0.1908
+  2. axis:    yes    0.000000   16.000000    0.000000    84     0.1905
+  3. axis:    yes    0.000000    0.000000   16.000000    84     0.1905
+
+  Lengths:  18.320000  16.000000  16.000000
+  Angles:   90.000000  90.000000  90.000000
+
+Effective grid spacing dv^(1/3) = 0.1906
+
+     iter     time        total  log10-change:
+                         energy   eigst   dens
+iter:   1 12:48:28   -22.739758   -2.88
+iter:   2 12:48:29   -22.739777   -4.40  -2.95
+iter:   3 12:48:29   -22.739681c  -5.28  -2.96
+iter:   4 12:48:30   -22.739628c  -5.23  -3.14
+iter:   5 12:48:30   -22.739628c  -6.21  -3.68
+iter:   6 12:48:31   -22.739627c  -7.14  -4.10c
+iter:   7 12:48:31   -22.739627c  -7.21  -4.24c
+iter:   8 12:48:32   -22.739627c  -8.18c -4.59c
+
+Converged after 8 iterations.
+
+Dipole moment: (-0.000009, -0.000019, 0.002105) |e|*Ang
+
+Energy contributions relative to reference atoms: (reference = -5109.332718)
+
+Kinetic:        +20.572590
+Potential:      -23.544782
+External:        +0.000000
+XC:             -19.859681
+Entropy (-ST):   -0.000000
+Local:           +0.092246
+SIC:             +0.000000
+--------------------------
+Free energy:    -22.739627
+Extrapolated:   -22.739627
+
+ Band  Eigenvalues  Occupancy
+    0    -29.07044    2.00000
+    1    -28.06582    2.00000
+    2    -13.82726    2.00000
+    3    -12.64303    2.00000
+    4    -12.59364    2.00000
+    5    -12.59361    2.00000
+    6     -9.01672    2.00000
+    7     -9.01664    2.00000
+    8     -0.94920    0.00000
+    9     -0.47004    0.00000
+   10     -0.46855    0.00000
+   11      0.01435    0.00000
+
+Fermi level: -6.71137
+
+Gap: 8.067 eV
+Transition (v -> c):
+  (s=0, k=0, n=7, [0.00, 0.00, 0.00]) -> (s=0, k=0, n=8, [0.00, 0.00, 0.00])
+No difference between direct/indirect transitions
+
+Forces in eV/Ang:
+  0 O     0.03654   -0.00414    0.02952
+  1 C     0.00341   -0.00147   -0.06689
+  2 O    -0.04100    0.00209    0.04940
+
+System changes: positions 
+
+Initializing position-dependent things.
+
+Density initialized from wave functions
+           .--------------------------------------------.  
+          /|                                            |  
+         / |                                            |  
+        /  |                                            |  
+       /   |                                            |  
+      /    |                                            |  
+     /     |                                            |  
+    /      |                                            |  
+   /       |                                            |  
+  /        |                                            |  
+ *         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |              O C  O                        |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         |                                            |  
+ |         .--------------------------------------------.  
+ |        /                                            /   
+ |       /                                            /    
+ |      /                                            /     
+ |     /                                            /      
+ |    /                                            /       
+ |   /                                            /        
+ |  /                                            /         
+ | /                                            /          
+ |/                                            /           
+ *--------------------------------------------*            
+
+Atomic positions and initial magnetic moments
+
+Positions:
+   0 O      7.986653    8.000000    8.000000    ( 0.0000,  0.0000,  0.0000)
+   1 C      9.160000    8.000000    8.000000    ( 0.0000,  0.0000,  0.0000)
+   2 O     10.333347    8.000000    8.010000    ( 0.0000,  0.0000,  0.0000)
+
+Unit cell:
+           periodic     x           y           z      points  spacing
+  1. axis:    yes   18.320000    0.000000    0.000000    96     0.1908
+  2. axis:    yes    0.000000   16.000000    0.000000    84     0.1905
+  3. axis:    yes    0.000000    0.000000   16.000000    84     0.1905
+
+  Lengths:  18.320000  16.000000  16.000000
+  Angles:   90.000000  90.000000  90.000000
+
+Effective grid spacing dv^(1/3) = 0.1906
+
+     iter     time        total  log10-change:
+                         energy   eigst   dens
+iter:   1 12:48:33   -22.739895   -2.58
+iter:   2 12:48:33   -22.739929   -4.11  -2.79
+iter:   3 12:48:34   -22.739732c  -4.96  -2.81
+iter:   4 12:48:34   -22.739632c  -4.97  -3.00
+iter:   5 12:48:35   -22.739628c  -5.97  -3.46
+iter:   6 12:48:35   -22.739628c  -6.60  -3.75
+iter:   7 12:48:36   -22.739627c  -6.69  -3.74
+iter:   8 12:48:37   -22.739627c  -7.52c -4.33c
+
+Converged after 8 iterations.
+
+Dipole moment: (-0.000081, 0.000000, -0.002112) |e|*Ang
+
+Energy contributions relative to reference atoms: (reference = -5109.332718)
+
+Kinetic:        +20.578961
+Potential:      -23.550248
+External:        +0.000000
+XC:             -19.860646
+Entropy (-ST):   -0.000000
+Local:           +0.092306
+SIC:             +0.000000
+--------------------------
+Free energy:    -22.739627
+Extrapolated:   -22.739627
+
+ Band  Eigenvalues  Occupancy
+    0    -29.07038    2.00000
+    1    -28.06567    2.00000
+    2    -13.82697    2.00000
+    3    -12.64269    2.00000
+    4    -12.59362    2.00000
+    5    -12.59359    2.00000
+    6     -9.01637    2.00000
+    7     -9.01628    2.00000
+    8     -0.94921    0.00000
+    9     -0.47008    0.00000
+   10     -0.46856    0.00000
+   11      0.01435    0.00000
+
+Fermi level: -6.71137
+
+Gap: 8.067 eV
+Transition (v -> c):
+  (s=0, k=0, n=7, [0.00, 0.00, 0.00]) -> (s=0, k=0, n=8, [0.00, 0.00, 0.00])
+No difference between direct/indirect transitions

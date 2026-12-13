@@ -1,0 +1,47 @@
+{
+  "windows": [
+    {
+      "window": 24,
+      "t_start_fs": 960.0,
+      "t_end_fs": 1000.0,
+      "trajectories": 18,
+      "seeds": [
+        1234,
+        2345,
+        3456,
+        4567,
+        5678,
+        6789
+      ],
+      "clipped_feature_values": 0,
+      "qsvm_bandwidths": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "kernels": [
+        {
+          "name": "w24_all",
+          "circuits": 153
+        }
+      ],
+      "circuits": 153
+    }
+  ],
+  "total_circuits": 153,
+  "shots": 512,
+  "total_shots": 78336,
+  "scaling": "fixed",
+  "feature_range_ang": [
+    2.0,
+    6.0
+  ],
+  "qubits": 3,
+  "feature_map": "zz_feature_map",
+  "reps": 1,
+  "entanglement": "linear",
+  "qsvm_bandwidth": "auto"
+}

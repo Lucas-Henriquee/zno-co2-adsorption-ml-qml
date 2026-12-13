@@ -17,15 +17,21 @@ from typing import Any
 
 import yaml
 from scripts.common.md_inputs import find_md_summaries
+from scripts.workflows.active_environment import active_environment
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_CONFIG = PROJECT_ROOT / "configs" / "datasets" / "zno_existing_results.yaml"
-METHOD_ORDER = ("tddft", "multitech", "qml_features")
+METHOD_ORDER = ("tddft", "multitech")
 MODULES = {
     "tddft": "scripts.datasets.prepare_tddft_qml_dataset",
     "multitech": "scripts.datasets.prepare_multitech_dataset",
-    "qml_features": "scripts.datasets.export_qml_dataset",
+}
+# Retired: one row per site (3 rows, one per class) from the screening ranking, which
+# cannot be split into training and test data.
+RETIRED_METHODS = {
+    "qml_features": "it gave one row per site (3 rows, one per class), which cannot be split "
+    "into training and test data",
 }
 
 
@@ -36,12 +42,11 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "methods",
         nargs="*",
-        help="One or more methods, or 'all'. Available: tddft, multitech, qml_features.",
+        help="One or more methods, or 'all'. Available: tddft, multitech.",
     )
     parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
     parser.add_argument("--run-id", help="Safe directory name for this dataset generation run.")
     parser.add_argument("--source-results", type=Path, help="Override input.results_dir.")
-    parser.add_argument("--ranking", type=Path, help="Override the ranked candidate input file.")
     parser.add_argument(
         "--dry-run",
         action="store_true",
@@ -83,6 +88,9 @@ def normalize_methods(raw_methods: list[str]) -> list[str]:
     if not raw_methods:
         fail("Select at least one method or use 'all'.")
     normalized = [name.lower() for name in raw_methods]
+    retired = [name for name in normalized if name in RETIRED_METHODS]
+    if retired:
+        fail(f"Method '{retired[0]}' was retired: {RETIRED_METHODS[retired[0]]}.")
     if "all" in normalized:
         if len(normalized) != 1:
             fail("Use 'all' by itself, without additional method names.")
@@ -154,7 +162,6 @@ def collect_inputs(
     method: str,
     config: dict[str, Any],
     source_results: Path,
-    ranking_override: Path | None,
 ) -> list[Path]:
     input_config = require_mapping(config, "input")
     settings = method_config(config, method)
@@ -175,37 +182,49 @@ def collect_inputs(
             paths.extend(transition_files)
 
     elif method == "multitech":
-        targets = settings.get("targets", ["summary", "expanded", "md_windows"])
+        targets = settings.get("targets", ["summary", "md_windows"])
         if not isinstance(targets, list) or not targets:
             fail("methods.multitech.targets must be a non-empty list.")
-        valid_targets = {"summary", "expanded", "md_windows"}
+        if "expanded" in [str(item) for item in targets]:
+            fail(
+                "The multitech 'expanded' target was removed (cartesian product that leaked "
+                "the site label); use summary and md_windows."
+            )
+        valid_targets = {"summary", "md_windows"}
         unknown = [str(item) for item in targets if str(item) not in valid_targets]
         if unknown:
             fail(f"Unknown multitech targets: {', '.join(unknown)}")
         windows = int(settings.get("md_windows_per_site", 10))
-        if windows <= 0:
-            fail("methods.multitech.md_windows_per_site must be positive.")
+        if windows < 0:
+            fail("methods.multitech.md_windows_per_site must be zero (no cap) or positive.")
 
-        if any(target in targets for target in ["summary", "expanded"]):
+        if "summary" in targets:
+            # DFT is required; TDDFT, CO2RR and MD are joined one to one when present.
+            paths.append(source_results / "dft_summary.csv")
             paths.extend(
                 source_results / name
-                for name in ["tddft_summary.csv", "dft_summary.csv", "co2rr_pathway_summary.csv"]
+                for name in ["tddft_summary.csv", "co2rr_pathway_summary.csv"]
+                if (source_results / name).is_file()
             )
-        if "expanded" in targets:
-            transitions = sorted(source_results.glob("tddft/*/*/transitions.csv"))
-            if not transitions:
-                fail(f"No TDDFT transition files found below: {source_results / 'tddft'}")
-            paths.extend(transitions)
-        if any(target in targets for target in ["summary", "expanded", "md_windows"]):
-            md_files = find_md_summaries(source_results)
-            paths.extend(md_files)
-
-    elif method == "qml_features":
-        if ranking_override is not None:
-            ranking = resolve_project_path(ranking_override)
-        else:
-            ranking = resolve_source_path(input_config.get("ranking"), source_results, "ranking")
-        paths.append(ranking)
+            try:
+                paths.extend(find_md_summaries(source_results))
+            except FileNotFoundError:
+                pass
+        if "md_windows" in targets:
+            try:
+                md_tables = find_md_summaries(source_results)
+            except FileNotFoundError as exc:
+                fail(f"{exc}; the md_windows target needs the MD of the simulation run.")
+            paths.extend(md_tables)
+            # Optional per-frame site analysis (scripts/analysis/md_trajectory_analysis.py).
+            paths.extend(
+                path.parent / "md_frame_analysis.csv"
+                for path in md_tables
+                if (path.parent / "md_frame_analysis.csv").is_file()
+            )
+        block_length_fs = settings.get("block_length_fs")
+        if block_length_fs is not None and float(block_length_fs) <= 0:
+            fail("methods.multitech.block_length_fs must be positive or null.")
 
     missing = [path for path in paths if not path.is_file()]
     if missing:
@@ -217,7 +236,6 @@ def build_command(
     method: str,
     config: dict[str, Any],
     source_results: Path,
-    ranking_override: Path | None,
     run_dir: Path,
 ) -> list[str]:
     settings = method_config(config, method)
@@ -244,29 +262,27 @@ def build_command(
     if method == "multitech":
         targets = [
             str(item)
-            for item in settings.get("targets", ["summary", "expanded", "md_windows"])
+            for item in settings.get("targets", ["summary", "md_windows"])
         ]
-        return [
+        result = [
             *command,
             "--results-dir", str(source_results),
             "--output-dir", str(run_dir / "multitech"),
             "--targets", *targets,
             "--md-windows-per-site", str(int(settings.get("md_windows_per_site", 10))),
         ]
+        for key, option in [
+            ("block_tau_factor", "--block-tau-factor"),
+            ("block_length_fs", "--block-length-fs"),
+            ("min_block_length_fs", "--min-block-length-fs"),
+            ("equilibration_fs", "--equilibration-fs"),
+        ]:
+            if settings.get(key) is not None:
+                result.extend([option, str(float(settings[key]))])
+        return result
 
-    if ranking_override is not None:
-        ranking = resolve_project_path(ranking_override)
-    else:
-        ranking = resolve_source_path(input_config.get("ranking"), source_results, "ranking")
-    result = [
-        *command,
-        "--ranking", str(ranking),
-        "--output", str(run_dir / "qml_features" / "qml_features.csv"),
-    ]
-    default_material = settings.get("default_material")
-    if default_material:
-        result.extend(["--default-material", str(default_material)])
-    return result
+    fail(f"Unknown method: {method}")
+    return []  # not reached
 
 
 def input_inventory(paths: list[Path]) -> list[dict[str, Any]]:
@@ -338,11 +354,11 @@ def main() -> None:
     run_dir = (output_root / run_id).resolve()
 
     inputs_by_method = {
-        method: collect_inputs(method, config, source_results, args.ranking)
+        method: collect_inputs(method, config, source_results)
         for method in selected_methods
     }
     commands = {
-        method: build_command(method, config, source_results, args.ranking, run_dir)
+        method: build_command(method, config, source_results, run_dir)
         for method in selected_methods
     }
 
@@ -367,10 +383,7 @@ def main() -> None:
 
     all_inputs = list(dict.fromkeys(path for paths in inputs_by_method.values() for path in paths))
     execution = require_mapping(config, "execution")
-    environment_name = os.environ.get(
-        "QML_ZNO_ACTIVE_ENVIRONMENT",
-        str(execution.get("environment", "qml-zno-modeling")),
-    )
+    environment_name = active_environment(str(execution.get("environment", "qml-zno-modeling")))
     manifest_path = run_dir / "run_manifest.json"
     manifest: dict[str, Any] = {
         "schema_version": 1,

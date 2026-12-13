@@ -1,1 +1,0 @@
-"""Preserved historical plotting implementations."""

@@ -10,7 +10,15 @@ try:
 except ImportError as exc:
     raise SystemExit("NumPy is required. Install with: pip install numpy") from exc
 
-from scripts.common.project_config import ADSORPTION_SITES, CO2_SITE_HEIGHTS, GEOMETRY_DIR, MATERIALS, ensure_directories
+from scripts.common.project_config import (
+    CARBONATE_CO_BOND_ANGSTROM,
+    CARBONATE_OCO_ANGLE_DEG,
+    CO2_SITE_HEIGHTS,
+    DFT_SITES,
+    GEOMETRY_DIR,
+    MATERIALS,
+    ensure_directories,
+)
 
 
 def _require_ase() -> None:
@@ -28,7 +36,8 @@ def build_bulk(material: str):
     if material == "ZnO":
         return crystal(
             symbols=["Zn", "O"],
-            basis=[(0.0, 0.0, 0.0), (0.0, 0.0, 0.3825)],
+            # Wurtzite: Zn and O on Wyckoff 2b (1/3, 2/3, z); (0, 0, z) stacks all atoms on one line.
+            basis=[(1 / 3, 2 / 3, 0.0), (1 / 3, 2 / 3, 0.3825)],
             spacegroup=186,
             cellpar=[3.249, 3.249, 5.206, 90.0, 90.0, 120.0],
         )
@@ -64,7 +73,8 @@ def build_slab(material: str):
     return slab
 
 
-def _top_atom_indices(slab, z_window: float = 1.5) -> list[int]:
+def _top_atom_indices(slab, z_window: float = 0.3) -> list[int]:
+    # Only the outermost plane: on ZnO(10-10) the next plane lies 0.94 A below the top.
     z_positions = slab.positions[:, 2]
     z_max = float(np.max(z_positions))
     return [idx for idx, z_val in enumerate(z_positions) if z_val > z_max - z_window]
@@ -75,7 +85,7 @@ def _nearest_metal_oxygen_pair(slab, metal_indices: list[int], oxygen_indices: l
     best_distance = float("inf")
     for m_idx in metal_indices:
         for o_idx in oxygen_indices:
-            distance = np.linalg.norm(slab.positions[m_idx, :2] - slab.positions[o_idx, :2])
+            distance = slab.get_distance(m_idx, o_idx, mic=True)
             if distance < best_distance:
                 best_distance = distance
                 best_pair = (m_idx, o_idx)
@@ -102,7 +112,8 @@ def select_adsorption_sites(slab, metal_symbol: str) -> dict[str, np.ndarray]:
 
     metal_site = slab.positions[metal_idx].copy()
     oxygen_site = slab.positions[oxygen_idx].copy()
-    bridge_site = 0.5 * (slab.positions[bridge_pair[0]] + slab.positions[bridge_pair[1]])
+    bridge_vector = slab.get_distance(bridge_pair[0], bridge_pair[1], mic=True, vector=True)
+    bridge_site = slab.positions[bridge_pair[0]] + 0.5 * bridge_vector
 
     metal_site[2] = z_surface
     oxygen_site[2] = z_surface
@@ -112,11 +123,29 @@ def select_adsorption_sites(slab, metal_symbol: str) -> dict[str, np.ndarray]:
         "top_metal": metal_site,
         "top_oxygen": oxygen_site,
         "bridge": bridge_site,
+        "carbonate": oxygen_site.copy(),
+        "tridentate": oxygen_site.copy(),
     }
 
 
 def create_co2(site_name: str):
     from ase import Atoms
+
+    if site_name == "carbonate":
+        # Bent O-C-O in the xz plane (along the 6.50 A cell axis), C pointing down to the
+        # surface O and both O atoms above it, as in a monodentate carbonate.
+        half_angle = np.radians(CARBONATE_OCO_ANGLE_DEG / 2.0)
+        dx = CARBONATE_CO_BOND_ANGSTROM * np.sin(half_angle)
+        dz = CARBONATE_CO_BOND_ANGSTROM * np.cos(half_angle)
+        return Atoms("OCO", positions=[(-dx, 0.0, dz), (0.0, 0.0, 0.0), (dx, 0.0, dz)])
+
+    if site_name == "tridentate":
+        # Same bent O-C-O in the yz plane, along [0001], so each O points to one of the two Zn
+        # that neighbour the surface O along the Zn-O dimer rows.
+        half_angle = np.radians(CARBONATE_OCO_ANGLE_DEG / 2.0)
+        dy = CARBONATE_CO_BOND_ANGSTROM * np.sin(half_angle)
+        dz = CARBONATE_CO_BOND_ANGSTROM * np.cos(half_angle)
+        return Atoms("OCO", positions=[(0.0, -dy, dz), (0.0, 0.0, 0.0), (0.0, dy, dz)])
 
     co2 = Atoms("OCO", positions=[(-1.16, 0.0, 0.0), (0.0, 0.0, 0.0), (1.16, 0.0, 0.0)])
     if site_name == "top_oxygen":
@@ -167,7 +196,7 @@ def save_material_geometries(material: str) -> None:
         },
     }
 
-    for site_name in ADSORPTION_SITES:
+    for site_name in DFT_SITES:
         case_atoms = add_co2_to_site(slab, site_name, sites[site_name])
         case_traj_path = material_dir / f"co2_{site_name}.traj"
         case_cif_path = material_dir / f"co2_{site_name}.cif"

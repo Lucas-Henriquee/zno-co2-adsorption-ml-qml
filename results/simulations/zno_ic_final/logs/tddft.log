@@ -1,0 +1,15 @@
+
+[2026-10-27T03:39:40+00:00] mpiexec --mca btl self,vader -n 6 gpaw python -m scripts.simulations.tddft.run_tddft --materials ZnO --sites top_metal top_oxygen bridge --max-transitions 50 --osc-threshold 0.001 --grid-spacing 0.25 --box-size 18.0 --smearing-width 0.1 --nbands 68 --converged-bands 68 --energy-window 30.0
+
+[START] TDDFT (isolated CO2) -> ZnO | top_metal
+[END] TDDFT (isolated CO2) -> ZnO | top_metal → 1414.6896 s
+[tddft] ZnO top_metal isolated CO2: first=8.1794 eV onset(f>=0.001)=9.5179 eV peak=10.4470 eV TRK=3.420/16
+
+[START] TDDFT (isolated CO2) -> ZnO | top_oxygen
+[END] TDDFT (isolated CO2) -> ZnO | top_oxygen → 1405.0724 s
+[tddft] ZnO top_oxygen isolated CO2: first=8.1928 eV onset(f>=0.001)=9.5213 eV peak=10.4485 eV TRK=3.426/16
+
+[START] TDDFT (isolated CO2) -> ZnO | bridge
+[END] TDDFT (isolated CO2) -> ZnO | bridge → 1430.9207 s
+[tddft] ZnO bridge isolated CO2: first=8.1979 eV onset(f>=0.001)=9.5212 eV peak=10.4489 eV TRK=3.419/16
+[tddft] wrote summary: /home/bpdtec/Documents/QML_ZnO/results/simulations/zno_ic_final/tddft_summary.csv

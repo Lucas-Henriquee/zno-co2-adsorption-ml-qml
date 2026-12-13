@@ -1,36 +1,52 @@
-# Dataset Generation
+# Datasets
 
-See [dataset and feature definitions](datasets_reference.md), including `static6`,
-and [reproduction](reproduction.md) for input/output routing across stages.
-
-Use the dedicated dataset runner from the project root:
+`run_datasets.sh` builds datasets from one simulation run into
+`data/generated/<run-id>/`. Configuration: `configs/datasets/zno_existing_results.yaml`;
+inputs, outputs and block selection: [configs/datasets/README.md](../configs/datasets/README.md).
 
 ```bash
-./run_datasets.sh all --dry-run
-./run_datasets.sh all
-./run_datasets.sh tddft multitech --run-id zno_descriptors_v1
-./run_datasets.sh qml_features --run-id zno_qml_features_v1
+RUN=results/simulations/<run-id>
+./run_datasets.sh tddft multitech --source-results $RUN --dry-run
+./run_datasets.sh tddft multitech --source-results $RUN --run-id zno_descriptors_01
+./run_datasets.sh all --source-results $RUN --run-id zno_descriptors_02
 ```
 
-The three methods are independent:
+| Option | Effect |
+| --- | --- |
+| `--source-results DIR` | Simulation run (default `input.results_dir`, `results/simulations/zno_ic_final`) |
+| `--config PATH` | Other YAML |
+| `--run-id NAME` | Run directory name; default next `dataset_NN`; never reused |
+| `--dry-run` | Validate inputs and print the commands |
+| `--list-methods` | Print the methods |
 
-- `tddft` creates summary-level and transition-level TDDFT datasets.
-- `multitech` combines DFT, TDDFT, CO2RR, and MD descriptors.
-- `qml_features` normalizes a ranked candidate table for QML models.
+| Method | Output |
+| --- | --- |
+| `tddft` | Summary- and transition-level TDDFT reference tables (isolated CO₂, no features) |
+| `multitech` | DFT summary (with CO₂RR, MD and TDDFT reference columns), MD-window and MD-trajectory datasets |
 
-Every run is written below `data/generated/<run-id>/`. The manifest records the
-SHA-256 hash of every consumed input, the exact commands, package versions, and
-method status. Existing datasets and simulation results are read-only inputs.
+- `all` = `tddft multitech`. The former `qml_features` method (one row per site from the
+  screening ranking: 3 rows, one per class, which cannot be split into training and test
+  data) was retired and is rejected.
+- MD input: `md/<material>/<site>/md_production_frames.csv` (all seeds,
+  `phase == production` rows only).
+- The MD-window dataset has one row per block of production frames and a `group`
+  column (`material/site/seed_<n>`). Windows of one trajectory are correlated; the model
+  configurations split and validate by trajectory.
+- Label: the site where the trajectory started (`label_site`). The physisorbed CO₂ moves
+  away from it during the run (Table 2: 13–34 % of the production frames adsorbed at the
+  starting site), so the models test whether the descriptors still identify the starting
+  site, not where the molecule is. The per-window site diagnostics
+  (`window_start_site_fraction`, `window_nearest_site`, `window_desorbed_fraction`) are
+  kept for discussion; no window is filtered by them.
+- Run `zno_ic_final`: 76 production frames per trajectory (20 fs apart), largest
+  statistical inefficiency g = 27.7 frames, so the common block is 56 frames (1120 fs)
+  and every trajectory gives one block (frames 0–1100 fs). The MD-window dataset then
+  has 9 rows, one per trajectory, and drops the last 20 frames; `md_trajectory_dataset.csv`
+  has the same 9 trajectories with all 76 frames.
+- The summary's CO₂RR columns are the run summary (variant a), with
+  `co2rr_pathway_validity`; the limiting potential is blank when the validity is not
+  `ok` (top_oxygen: COOH*/CO* desorbed). The paper uses variant c (Table 2).
+- The manifest records the SHA-256 of every input, the commands, package versions and
+  method status. Simulation outputs are read only.
 
-The expanded multitech table pairs TDDFT transitions with MD windows from the
-same material/site. The unique-window dataset keeps one row per window.
-Windows from a single trajectory may remain correlated; the supplied model
-configuration uses its recorded stratified split and does not claim independent
-trajectory validation.
-
-MD collection accepts both `md_summary.csv` and historical `md_summary_*.csv`
-names. There must be one matching file per material/site directory. Ambiguous
-inputs are reported instead of combining or choosing trajectories implicitly.
-
-Use `--source-results` to consume a specific isolated simulation run and
-`--ranking` to select its ranked candidate table. A run ID cannot be reused.
+Column definitions: [datasets_reference.md](datasets_reference.md).

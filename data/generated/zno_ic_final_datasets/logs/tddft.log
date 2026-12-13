@@ -1,0 +1,11 @@
+[2026-11-06T19:19:24+00:00] /home/bpdtec/miniconda3/envs/gpaw-dft/bin/python -m scripts.datasets.prepare_tddft_qml_dataset --summary /home/bpdtec/Documents/QML_ZnO/results/simulations/zno_ic_final/tddft_summary.csv --mode both --summary-output /home/bpdtec/Documents/QML_ZnO/data/generated/zno_ic_final_datasets/tddft/tddft_summary_dataset.csv --transitions-output /home/bpdtec/Documents/QML_ZnO/data/generated/zno_ic_final_datasets/tddft/tddft_transitions_dataset.csv --tddft-dir /home/bpdtec/Documents/QML_ZnO/results/simulations/zno_ic_final/tddft
+
+Saved: /home/bpdtec/Documents/QML_ZnO/data/generated/zno_ic_final_datasets/tddft/tddft_summary_dataset.csv
+Rows: 3
+Groups (independent TDDFT calculations): 3
+[tddft-dataset] WARNING: TDDFT descriptors of the isolated CO2 are (almost) identical across sites and are not suitable for site classification; these are reference tables (no feature_ columns, no label), group = material/site marks the single calculation behind every row.
+
+Saved: /home/bpdtec/Documents/QML_ZnO/data/generated/zno_ic_final_datasets/tddft/tddft_transitions_dataset.csv
+Rows: 1188
+Groups (independent TDDFT calculations): 3
+[tddft-dataset] WARNING: TDDFT descriptors of the isolated CO2 are (almost) identical across sites and are not suitable for site classification; these are reference tables (no feature_ columns, no label), group = material/site marks the single calculation behind every row.

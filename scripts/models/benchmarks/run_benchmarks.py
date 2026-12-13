@@ -3,7 +3,6 @@ from __future__ import annotations
 import argparse
 import itertools
 import json
-import math
 import os
 import queue
 import shlex
@@ -17,38 +16,36 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from sklearn.model_selection import train_test_split
+
+try:
+    from scripts.common.project_config import RESULTS_DIR
+    from scripts.models.grouped_split import (
+        DEFAULT_GROUP_COLUMN,
+        grouped_train_test_split,
+        load_grouped_dataset,
+        split_table,
+    )
+except ModuleNotFoundError:  # executed as a file from outside the project root
+    sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+    from scripts.common.project_config import RESULTS_DIR
+    from scripts.models.grouped_split import (
+        DEFAULT_GROUP_COLUMN,
+        grouped_train_test_split,
+        load_grouped_dataset,
+        split_table,
+    )
 
 
+# Only per-window MD descriptors; see classical_svm_baseline.py for why the
+# former cartesian-product feature sets were removed (D1).
 FEATURE_SETS = {
-    "all12": [
-        "feature_tddft_transition_energy_ev", "feature_tddft_transition_oscillator_strength",
-        "feature_tddft_transition_delta_from_peak_ev", "feature_dft_adsorption_energy_ev",
-        "feature_dft_c_surface_distance_a", "feature_dft_gap_change_ev",
-        "feature_co2rr_deltaG_CO2_to_COOH_ev", "feature_co2rr_deltaG_COOH_to_CO_ev",
-        "feature_co2rr_limiting_potential_v", "feature_md_window_c_surface_distance_mean_a",
-        "feature_md_window_c_surface_distance_std_a", "feature_md_window_mean_oco_angle_deg",
-    ],
-    "static6": [
-        "feature_dft_adsorption_energy_ev", "feature_dft_c_surface_distance_a", "feature_dft_gap_change_ev",
-        "feature_co2rr_deltaG_CO2_to_COOH_ev", "feature_co2rr_deltaG_COOH_to_CO_ev",
-        "feature_co2rr_limiting_potential_v",
-    ],
-    "dynamic6": [
-        "feature_tddft_transition_energy_ev", "feature_tddft_transition_oscillator_strength",
-        "feature_tddft_transition_delta_from_peak_ev", "feature_md_window_c_surface_distance_mean_a",
-        "feature_md_window_c_surface_distance_std_a", "feature_md_window_mean_oco_angle_deg",
-    ],
-    "dynamic4": [
-        "feature_tddft_transition_energy_ev", "feature_tddft_transition_oscillator_strength",
-        "feature_md_window_c_surface_distance_mean_a", "feature_md_window_c_surface_distance_std_a",
-    ],
-    "tddft3": [
-        "feature_tddft_transition_energy_ev", "feature_tddft_transition_oscillator_strength",
-        "feature_tddft_transition_delta_from_peak_ev",
-    ],
     "md3": [
         "feature_md_window_c_surface_distance_mean_a", "feature_md_window_c_surface_distance_std_a",
+        "feature_md_window_mean_oco_angle_deg",
+    ],
+    "md_mic5": [
+        "feature_md_window_c_min_slab_distance_mean_a", "feature_md_window_o_min_metal_distance_mean_a",
+        "feature_md_window_c_surface_distance_mean_a", "feature_md_window_co_bond_avg_mean_a",
         "feature_md_window_mean_oco_angle_deg",
     ],
 }
@@ -62,16 +59,37 @@ def parse_args():
     p = argparse.ArgumentParser(description=("Orchestrate classical SVM, ideal QSVM, and IBM-hardware QSVM benchmarks."))
 
     p.add_argument("--models", nargs="+", default=["all"], choices=["all", "svm", "qsvm", "qsvm_ibm"])
-    p.add_argument("--csv", type=Path, default=Path("results/datasets/multitech_expanded_ml_dataset_clean.csv"))
+    p.add_argument("--csv", type=Path, default=RESULTS_DIR / "datasets" / "md_window_unique_dataset.csv")
     p.add_argument("--label", default="label_site_id")
+    p.add_argument(
+        "--group-column",
+        default=DEFAULT_GROUP_COLUMN,
+        help="Independent-trajectory id; the shared split and every CV keep each group on one side.",
+    )
     p.add_argument("--feature-sets", nargs="+", default=["md3"], choices=sorted(FEATURE_SETS))
     p.add_argument("--ibm-feature-sets", nargs="+", default=["md3"], choices=sorted(FEATURE_SETS))
     p.add_argument("--seeds", nargs="+", type=int, default=[42])
     p.add_argument("--test-size", type=float, default=0.25)
-    p.add_argument("--max-samples", type=int, default=12, help="Shared sample limit, ensuring comparable splits. 0 = full data.")
+    p.add_argument(
+        "--max-samples",
+        type=int,
+        default=0,
+        help="Sample limit for the local SVM/QSVM runs, spread over as many groups as possible. 0 = every row (default).",
+    )
+    p.add_argument(
+        "--ibm-max-samples",
+        type=int,
+        default=12,
+        help=(
+            "Separate, explicit subsample for IBM hardware runs (default 12). When it differs "
+            "from --max-samples and qsvm is selected, a matched local QSVM is also run on the "
+            "IBM split so the local/IBM kernel comparison uses identical rows."
+        ),
+    )
 
     p.add_argument("--svm-kernels", nargs="+", default=["rbf"], choices=ALL_SVM_KERNELS)
-    p.add_argument("--svm-scalers", nargs="+", default=["power"], choices=ALL_SCALERS)
+    # SVM and QSVM share the default preprocessing (power transform, MinMax to [0, pi]) and CV folds.
+    p.add_argument("--svm-scalers", nargs="+", default=["power_minmax"], choices=ALL_SCALERS)
     p.add_argument("--svm-gamma", default="scale", help="'scale', 'auto', or a positive float.")
     p.add_argument("--svm-degree", type=int, default=3)
     p.add_argument("--svm-cv", type=int, default=5)
@@ -80,7 +98,7 @@ def parse_args():
     p.add_argument("--entanglements", nargs="+", default=["linear"], choices=ALL_ENTANGLEMENTS)
     p.add_argument("--reps", nargs="+", type=int, default=[1])
     p.add_argument("--qsvm-qubits", nargs="+", type=int, default=[0], help="0 = number of features.")
-    p.add_argument("--qsvm-cv", type=int, default=0)
+    p.add_argument("--qsvm-cv", type=int, default=5)
     p.add_argument("--qsvm-simulators", nargs="+", default=["reference"], choices=["reference", "aer_mps"], help="Local QSVM simulation implementation(s).",)
     p.add_argument("--mps-max-bond-dimension", type=int, default=0, help="Passed to aer_mps; 0 = unlimited/exact main benchmark.",)
     p.add_argument("--mps-truncation-threshold", type=float, default=0.0, help="Passed to aer_mps; 0 avoids deliberate MPS truncation.",)
@@ -105,12 +123,35 @@ def parse_args():
 
     p.add_argument("--C", type=float, default=1.0)
     p.add_argument("--class-weight", default="balanced", choices=["balanced", "none"])
-    p.add_argument("--full-grid", action="store_true", help="Expand to all supported local scalers/kernels/topologies and common qubit settings.")
+    p.add_argument(
+        "--full-grid",
+        action="store_true",
+        help=(
+            "Expand to all supported local scalers/kernels/topologies and common qubit settings. "
+            "Every configuration is reported; none is selected by its test score (the test "
+            "split must not choose the model). Add --select-by-cv to pick one per model by "
+            "grouped CV on the training trajectories."
+        ),
+    )
+    p.add_argument(
+        "--select-by-cv",
+        action="store_true",
+        help=(
+            "Write cv_selection.csv with, per model type and feature set, the configuration "
+            "with the best training-set grouped CV balanced accuracy (test scores are not used)."
+        ),
+    )
+    p.add_argument(
+        "--ibm-kernel-diagonal",
+        default="ideal",
+        choices=["ideal", "measured", "measured_normalized"],
+        help="Passed to qsvm_ibm_hardware.py --kernel-diagonal (default ideal = unchanged).",
+    )
     p.add_argument("--plan-only", action="store_true", help="Print commands but do not execute any model.")
     p.add_argument("--timeout", type=float, default=300.0, help="Per-run timeout in seconds for SVM/QSVM local runs. 0 disables it.",)
     p.add_argument("--hardware-timeout", type=float, default=0.0, help=("Timeout for a REAL IBM hardware client process. 0 disables it recommended because killing the client does not necessarily cancel an already submitted Runtime job."),)
     p.add_argument("--fail-fast", action="store_true")
-    p.add_argument("--output-root", type=Path, default=Path("results/benchmarks"))
+    p.add_argument("--output-root", type=Path, default=RESULTS_DIR / "benchmarks")
     return p.parse_args()
 
 
@@ -118,49 +159,25 @@ def selected_models(raw: list[str]) -> list[str]:
     return ["svm", "qsvm", "qsvm_ibm"] if "all" in raw else list(dict.fromkeys(raw))
 
 
-def balanced_subsample(df: pd.DataFrame, label: str, max_samples: int, seed: int) -> pd.DataFrame:
-    if max_samples <= 0 or len(df) <= max_samples:
-        return df.sample(frac=1.0, random_state=seed).reset_index(drop=True)
-    classes = list(df[label].drop_duplicates())
-    n_classes = len(classes)
-    if max_samples < 2 * n_classes:
-        raise ValueError(f"max_samples={max_samples} is too small for {n_classes} classes")
-    base, remainder = divmod(max_samples, n_classes)
-    rng = np.random.default_rng(seed)
-    order = list(classes); rng.shuffle(order)
-    chunks, selected = [], set()
-    for i, cls in enumerate(order):
-        target = base + (1 if i < remainder else 0)
-        group = df[df[label] == cls]
-        part = group.sample(n=min(target, len(group)), random_state=seed + i)
-        chunks.append(part); selected.update(part.index.tolist())
-    sampled = pd.concat(chunks, axis=0)
-    remaining = max_samples - len(sampled)
-    if remaining > 0:
-        rest = df.drop(index=list(selected), errors="ignore")
-        if len(rest):
-            sampled = pd.concat([sampled, rest.sample(n=min(remaining, len(rest)), random_state=seed + 10_000)])
-    return sampled.sample(frac=1.0, random_state=seed).reset_index(drop=True)
+def create_split(
+    csv_path: Path,
+    label: str,
+    feature_set: str,
+    max_samples: int,
+    test_size: float,
+    seed: int,
+    split_dir: Path,
+    group_column: str = DEFAULT_GROUP_COLUMN,
+) -> Path:
+    """Write one grouped train/test split shared by SVM, QSVM and IBM runs.
 
-
-def create_split(csv_path: Path, label: str, feature_set: str, max_samples: int, test_size: float, seed: int, split_dir: Path) -> Path:
+    Whole trajectories (groups) go to either train or test. Too few groups per
+    class raises InsufficientGroupsError with the number of trajectories needed.
+    """
     features = FEATURE_SETS[feature_set]
-    df = pd.read_csv(csv_path)
-    df["_row_id"] = np.arange(len(df), dtype=int)
-    missing = [c for c in features + [label] if c not in df.columns]
-    if missing:
-        raise ValueError(f"Missing columns for {feature_set}: {missing}")
-    df = df.dropna(subset=features + [label]).copy()
-    sampled = balanced_subsample(df, label, max_samples, seed)
-    n_classes = sampled[label].nunique()
-    n_test = math.ceil(len(sampled) * test_size)
-    if n_test < n_classes or len(sampled) - n_test < n_classes:
-        raise ValueError(f"Split too small for {feature_set}: samples={len(sampled)}, classes={n_classes}")
-    train_df, test_df = train_test_split(sampled, test_size=test_size, random_state=seed, stratify=sampled[label])
-    split = pd.concat([
-        pd.DataFrame({"row_id": train_df["_row_id"].astype(int), "split": "train", "true_label": train_df[label].to_numpy()}),
-        pd.DataFrame({"row_id": test_df["_row_id"].astype(int), "split": "test", "true_label": test_df[label].to_numpy()}),
-    ], ignore_index=True)
+    df = load_grouped_dataset(csv_path, features, label, group_column)
+    train_df, test_df = grouped_train_test_split(df, label, group_column, test_size, max_samples, seed)
+    split = split_table(train_df, test_df, label, group_column)
     split_dir.mkdir(parents=True, exist_ok=True)
     size_tag = "all" if max_samples <= 0 else str(max_samples)
     path = split_dir / f"split_{feature_set}_n{size_tag}_test{test_size:g}_seed{seed}.csv"
@@ -351,6 +368,9 @@ def summarize_result(
         "samples": m.get("samples"),
         "train_samples": m.get("train_samples"),
         "test_samples": m.get("test_samples"),
+        "split_strategy": m.get("split_strategy"),
+        "train_groups": safe_get(m, "grouping", "train_groups"),
+        "test_groups": safe_get(m, "grouping", "test_groups"),
         "train_balanced_accuracy": safe_get(m, "train_metrics", "balanced_accuracy"),
         "test_accuracy": safe_get(m, "test_metrics", "accuracy"),
         "test_balanced_accuracy": safe_get(m, "test_metrics", "balanced_accuracy"),
@@ -444,9 +464,12 @@ def annotate_local_ibm_comparisons(records: list[dict]) -> None:
             ibm_row["fairness_issues"] = "no local QSVM candidate with the same feature set, qubits and split seed"
             continue
 
-        # Prefer the exact reference implementation when several local
-        # simulators were requested.
-        candidates.sort(key=lambda row: row.get("simulator") != "reference")
+        # Prefer a local run on the same split (rows), then the exact reference
+        # implementation when several local simulators were requested.
+        candidates.sort(key=lambda row: (
+            row.get("split_sha256") != ibm_row.get("split_sha256"),
+            row.get("simulator") != "reference",
+        ))
         local_row = candidates[0]
         issues = [
             f"{field}: local={local_row.get(field)!r}, IBM={ibm_row.get(field)!r}"
@@ -580,6 +603,34 @@ def build_shot_sensitivity(records: list[dict]) -> list[dict]:
     return output
 
 
+FULL_GRID_NOTICE = """\
+This suite expanded the full configuration grid. Every configuration is reported
+in benchmark_summary.csv; no configuration is selected by its test score. Picking
+the "best" row by test_balanced_accuracy would select on the test split and
+overstate performance. Select by training-set grouped CV (--select-by-cv,
+cv_selection.csv) or, better, evaluate the candidate models with
+scripts.models.evaluate_grouped (nested grouped CV over all outer splits).
+"""
+
+
+def select_by_cv(summary: pd.DataFrame) -> pd.DataFrame:
+    """Per model type and feature set, the run with the best training-set grouped CV score.
+
+    Only ``cv_balanced_accuracy_mean`` is used for the choice; test metrics are
+    carried along for reporting. Rows without a CV score are never selected.
+    """
+    columns = ["requested_model", "feature_set", "cv_balanced_accuracy_mean"]
+    if not set(columns) <= set(summary.columns):
+        return pd.DataFrame(columns=columns)
+    usable = summary.dropna(subset=["cv_balanced_accuracy_mean"])
+    usable = usable[usable["requested_model"].isin(["svm", "qsvm"])]
+    if usable.empty:
+        return pd.DataFrame(columns=columns)
+    best = usable.sort_values("cv_balanced_accuracy_mean", ascending=False, kind="mergesort")
+    best = best.groupby(["requested_model", "feature_set"], sort=True).head(1)
+    return best.assign(selection_criterion="max cv_balanced_accuracy_mean (training trajectories only)")
+
+
 def main():
     args = parse_args()
 
@@ -601,8 +652,8 @@ def main():
 
     if not 0.0 < args.test_size < 1.0:
         raise SystemExit("--test-size must be between 0 and 1.")
-    if args.max_samples < 0:
-        raise SystemExit("--max-samples must be >= 0.")
+    if args.max_samples < 0 or args.ibm_max_samples < 0:
+        raise SystemExit("--max-samples and --ibm-max-samples must be >= 0.")
     if args.C <= 0 or args.ibm_trials < 1 or args.max_circuits_per_job < 1:
         raise SystemExit("--C, --ibm-trials and --max-circuits-per-job must be positive.")
     if any(value < 0 for value in args.qsvm_qubits + args.ibm_qubits):
@@ -653,8 +704,8 @@ def main():
             "every IBM run uses the same QPU."
         )
 
-    if args.submit_hardware and "qsvm_ibm" in models and (args.max_samples <= 0 or args.max_samples > 100) and not args.allow_large_hardware:
-        raise SystemExit("Refusing a large IBM submission. Use a small --max-samples or explicitly add --allow-large-hardware.")
+    if args.submit_hardware and "qsvm_ibm" in models and (args.ibm_max_samples <= 0 or args.ibm_max_samples > 100) and not args.allow_large_hardware:
+        raise SystemExit("Refusing a large IBM submission. Use a small --ibm-max-samples or explicitly add --allow-large-hardware.")
 
     index = 1
     while (args.output_root / f"benchmark_{index:02d}").exists():
@@ -673,11 +724,17 @@ def main():
     if missing_scripts:
         raise SystemExit("Missing benchmark scripts: " + ", ".join(missing_scripts))
 
-    split_cache: dict[tuple[str, int], Path] = {}
-    def split_for(feature_set: str, seed: int) -> Path:
-        key = (feature_set, seed)
+    split_cache: dict[tuple[str, int, int], Path] = {}
+    def split_for(feature_set: str, seed: int, max_samples: int | None = None) -> Path:
+        limit = args.max_samples if max_samples is None else max_samples
+        key = (feature_set, seed, limit)
         if key not in split_cache:
-            split_cache[key] = create_split(args.csv, args.label, feature_set, args.max_samples, args.test_size, seed, split_dir)
+            try:
+                split_cache[key] = create_split(
+                    args.csv, args.label, feature_set, limit, args.test_size, seed, split_dir, args.group_column
+                )
+            except ValueError as exc:
+                raise SystemExit(f"[error] Cannot build a grouped split for {feature_set}: {exc}") from exc
         return split_cache[key]
 
     commands: list[tuple[str, list[str]]] = []
@@ -690,6 +747,7 @@ def main():
             run_name = f"svm_{fs}_{kernel}_{scaler}_seed{seed}"
             commands.append(("svm", [
                 py, str(scripts["svm"]), "--csv", str(args.csv), "--label", args.label,
+                "--group-column", args.group_column,
                 "--feature-set", fs, "--kernel", kernel, "--scaler", scaler, "--C", str(args.C),
                 "--gamma", str(args.svm_gamma), "--degree", str(args.svm_degree),
                 "--class-weight", args.class_weight, "--cv", str(args.svm_cv), "--split-file", str(split),
@@ -724,6 +782,7 @@ def main():
                 str(scripts["qsvm"]),
                 "--csv", str(args.csv),
                 "--label", args.label,
+                "--group-column", args.group_column,
                 "--feature-set", fs,
                 "--scaler", scaler,
                 "--entanglement", ent,
@@ -740,6 +799,29 @@ def main():
                 "--test-size", str(args.test_size),
                 "--max-samples", str(args.max_samples),
                 "--output-dir", str(suite_dir / "qsvm"),
+                "--run-name", run_name,
+            ]))
+
+    if "qsvm" in models and "qsvm_ibm" in models and args.ibm_max_samples != args.max_samples:
+        # Matched local QSVM on the IBM subsample: same rows as the hardware runs.
+        seen_matched = set()
+        for fs, scaler, ent, reps, nq, seed in itertools.product(
+            args.ibm_feature_sets, args.qsvm_scalers, args.entanglements, args.reps, args.ibm_qubits, args.seeds,
+        ):
+            n_features = len(FEATURE_SETS[fs])
+            resolved = n_features if nq == 0 else nq
+            if resolved < n_features or (fs, scaler, ent, reps, resolved, seed) in seen_matched:
+                continue
+            seen_matched.add((fs, scaler, ent, reps, resolved, seed))
+            split = split_for(fs, seed, args.ibm_max_samples)
+            run_name = f"qsvm_{fs}_{resolved}q_{ent}_r{reps}_{scaler}_reference_seed{seed}_ibmsplit"
+            commands.append(("qsvm", [
+                py, str(scripts["qsvm"]), "--csv", str(args.csv), "--label", args.label,
+                "--group-column", args.group_column, "--feature-set", fs, "--scaler", scaler,
+                "--entanglement", ent, "--reps", str(reps), "--n-qubits", str(nq), "--C", str(args.C),
+                "--class-weight", args.class_weight, "--cv", str(args.qsvm_cv), "--simulator", "reference",
+                "--split-file", str(split), "--random-state", str(seed), "--test-size", str(args.test_size),
+                "--max-samples", str(args.ibm_max_samples), "--output-dir", str(suite_dir / "qsvm"),
                 "--run-name", run_name,
             ]))
 
@@ -764,11 +846,13 @@ def main():
             if config_key in seen_ibm:
                 continue
             seen_ibm.add(config_key)
-            split = split_for(fs, seed)
+            split = split_for(fs, seed, args.ibm_max_samples)
             split_table = pd.read_csv(split)
             n_train = int((split_table["split"] == "train").sum())
             n_test = int((split_table["split"] == "test").sum())
-            fidelity_circuits = n_train * (n_train - 1) // 2 + n_test * n_train
+            fidelity_circuits = n_train * (n_train - 1) // 2 + n_test * n_train + {
+                "ideal": 0, "measured": n_train, "measured_normalized": n_train + n_test,
+            }[args.ibm_kernel_diagonal]
             hardware_plan.append({
                 "feature_set": fs,
                 "n_qubits": resolved,
@@ -783,6 +867,7 @@ def main():
                 str(scripts["qsvm_ibm"]),
                 "--csv", str(args.csv),
                 "--label", args.label,
+                "--group-column", args.group_column,
                 "--feature-set", fs,
                 "--scaler", scaler,
                 "--entanglement", ent,
@@ -794,7 +879,8 @@ def main():
                 "--split-file", str(split),
                 "--random-state", str(seed),
                 "--test-size", str(args.test_size),
-                "--max-samples", str(args.max_samples),
+                "--max-samples", str(args.ibm_max_samples),
+                "--kernel-diagonal", args.ibm_kernel_diagonal,
                 "--optimization-level", str(args.optimization_level),
                 "--max-circuits-per-job", str(args.max_circuits_per_job),
                 "--transpiler-seed", str(args.transpiler_seed),
@@ -890,6 +976,10 @@ def main():
             "test_f1_macro",
             "train_balanced_accuracy",
             "train_test_gap",
+            "split_strategy",
+            "train_groups",
+            "test_groups",
+            "cv_balanced_accuracy_mean",
             "preprocessing_time_s",
             "kernel_time_s",
             "training_time_s",
@@ -915,6 +1005,13 @@ def main():
             suite_dir / "engineering_comparison.csv",
             index=False,
         )
+        if args.select_by_cv:
+            selection = select_by_cv(summary_df)
+            selection.to_csv(suite_dir / "cv_selection.csv", index=False)
+            print(f"CV-based selection (test scores not used): {suite_dir / 'cv_selection.csv'}")
+    if args.full_grid:
+        (suite_dir / "FULL_GRID_NOTICE.txt").write_text(FULL_GRID_NOTICE, encoding="utf-8")
+        print("[full-grid] " + " ".join(FULL_GRID_NOTICE.split()))
     if shot_sensitivity:
         pd.DataFrame(shot_sensitivity).to_csv(
             suite_dir / "shot_sensitivity.csv",

@@ -1,4 +1,0 @@
-material,initial_site,final_site,path,internal_images,total_images,fmax,max_steps,ecut,kpts,interpolation,climb,optimizer,parallel_images,mpi_size,status
-ZnO,top_metal,top_oxygen,top_metal_to_top_oxygen,3,5,0.1,80,350.0,2 2 1,idpp,True,FIRE,True,6,done
-ZnO,top_metal,bridge,top_metal_to_bridge,3,5,0.1,80,350.0,2 2 1,idpp,True,FIRE,True,6,done
-ZnO,top_oxygen,bridge,top_oxygen_to_bridge,3,5,0.2,20,350.0,2 2 1,linear,False,FIRE,True,6,done

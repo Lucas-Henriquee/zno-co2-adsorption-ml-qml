@@ -1,0 +1,19 @@
+{
+  "created_at": "2026-11-21T14:42:54.331495+00:00",
+  "inputs": [
+    "/home/bpdtec/Documents/QML_ZnO/results/analyses/site_memory/100k_6seeds",
+    "/home/bpdtec/Documents/QML_ZnO/results/analyses/site_memory/300k_v2",
+    "/home/bpdtec/Documents/QML_ZnO/results/analyses/site_memory/300k_circular",
+    "/home/bpdtec/Documents/QML_ZnO/results/analyses/site_memory/300k_full",
+    "/home/bpdtec/Documents/QML_ZnO/results/analyses/site_memory/300k_reps2",
+    "/home/bpdtec/Documents/QML_ZnO/results/analyses/site_memory/100k_6seeds_circular",
+    "/home/bpdtec/Documents/QML_ZnO/results/analyses/site_memory/100k_6seeds_full",
+    "/home/bpdtec/Documents/QML_ZnO/results/analyses/site_memory/100k_6seeds_reps2"
+  ],
+  "reference_setting": {
+    "entanglement": "linear",
+    "reps": 1
+  },
+  "late_from_fs": 600.0,
+  "warnings": []
+}

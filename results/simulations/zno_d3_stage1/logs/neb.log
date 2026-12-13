@@ -1,0 +1,33 @@
+
+[2026-11-06T23:33:47+00:00] mpiexec --mca btl self,vader -n 6 gpaw python -m scripts.simulations.neb.run_neb --material ZnO --sites top_metal top_oxygen bridge --images 3 --fmax 0.08 --steps 300 --ecut 500.0 --kpts 2 3 1 --interpolation idpp --optimizer FIRE --climb-start-fraction 0.3 --climb --parallel-images
+
+=== Nudged Elastic Band calculations ===
+[neb] material: ZnO
+[neb] config: /home/bpdtec/Documents/QML_ZnO/results/simulations/zno_d3_stage1/config.yaml
+[neb] pairs: [('top_metal', 'bridge'), ('bridge', 'top_oxygen')]
+[neb] internal images: 3
+[neb] interpolation: idpp
+[neb] climb: True (fmax plain=0.08, fmax CI=0.05)
+[neb] optimizer: FIRE
+[neb] ecut=500.0 kpts=[2, 3, 1]
+[neb] parallel images: True
+
+[neb] Start | material=ZnO | path=top_metal -> bridge
+
+[START] NEB | ZnO | top_metal -> bridge | images=3
+[neb] Phase 1: plain NEB, fmax=0.08, up to 90 steps
+[neb] Phase 2: climbing image skipped after 48 plain steps (no internal maximum after the plain phase: highest internal image 1 is -0.0029 eV vs IS and +0.0006 eV vs FS); plain NEB continues, fmax=0.05, up to 252 steps
+[END] NEB | ZnO | top_metal -> bridge | images=3 → 3432.5505 s
+[neb] WARNING ZnO | top_metal -> bridge: endpoint not a minimum along the band: initial dip 0.051 eV, final dip 0.047 eV; no barrier is reported.
+[neb] Done | status=converged | results saved in: /home/bpdtec/Documents/QML_ZnO/results/simulations/zno_d3_stage1/neb/ZnO/top_metal_to_bridge
+
+[neb] Start | material=ZnO | path=bridge -> top_oxygen
+
+[START] NEB | ZnO | bridge -> top_oxygen | images=3
+[neb] Phase 1: plain NEB, fmax=0.08, up to 90 steps
+[neb] Phase 2: climbing image skipped after 56 plain steps (no internal maximum after the plain phase: highest internal image 3 is +0.0460 eV vs IS and -0.0005 eV vs FS); plain NEB continues, fmax=0.05, up to 244 steps
+[END] NEB | ZnO | bridge -> top_oxygen | images=3 → 8970.6821 s
+[neb] WARNING ZnO | bridge -> top_oxygen: endpoint not a minimum along the band: initial dip 0.039 eV, final dip 0.086 eV; no barrier is reported.
+[neb] Done | status=converged | results saved in: /home/bpdtec/Documents/QML_ZnO/results/simulations/zno_d3_stage1/neb/ZnO/bridge_to_top_oxygen
+
+[neb] All NEB paths finished.

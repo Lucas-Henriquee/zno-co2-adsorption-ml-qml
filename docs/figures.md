@@ -1,91 +1,76 @@
 # Figures
 
-## Adsorption structures
+Manuscript figures and tables come only from an analysis run,
+`results/analyses/<run-id>/paper/`. None of the producers trains models, runs DFT or
+submits IBM jobs.
 
-For PyMOL ray tracing, create the separate visualization environment:
-
-```bash
-conda env create -f environments/pymol.yml
-conda run -n qml-zno-visualization python -m scripts.visualization.render_adsorption_structures \
-  --view 3d --renderer pymol
-```
-
-The exporter saves a combined PNG, three individual PNGs, and editable PyMOL
-sessions (`.pse`). Only the exposed layer from the saved structure is displayed,
-with one CO2 molecule and no periodic copies. All panels use the same scale, with
-view directions chosen to reduce overlap of the molecular atoms.
-Dark halos mark the atoms defining the starting site. The labels report the two
-C–O distances. The original DFT files are read without modification.
-
-Render the saved DFT structures in 3D:
+## Paper (simulation run)
 
 ```bash
-conda run -n qml-zno-simulation python -m scripts.visualization.render_adsorption_structures --view 3d
+./run_analysis.sh paper --scientific-results results/simulations/<run-id> --run-id <run-id>_paper
 ```
 
-The PNG uses the same camera and scale for all sites, with labels below the
-panels. Camera angles can be set with `--elevation` and `--azimuth`.
-The outlines mark the surface atoms that defined each starting site.
-Only the exposed surface region is displayed; coordinates are read from the
-saved DFT XYZ files and checked against `results/dft_summary.csv`.
+Every file in A/`paper/` is listed in `figure_registry.csv` (producer, inputs, sha256);
+methods and the collection step: [analysis](analysis.md).
 
-If geometry warnings are reported, review them before using the figure in the
-paper. To inspect a draft, add `--allow-geometry-warnings`; its filename includes
-`_diagnostic`. The earlier projections remain available through `--view combined`.
+| Item | Producer | Shows | Caveat (caption or text) |
+| --- | --- | --- | --- |
+| fig01 | `export_pymol` (`structures`) | Relaxed geometries, (a) top metal, (b) top oxygen, (c) bridge, same tilted side view; CO₂ and the exposed surface layer. Two files: `fig01_adsorption_structures.png` (C–O lengths) and `fig01_adsorption_structures_contact.png` (shortest CO₂–surface contact, dashed line with its length in Å) | Site names are starting positions |
+| fig03 | `paper_figures` | (a) E_ads, (b) C height above the topmost surface atom (`c_surface_distance_ang`), (c) Γ gap clean vs adsorbed; `dft_status` ok only | E_ads differences up to ~0.05 eV are not resolved; PBE without dispersion |
+| fig04 | `paper_figures` | Broadened TDDFT spectra (sigma 0.10 eV, `methods.paper_figures.tddft_sigma_ev`), x from 3 eV to the last written transition + 4 sigma; the two main peaks labelled once | Isolated CO₂ in the adsorbed geometries, not the ZnO–CO₂ response |
+| fig05 | `paper_figures` | ΔG at 0 V vs RHE, CO₂ → COOH* → CO* → CO, variant c; invalid sites labelled in the legend | U_L differences up to ~0.1 V are not resolved |
+| fig06 | `paper_figures` | Shortest CO₂–surface distance (`c_o_min_slab_distance_ang`) vs production time, one line per site | One seed (`methods.paper_figures.md_seed`); state it in the caption |
+| fig07 | `paper_figures` | NEB path top metal → bridge → top oxygen chained, energies relative to the first image | Barriers below 0.03 eV or with an endpoint that is not a minimum are not barriers |
+| table02 | `paper_tables` | Per site: E_ads, shortest C–surface distance (`c_min_slab_distance_ang`), U_L, NEB, MD fractions as mean (per-seed range, n), TDDFT | No rank column |
 
-## New analysis runs
+Each figure has a `_data.csv` with the plotted numbers. ML items (fig02, fig08-fig10,
+tables 1, 3, 5-8) are not produced here.
+
+### fig01 renderer
+
+`methods.structures.render` (default `auto`) selects the renderer of `export_pymol`:
+`pymol` runs PyMOL headless with the commands of `fig01_pymol/fig01_adsorption_structures.pml`;
+`ase` draws the same atoms and view with ASE and matplotlib; `auto` uses PyMOL when
+`import pymol` works, else `ase`; `none` writes only PDB/CIF and the `.pml` (the two
+registry rows then have an empty sha256). PyMOL (`pymol-open-source`, conda-forge) is
+optional (see `environments/pymol.yml`). The registry note names the renderer, read from `render_info.json`. To
+re-render by hand: `pymol fig01_adsorption_structures.pml` in A/`paper/fig01_pymol/`.
+
+## Site-memory study
+
+`scripts.visualization.paper_site_memory_figures` draws the items of the site-memory
+study from saved outputs only (no DFT, MD, model or IBM run):
 
 ```bash
-./run_analysis.sh science --run-id science_figures_01
-./run_analysis.sh models --model-run results/models/MODEL_RUN --run-id model_figures_01
+python -m scripts.visualization.paper_site_memory_figures \
+  --pbe-run results/simulations/zno_ic_final --d3-run results/simulations/zno_d3_stage1 \
+  --memory-100k results/analyses/site_memory/100k_6seeds \
+  --memory-300k results/analyses/site_memory/300k_v2 \
+  --sensitivity results/analyses/site_memory/{100k_6seeds,300k}_{circular,full,reps2} \
+  --ibm-summaries results/analyses/site_memory/ibm_summary_100k results/analyses/site_memory/ibm_summary_300k \
+  --output-dir results/analyses/site_memory/paper
 ```
 
-`render_publication_figures.py` renders the scientific analysis tables and TDDFT
-transitions. `plot_current_model_results.py` renders local model comparisons and
-confusion matrices. Outputs go to the new analysis directory in PNG, PDF, and SVG.
+| Item | Shows | Caveat |
+| --- | --- | --- |
+| `adsorption_pbe_d3` | (a) E_ads, (b) C height above the topmost surface atom, PBE and PBE-D3 | The spread is below 0.07 eV with either functional |
+| `neb_pbe_d3` | NEB path top metal → bridge → top oxygen, PBE and PBE-D3, each relative to its top-metal image | 3 internal images per band; no migration barrier resolved along the paths examined |
+| `site_memory` | Balanced accuracy against time at 100 K and 300 K: SVM (RBF), QSVM (ZZ, standard), QSVM (ZZ, scaled); filled markers p ≤ 0.05; dashed line random guess (1/3) | Memory times are comparable only with the same number of seeds |
+| `ibm_hardware` | Correct predictions of SVM, ideal QSVM and IBM QSVM per hardware window and temperature (512 shots, reps 1, first run of a repeated configuration) | 18 trajectories per window; differences of 1-2 are within the run-to-run variation |
+| `table_site_memory`, `table_adsorption` | Memory time and accuracies per model and temperature; E_ads PBE and PBE-D3 | Use the recorded trajectory limit as a lower bound when all windows are significant |
+| `supp_band_gap`, `supp_height_time`, `supp_qsvm_sensitivity`, `supp_ibm_runs` | Γ gap (PBE); C height against time (mean and seed range); QSVM feature-map sensitivity; every IBM window | Supplementary |
 
-## Saved manuscript benchmarks
+"Scaled" is the QSVM whose features are multiplied by λ ≤ 1, chosen from the training
+features only to match the mean off-diagonal value of the RBF kernel as closely as possible (bandwidth; Shaydulin &
+Wild 2022). Figures come as PNG and PDF with a `_data.csv`; `registry.csv` lists every
+file, its sha256 and its inputs. The structures, TDDFT spectra and CO₂RR pathway come
+from the paper stage above.
 
-Rebuild all four benchmark figures in a new directory:
+## Model run
 
 ```bash
-conda run -n qml-zno-modeling python -m scripts.visualization.benchmarks.render_saved_figures \
-  --output-dir results/analyses/manuscript_benchmarks_01
+./run_analysis.sh models --model-run results/models/<run-id> --run-id <run-id>_figures
 ```
 
-Use `--plots generalization qubits configuration ibm` to select figures.
-These scripts read saved results and do not train models or submit IBM jobs.
-
-| Figure | Source below `results/benchmarks/` |
-| --- | --- |
-| Generalization comparison | `svm_expanded`, `qsvm_expanded`, `svm_unique_windows`, `qsvm_unique_windows` |
-| Qubit sweep | `qsvm_qubit_comparison` |
-| Circuit configuration comparison | `qsvm_entanglement_comparison`, `qsvm_repetition_comparison` |
-| IBM comparison | `ibm_qubit_comparison`, `ibm_shot_comparison`, `final_matched_n12` |
-
-The individual historical scripts still default to `figures/`; use the command
-above to preserve the selected manuscript images.
-
-## Circuit diagrams
-
-```bash
-conda run -n qml-zno-modeling python -m scripts.visualization.benchmarks.export_paper_circuits \
-  --output-dir results/analyses/manuscript_circuits_01
-```
-
-The exporter reconstructs the saved three- and six-qubit logical feature maps,
-checks their fingerprints and text diagrams, and writes PNG and SVG files.
-It also draws a compute--uncompute block schematic.
-The diagrams are not archived hardware-transpiled circuits.
-
-## Earlier scientific plots
-
-`scripts/legacy/visualization/analysis_plot2.py` contains the DFT descriptor
-and TDDFT optical plots used during manuscript preparation. Its
-`scripts/visualization/analysis_plot2.py` wrapper preserves the former command.
-It uses fixed campaign paths and an output directory defined in the script.
-The other earlier MD and CO₂RR plots are listed in
-[the historical plotting guide](../scripts/legacy/README.md).
-
-Keep run outputs under `results/analyses/`; copy selected final figures into
-`figures/` when preparing the manuscript.
+`plot_current_model_results.py` renders the local model comparison and confusion
+matrices.

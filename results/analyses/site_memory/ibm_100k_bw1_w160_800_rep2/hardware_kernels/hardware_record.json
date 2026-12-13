@@ -1,0 +1,163 @@
+{
+  "backend": "ibm_marrakesh",
+  "job_tag": "site-memory-b89cacef",
+  "feature_map": "standard_zz_feature_map",
+  "kernels": {
+    "w4_all": {
+      "circuits": 153,
+      "left_sha256": "126d9e4335c88aecb8d692430a078ebc9cc28645c62027abd31c3e23846dd8e9",
+      "right_sha256": null,
+      "circuit_stats": {
+        "n_circuits": 153,
+        "depth_min": 28.0,
+        "depth_mean": 28.745098039215687,
+        "depth_max": 30.0,
+        "size_min": 46.0,
+        "size_mean": 47.22875816993464,
+        "size_max": 49.0,
+        "two_qubit_gates_min": 6.0,
+        "two_qubit_gates_mean": 6.0,
+        "two_qubit_gates_max": 6.0
+      },
+      "timing": {
+        "circuit_build_wall_s": 0.04500865936279297,
+        "transpile_wall_s": 0.8765259822830558,
+        "submit_wall_s": 1.7703844485804439,
+        "job_wait_wall_s": 36.75641367584467
+      },
+      "jobs": [
+        {
+          "job_id": "dcfaffom0k8s738nidcg",
+          "status": "DONE",
+          "client_submit_wall_s": 1.092989720404148,
+          "client_wait_wall_s": 22.527562032453716,
+          "queue_wall_s": 1.570065975189209,
+          "service_run_wall_s": 20.38073706626892,
+          "quantum_seconds": 16.0,
+          "metrics": {
+            "caller": "qiskit_ibm_runtime~sampler.py",
+            "qiskit_version": "qiskit_ibm_runtime-0.43.1,qiskit-1.4.6*,qiskit_aer-0.17.2*,qiskit_machine_learning-0.8.4*",
+            "timestamps": {
+              "created": "2026-12-13T14:12:15.686974Z",
+              "finished": "2026-12-13T14:12:37.637777Z",
+              "running": "2026-12-13T14:12:17.25704Z"
+            },
+            "bss": {
+              "seconds": 16
+            },
+            "usage": {
+              "quantum_seconds": 0,
+              "seconds": 0,
+              "status": "pending"
+            }
+          }
+        },
+        {
+          "job_id": "dcfaflvamn1s73asl76g",
+          "status": "DONE",
+          "client_submit_wall_s": 0.6773947281762958,
+          "client_wait_wall_s": 14.228851643390954,
+          "queue_wall_s": 1.6453630924224854,
+          "service_run_wall_s": 12.222135066986084,
+          "quantum_seconds": 9.0,
+          "metrics": {
+            "caller": "qiskit_ibm_runtime~sampler.py",
+            "qiskit_version": "qiskit_ibm_runtime-0.43.1,qiskit-1.4.6*,qiskit_aer-0.17.2*,qiskit_machine_learning-0.8.4*",
+            "timestamps": {
+              "created": "2026-12-13T14:12:39.420883Z",
+              "finished": "2026-12-13T14:12:53.288381Z",
+              "running": "2026-12-13T14:12:41.066246Z"
+            },
+            "bss": {
+              "seconds": 9
+            },
+            "usage": {
+              "quantum_seconds": 0,
+              "seconds": 0,
+              "status": "pending"
+            }
+          }
+        }
+      ],
+      "quantum_seconds": 25.0
+    },
+    "w20_all": {
+      "circuits": 153,
+      "left_sha256": "aa53ebfddf13ddda39a76418a91f0ae54cac4f943d32fd609e6f1c186f59a373",
+      "right_sha256": null,
+      "circuit_stats": {
+        "n_circuits": 153,
+        "depth_min": 28.0,
+        "depth_mean": 28.81045751633987,
+        "depth_max": 30.0,
+        "size_min": 46.0,
+        "size_mean": 47.287581699346404,
+        "size_max": 49.0,
+        "two_qubit_gates_min": 6.0,
+        "two_qubit_gates_mean": 6.0,
+        "two_qubit_gates_max": 6.0
+      },
+      "timing": {
+        "circuit_build_wall_s": 0.04312177374958992,
+        "transpile_wall_s": 0.8907408434897661,
+        "submit_wall_s": 1.4717650702223182,
+        "job_wait_wall_s": 39.6998583227396
+      },
+      "jobs": [
+        {
+          "job_id": "dcfafptorb1c738uv090",
+          "status": "DONE",
+          "client_submit_wall_s": 0.8186830347403884,
+          "client_wait_wall_s": 22.758519395254552,
+          "queue_wall_s": 1.1104750633239746,
+          "service_run_wall_s": 20.976704835891724,
+          "quantum_seconds": 16.0,
+          "metrics": {
+            "caller": "qiskit_ibm_runtime~sampler.py",
+            "qiskit_version": "qiskit_ibm_runtime-0.43.1,qiskit-1.4.6*,qiskit_aer-0.17.2*,qiskit_machine_learning-0.8.4*",
+            "timestamps": {
+              "created": "2026-12-13T14:12:55.220778Z",
+              "finished": "2026-12-13T14:13:17.307958Z",
+              "running": "2026-12-13T14:12:56.331253Z"
+            },
+            "bss": {
+              "seconds": 16
+            },
+            "usage": {
+              "quantum_seconds": 0,
+              "seconds": 0,
+              "status": "pending"
+            }
+          }
+        },
+        {
+          "job_id": "dcfafvtorb1c738uv0s0",
+          "status": "DONE",
+          "client_submit_wall_s": 0.6530820354819298,
+          "client_wait_wall_s": 16.94133892748505,
+          "queue_wall_s": 0.9993181228637695,
+          "service_run_wall_s": 15.550945043563843,
+          "quantum_seconds": 9.0,
+          "metrics": {
+            "caller": "qiskit_ibm_runtime~sampler.py",
+            "qiskit_version": "qiskit_ibm_runtime-0.43.1,qiskit-1.4.6*,qiskit_aer-0.17.2*,qiskit_machine_learning-0.8.4*",
+            "timestamps": {
+              "created": "2026-12-13T14:13:19.179771Z",
+              "finished": "2026-12-13T14:13:35.730034Z",
+              "running": "2026-12-13T14:13:20.179089Z"
+            },
+            "bss": {
+              "seconds": 9
+            },
+            "usage": {
+              "quantum_seconds": 0,
+              "seconds": 0,
+              "status": "pending"
+            }
+          }
+        }
+      ],
+      "quantum_seconds": 25.0
+    }
+  }
+}

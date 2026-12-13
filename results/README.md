@@ -1,19 +1,13 @@
 # Results
 
-| Location | Contents |
+| Path | Content |
 | --- | --- |
-| `simulations/<run-id>/` | New simulation campaigns |
-| `models/<run-id>/` | New model runs |
-| `analyses/<run-id>/` | New tables and plots |
-| `workflows/<run-id>/` | Combined-workflow manifests and logs |
-| `dft/`, `tddft/`, `md/`, `neb*/`, `pathways/` | Earlier simulation campaigns |
-| `svm*/`, `qsvm*/`, `benchmarks/` | Earlier model experiments |
-| `datasets/`, `tables/`, `figures/`, `my_analysis/` | Derived data and analyses |
+| `simulations/<run-id>/` | Simulation runs ([layout](simulations/README.md)) |
+| `models/<run-id>/` | Model runs ([layout](models/README.md)) |
+| `analyses/<run-id>/` | Analysis runs ([layout](analyses/README.md)) |
+| `workflows/<run-id>/` | `run_all.sh` manifests and stage logs |
+| `_invalid_ic_v1/` | First campaign, invalid ([README](_invalid_ic_v1/README.md)) |
+| `_local_archive_pre_audit/` | Untracked local runs made before the 2026-10 audit, invalid; ignored by Git |
 
-Existing paths are retained because notebooks, scripts, and experiment metadata
-refer to them. New runs use distinct IDs and record their inputs and settings.
-
-`simulations/zno_wurtzite_production/` is an interrupted campaign with
-different input geometries. Do not use it to reproduce the manuscript results.
-
-The [figure guide](../docs/figures.md) lists the saved manuscript benchmarks.
+Run directories are ignored by Git. Manuscript figures must be regenerated from new
+runs ([docs/figures.md](../docs/figures.md)).

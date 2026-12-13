@@ -1,0 +1,56 @@
+{
+  "metadata": {
+    "term": "co",
+    "profile": "base",
+    "ecut_ev": 500.0,
+    "kpts": [
+      2,
+      3,
+      1
+    ],
+    "fmax_ev_per_ang": 0.05,
+    "n_slab_atoms": 16,
+    "n_atoms": 18,
+    "formula": "CO9Zn8",
+    "cell_hash": "5390debed584dd97",
+    "initial_magmom_total": 0.0
+  },
+  "energy_ev": -81.08070485673638,
+  "source": "optimize",
+  "n_steps": 52,
+  "fmax_final_ev_per_ang": 0.035036344462086685,
+  "magmom_final": 0.0,
+  "vibrations": {
+    "delta_ang": 0.01,
+    "indices": [
+      16,
+      17
+    ],
+    "energies_ev": [
+      [
+        0.0,
+        0.007724789823695278
+      ],
+      [
+        0.004917120527326372,
+        0.0
+      ],
+      [
+        0.015630167991715422,
+        0.0
+      ],
+      [
+        0.020571843919904065,
+        0.0
+      ],
+      [
+        0.02284550755183083,
+        0.0
+      ],
+      [
+        0.26463981742342557,
+        0.0
+      ]
+    ]
+  }
+}

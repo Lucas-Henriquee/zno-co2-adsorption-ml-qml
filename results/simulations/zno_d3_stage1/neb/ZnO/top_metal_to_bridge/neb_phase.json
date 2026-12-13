@@ -1,0 +1,8 @@
+{
+  "phase": "plain_continued",
+  "phase_start_step": 48,
+  "fmax_target": 0.05,
+  "step_budget": 252,
+  "climb_skipped": true,
+  "reason": "no internal maximum after the plain phase: highest internal image 1 is -0.0029 eV vs IS and +0.0006 eV vs FS"
+}

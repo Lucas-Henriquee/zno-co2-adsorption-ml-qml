@@ -1,10 +1,36 @@
+"""Quantum-kernel SVM on IBM Quantum hardware (feasibility demonstration).
+
+Kernel entries are fidelities |<phi(x)|phi(y)>|^2 estimated by compute-uncompute
+circuits as the frequency of the all-zero bitstring. On noisy hardware this
+estimate is biased low: even K(x, x), ideally 1, comes out below 1 (decoherence,
+gate and readout errors) and fluctuates with shot noise.
+
+By default (``--kernel-diagonal ideal``, unchanged behaviour) the training
+diagonal is fixed to 1 without running circuits, while every off-diagonal
+training entry and every test entry is a noisy hardware estimate. Training and
+test kernels are therefore not treated identically: the training Gram matrix has
+an exact diagonal that the test rows never see. Two options make the treatment
+consistent, at the cost of extra circuits:
+
+* ``measured``: run the n_train self-fidelity circuits and put the measured
+  values on the training diagonal (test entries unchanged).
+* ``measured_normalized``: also run the n_test self-fidelity circuits and apply
+  the same normalisation to train and test, K'(x, y) = K(x, y) / sqrt(K(x, x) K(y, y)),
+  so both use hardware estimates scaled in the same way.
+
+With the small subsamples affordable on hardware (``--max-samples`` 12 by
+default) and a single grouped split, the hardware results are a feasibility
+demonstration, not a statistically meaningful accuracy estimate. Use
+scripts.models.evaluate_grouped for the trajectory-level evaluation.
+"""
+
 from __future__ import annotations
 
 import argparse
 import hashlib
 import json
-import math
 import platform
+import sys
 import time
 import uuid
 from datetime import datetime
@@ -13,11 +39,6 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from qiskit import QuantumCircuit
-from qiskit.circuit import ParameterVector
-from qiskit.circuit.library import zz_feature_map
-from qiskit.transpiler.preset_passmanagers import generate_preset_pass_manager
-from qiskit_ibm_runtime import QiskitRuntimeService, SamplerV2
 from sklearn.metrics import (
     accuracy_score,
     balanced_accuracy_score,
@@ -27,73 +48,75 @@ from sklearn.metrics import (
     precision_score,
     recall_score,
 )
-from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import MinMaxScaler, PowerTransformer, StandardScaler
 from sklearn.svm import SVC
 
+# qiskit and qiskit-ibm-runtime are imported lazily inside the functions that
+# build circuits or contact IBM, so data loading and splitting work without them.
+try:
+    from scripts.common.project_config import RESULTS_DIR
+    from scripts.models.grouped_split import (
+        DEFAULT_GROUP_COLUMN,
+        group_summary,
+        grouped_train_test_split,
+        load_grouped_dataset,
+        split_table,
+    )
+except ModuleNotFoundError:  # executed as a file from outside the project root
+    sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+    from scripts.common.project_config import RESULTS_DIR
+    from scripts.models.grouped_split import (
+        DEFAULT_GROUP_COLUMN,
+        group_summary,
+        grouped_train_test_split,
+        load_grouped_dataset,
+        split_table,
+    )
 
+
+# Only per-window MD descriptors; see classical_svm_baseline.py for why the
+# former cartesian-product feature sets were removed (D1).
 FEATURE_SETS = {
-    "all12": [
-        "feature_tddft_transition_energy_ev",
-        "feature_tddft_transition_oscillator_strength",
-        "feature_tddft_transition_delta_from_peak_ev",
-        "feature_dft_adsorption_energy_ev",
-        "feature_dft_c_surface_distance_a",
-        "feature_dft_gap_change_ev",
-        "feature_co2rr_deltaG_CO2_to_COOH_ev",
-        "feature_co2rr_deltaG_COOH_to_CO_ev",
-        "feature_co2rr_limiting_potential_v",
-        "feature_md_window_c_surface_distance_mean_a",
-        "feature_md_window_c_surface_distance_std_a",
-        "feature_md_window_mean_oco_angle_deg",
-    ],
-    "static6": [
-        "feature_dft_adsorption_energy_ev",
-        "feature_dft_c_surface_distance_a",
-        "feature_dft_gap_change_ev",
-        "feature_co2rr_deltaG_CO2_to_COOH_ev",
-        "feature_co2rr_deltaG_COOH_to_CO_ev",
-        "feature_co2rr_limiting_potential_v",
-    ],
-    "dynamic6": [
-        "feature_tddft_transition_energy_ev",
-        "feature_tddft_transition_oscillator_strength",
-        "feature_tddft_transition_delta_from_peak_ev",
-        "feature_md_window_c_surface_distance_mean_a",
-        "feature_md_window_c_surface_distance_std_a",
-        "feature_md_window_mean_oco_angle_deg",
-    ],
-    "dynamic4": [
-        "feature_tddft_transition_energy_ev",
-        "feature_tddft_transition_oscillator_strength",
-        "feature_md_window_c_surface_distance_mean_a",
-        "feature_md_window_c_surface_distance_std_a",
-    ],
-    "tddft3": [
-        "feature_tddft_transition_energy_ev",
-        "feature_tddft_transition_oscillator_strength",
-        "feature_tddft_transition_delta_from_peak_ev",
-    ],
     "md3": [
         "feature_md_window_c_surface_distance_mean_a",
         "feature_md_window_c_surface_distance_std_a",
+        "feature_md_window_mean_oco_angle_deg",
+    ],
+    "md_mic5": [
+        "feature_md_window_c_min_slab_distance_mean_a",
+        "feature_md_window_o_min_metal_distance_mean_a",
+        "feature_md_window_c_surface_distance_mean_a",
+        "feature_md_window_co_bond_avg_mean_a",
         "feature_md_window_mean_oco_angle_deg",
     ],
 }
 
 SCALERS = ["none", "standard", "minmax", "minmax_pi", "power", "power_minmax"]
 ENTANGLEMENTS = ["linear", "circular", "full"]
+KERNEL_DIAGONAL_MODES = ["ideal", "measured", "measured_normalized"]
+# Lower bound on measured self-fidelities used for normalisation.
+MIN_SELF_FIDELITY = 1e-3
 
 
 def parse_args():
     parser = argparse.ArgumentParser(description="General quantum-kernel SVM benchmark on real IBM Quantum hardware.")
-    parser.add_argument("--csv", type=Path, default=Path("results/datasets/multitech_expanded_ml_dataset_clean.csv"))
+    parser.add_argument("--csv", type=Path, default=RESULTS_DIR / "datasets" / "md_window_unique_dataset.csv")
     parser.add_argument("--label", default="label_site_id")
+    parser.add_argument(
+        "--group-column",
+        default=DEFAULT_GROUP_COLUMN,
+        help="Column with the independent-trajectory id; train/test never split a group.",
+    )
     parser.add_argument("--feature-set", default="md3", choices=sorted(FEATURE_SETS))
     parser.add_argument("--features", nargs="+", default=None)
-    parser.add_argument("--max-samples", type=int, default=12)
+    parser.add_argument(
+        "--max-samples",
+        type=int,
+        default=12,
+        help="Small hardware subsample (spread over as many trajectories as possible); 0 = all rows.",
+    )
     parser.add_argument("--test-size", type=float, default=0.25)
-    parser.add_argument("--split-file", type=Path, default=None)
+    parser.add_argument("--split-file", type=Path, default=None, help="Optional CSV with row_id and split=train/test; must not share groups.")
     parser.add_argument("--scaler", default="power_minmax", choices=SCALERS)
 
     parser.add_argument("--n-qubits", type=int, default=0)
@@ -111,12 +134,23 @@ def parse_args():
     parser.add_argument("--transpiler-seed", type=int, default=42, help="Fixes stochastic transpiler choices across shot-sensitivity runs.",)
     parser.add_argument("--max-circuits-per-job", type=int, default=100)
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument(
+        "--kernel-diagonal",
+        default="ideal",
+        choices=KERNEL_DIAGONAL_MODES,
+        help=(
+            "ideal (default, unchanged): training diagonal fixed to 1, test entries noisy. "
+            "measured: measure K(x,x) on hardware for the training diagonal. "
+            "measured_normalized: measure K(x,x) for train and test points and normalise "
+            "both kernels by sqrt(K(x,x) K(y,y))."
+        ),
+    )
 
     parser.add_argument("--classical-kernel", default="rbf", choices=["linear", "rbf", "poly", "sigmoid"])
     parser.add_argument("--classical-gamma", default="scale")
     parser.add_argument("--skip-classical-baseline", action="store_true")
 
-    parser.add_argument("--output-dir", type=Path, default=Path("results/qsvm_hardware"))
+    parser.add_argument("--output-dir", type=Path, default=RESULTS_DIR / "qsvm_hardware")
     parser.add_argument("--run-name", default=None)
     parser.add_argument("--random-state", type=int, default=42)
     parser.add_argument("--trial", type=int, default=1, help="Hardware repetition index")
@@ -156,6 +190,8 @@ def create_runtime_service(
 
     if instance:
         service_kwargs["instance"] = instance
+
+    from qiskit_ibm_runtime import QiskitRuntimeService
 
     return QiskitRuntimeService(**service_kwargs)    
 
@@ -215,85 +251,20 @@ def metric_bundle(y_true, y_pred) -> dict:
     }
 
 
-def balanced_subsample(df: pd.DataFrame, label: str, max_samples: int, random_state: int) -> pd.DataFrame:
-    if max_samples <= 0 or len(df) <= max_samples:
-        return df.sample(frac=1.0, random_state=random_state).reset_index(drop=True)
-    classes = list(df[label].drop_duplicates())
-    n_classes = len(classes)
-    if max_samples < 2 * n_classes:
-        raise ValueError(f"--max-samples must be at least {2 * n_classes} for {n_classes} classes.")
-    base, remainder = divmod(max_samples, n_classes)
-    rng = np.random.default_rng(random_state)
-    class_order = list(classes)
-    rng.shuffle(class_order)
-    chunks, selected = [], set()
-    for i, cls in enumerate(class_order):
-        target = base + (1 if i < remainder else 0)
-        group = df[df[label] == cls]
-        part = group.sample(n=min(target, len(group)), random_state=random_state + i)
-        chunks.append(part)
-        selected.update(part.index.tolist())
-    sampled = pd.concat(chunks, axis=0)
-    remaining = max_samples - len(sampled)
-    if remaining > 0:
-        rest = df.drop(index=list(selected), errors="ignore")
-        if len(rest):
-            sampled = pd.concat([sampled, rest.sample(n=min(remaining, len(rest)), random_state=random_state + 10_000)])
-    return sampled.sample(frac=1.0, random_state=random_state).reset_index(drop=True)
-
-
 def load_base_data(args, features: list[str]) -> pd.DataFrame:
-    df = pd.read_csv(args.csv)
-    df["_row_id"] = np.arange(len(df), dtype=int)
-    required = features + [args.label]
-    missing = [c for c in required if c not in df.columns]
-    if missing:
-        raise ValueError(f"Missing columns: {missing}")
-    df = df.dropna(subset=required).copy()
-    if df.empty or df[args.label].nunique() < 2:
-        raise ValueError("Dataset must contain at least two classes after dropna.")
-    return df
+    return load_grouped_dataset(args.csv, features, args.label, args.group_column)
 
 
 def split_data(args, df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
-    if args.split_file is not None:
-        split = pd.read_csv(args.split_file)
-        if not {"row_id", "split"}.issubset(split.columns):
-            raise ValueError("split-file must contain columns: row_id, split")
-        if split["row_id"].duplicated().any():
-            raise ValueError("split-file contains duplicated row_id values")
-        invalid_splits = sorted(set(split["split"]) - {"train", "test"})
-        if invalid_splits:
-            raise ValueError(f"split-file contains invalid split values: {invalid_splits}")
-        train_ids = split.loc[split["split"] == "train", "row_id"].astype(int).tolist()
-        test_ids = split.loc[split["split"] == "test", "row_id"].astype(int).tolist()
-        if not train_ids or not test_ids:
-            raise ValueError("split-file must contain at least one train and one test row")
-        indexed = df.set_index("_row_id", drop=False)
-        missing_ids = sorted((set(train_ids) | set(test_ids)) - set(indexed.index))
-        if missing_ids:
-            raise ValueError(f"Split contains row_ids unavailable after dropna: {missing_ids[:10]}")
-        if "true_label" in split.columns:
-            expected = split.set_index("row_id")["true_label"]
-            actual = indexed.loc[expected.index, args.label]
-            mismatched = expected.index[expected.astype(str) != actual.astype(str)]
-            if len(mismatched):
-                raise ValueError(
-                    "split-file true_label does not match the dataset for row_ids: "
-                    f"{mismatched[:10].tolist()}"
-                )
-        return indexed.loc[train_ids].copy(), indexed.loc[test_ids].copy()
-
-    sampled = balanced_subsample(df, args.label, args.max_samples, args.random_state)
-    counts = sampled[args.label].value_counts()
-    if counts.min() < 2:
-        raise ValueError("Each class needs at least two samples.")
-    n_classes = sampled[args.label].nunique()
-    n_test = math.ceil(len(sampled) * args.test_size)
-    if n_test < n_classes or len(sampled) - n_test < n_classes:
-        raise ValueError("Split too small for stratification. Increase --max-samples or --test-size.")
-    train_df, test_df = train_test_split(sampled, test_size=args.test_size, random_state=args.random_state, stratify=sampled[args.label])
-    return train_df.copy(), test_df.copy()
+    return grouped_train_test_split(
+        df,
+        args.label,
+        args.group_column,
+        args.test_size,
+        args.max_samples,
+        args.random_state,
+        args.split_file,
+    )
 
 
 def fit_transform_scaler(X_train, X_test, scaler_name: str):
@@ -351,6 +322,9 @@ def entanglement_pairs(n_qubits: int, entanglement: str) -> list[tuple[int, int]
 
 
 def build_multiqubit_feature_map(n_features: int, n_qubits: int, reps: int, entanglement: str) -> QuantumCircuit:
+    from qiskit import QuantumCircuit
+    from qiskit.circuit import ParameterVector
+
     if n_qubits < n_features:
         raise ValueError("n_qubits must be >= n_features")
     x = ParameterVector("x", n_features)
@@ -375,6 +349,8 @@ def build_multiqubit_feature_map(n_features: int, n_qubits: int, reps: int, enta
 
 
 def build_feature_map(n_features: int, requested_qubits: int, reps: int, entanglement: str):
+    from qiskit.circuit.library import zz_feature_map
+
     n_qubits = n_features if requested_qubits == 0 else requested_qubits
     if n_qubits < n_features:
         raise ValueError(f"n_qubits={n_qubits} cannot be smaller than n_features={n_features}")
@@ -682,6 +658,9 @@ def build_hardware_executor(
     run_tag: str,
     transpiler_seed: int,
 ):
+    from qiskit.transpiler.preset_passmanagers import generate_preset_pass_manager
+    from qiskit_ibm_runtime import SamplerV2
+
     sampler = SamplerV2(mode=backend, options={"default_shots": shots, "environment": {"job_tags": [run_tag]}})
     pass_manager = generate_preset_pass_manager(
         optimization_level=optimization_level,
@@ -691,14 +670,61 @@ def build_hardware_executor(
     return sampler, pass_manager
 
 
-def estimate_kernel_entries(n_train: int, n_test: int) -> dict:
+def estimate_kernel_entries(n_train: int, n_test: int, kernel_diagonal: str = "ideal") -> dict:
     train_pairs = n_train * (n_train - 1) // 2
     test_pairs = n_test * n_train
+    diagonal = {"ideal": 0, "measured": n_train, "measured_normalized": n_train + n_test}[kernel_diagonal]
     return {
         "train_off_diagonal_pairs": int(train_pairs),
         "test_train_pairs": int(test_pairs),
-        "approx_total_fidelity_entries": int(train_pairs + test_pairs),
+        "self_fidelity_circuits": int(diagonal),
+        "approx_total_fidelity_entries": int(train_pairs + test_pairs + diagonal),
     }
+
+
+def apply_kernel_diagonal(
+    K_train_raw: np.ndarray,
+    K_test: np.ndarray,
+    mode: str,
+    diag_train: np.ndarray | None = None,
+    diag_test: np.ndarray | None = None,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Return the (train, test) kernels used by the SVC for a diagonal mode.
+
+    ``ideal`` returns the inputs unchanged (training diagonal = 1). ``measured``
+    puts the measured self-fidelities on the training diagonal. ``measured_normalized``
+    divides train and test entries by sqrt(K(x,x) K(y,y)) with measured values
+    for both sides, so the training diagonal becomes 1 and the test rows get the
+    same scaling.
+    """
+    K_train = np.array(K_train_raw, dtype=float, copy=True)
+    K_eval = np.array(K_test, dtype=float, copy=True)
+    if mode == "ideal":
+        return K_train, K_eval
+    if diag_train is None or len(diag_train) != K_train.shape[0]:
+        raise ValueError("Measured training self-fidelities are required for this diagonal mode.")
+    d_train = np.asarray(diag_train, dtype=float)
+    if mode == "measured":
+        np.fill_diagonal(K_train, d_train)
+        return K_train, K_eval
+    if mode == "measured_normalized":
+        if diag_test is None or len(diag_test) != K_eval.shape[0]:
+            raise ValueError("Measured test self-fidelities are required for measured_normalized.")
+        s_train = np.sqrt(np.maximum(d_train, MIN_SELF_FIDELITY))
+        s_test = np.sqrt(np.maximum(np.asarray(diag_test, dtype=float), MIN_SELF_FIDELITY))
+        np.fill_diagonal(K_train, d_train)
+        K_train = K_train / np.outer(s_train, s_train)
+        K_eval = K_eval / np.outer(s_test, s_train)
+        return K_train, K_eval
+    raise ValueError(f"Unknown kernel diagonal mode: {mode}")
+
+
+def measure_self_fidelities(X, feature_map, sampler, pass_manager, shots, max_circuits_per_job, label):
+    """Run the compute-uncompute circuit of each point with itself (ideal value 1)."""
+    pairs = [(x, x) for x in X]
+    return _run_fidelity_pairs_on_hardware(
+        pairs, feature_map, sampler, pass_manager, shots, max_circuits_per_job, label
+    )
 
 
 def make_run_dir(args, feature_set_name: str, n_qubits: int) -> Path:
@@ -755,15 +781,16 @@ def main():
 
     run_dir = make_run_dir(args, feature_set_name, n_qubits)
     (run_dir / "feature_map.txt").write_text(str(feature_map.draw(output="text", fold=-1)) + "\n", encoding="utf-8")
-    pd.concat([
-        pd.DataFrame({"row_id": train_df["_row_id"].astype(int), "split": "train", "true_label": train_df[args.label].to_numpy()}),
-        pd.DataFrame({"row_id": test_df["_row_id"].astype(int), "split": "test", "true_label": test_df[args.label].to_numpy()}),
-    ], ignore_index=True).to_csv(run_dir / "split.csv", index=False)
+    split_table(train_df, test_df, args.label, args.group_column).to_csv(run_dir / "split.csv", index=False)
 
-    workload = estimate_kernel_entries(len(train_df), len(test_df))
+    workload = estimate_kernel_entries(len(train_df), len(test_df), args.kernel_diagonal)
     print("\nDATA / FEATURE MAP")
     print(f"Feature set: {feature_set_name} ({len(features)} features)")
     print(f"Samples: {len(selected_df)} | train={len(train_df)} | test={len(test_df)}")
+    print(
+        f"Groups ({args.group_column}): train={train_df[args.group_column].nunique()} "
+        f"| test={test_df[args.group_column].nunique()}"
+    )
     print(f"Scaler: {args.scaler}")
     print(f"Encoding: {encoding_name} | qubits={n_qubits} | reps={args.reps} | entanglement={args.entanglement}")
     print(f"Feature-map depth pre-transpile: {feature_map.depth()} | size={feature_map.size()}")
@@ -810,10 +837,13 @@ def main():
             "random_state": args.random_state,
             "split_file": None if args.split_file is None else str(args.split_file),
             "split_sha256": file_sha256(args.split_file),
+            "split_strategy": "grouped",
+            "grouping": group_summary(train_df, test_df, args.label, args.group_column),
             "optimization_level": args.optimization_level,
             "transpiler_seed": args.transpiler_seed,
             "max_circuits_per_job": args.max_circuits_per_job,
             "workload": workload,
+            "kernel_diagonal": args.kernel_diagonal,
             "classical_baseline": classical,
             "timing": {
                 "preprocess_train_wall_s": preprocess_train_wall,
@@ -855,6 +885,25 @@ def main():
     )
     test_wall = time.perf_counter() - test_start
 
+    diag_train = diag_test = None
+    diagonal_jobs = []
+    if args.kernel_diagonal != "ideal":
+        diag_train, _, _, diag_jobs_train = measure_self_fidelities(
+            X_train_scaled, feature_map, sampler, pass_manager, args.shots,
+            args.max_circuits_per_job, "K_diag_train",
+        )
+        diagonal_jobs += diag_jobs_train
+        if args.kernel_diagonal == "measured_normalized":
+            diag_test, _, _, diag_jobs_test = measure_self_fidelities(
+                X_test_scaled, feature_map, sampler, pass_manager, args.shots,
+                args.max_circuits_per_job, "K_diag_test",
+            )
+            diagonal_jobs += diag_jobs_test
+        K_train_used, K_test = apply_kernel_diagonal(
+            K_train_raw, K_test, args.kernel_diagonal, diag_train, diag_test
+        )
+        K_train_psd = _project_to_psd(K_train_used)
+
     qsvc = SVC(kernel="precomputed", C=args.C, class_weight=class_weight_value(args.class_weight))
 
     svc_fit_start = time.perf_counter()
@@ -875,7 +924,7 @@ def main():
     diagnosis = diagnose_fit(train_metrics["balanced_accuracy"], test_metrics["balanced_accuracy"])
     report = classification_report(test_df[args.label], pred_test, zero_division=0)
 
-    runtime_jobs = train_jobs + test_jobs
+    runtime_jobs = train_jobs + test_jobs + diagonal_jobs
     quantum_seconds = _sum_available(runtime_jobs, "quantum_seconds")
     queue_wall = _sum_available(runtime_jobs, "queue_wall_s")
     service_run_wall = _sum_available(runtime_jobs, "service_run_wall_s")
@@ -900,6 +949,10 @@ def main():
 
     pd.DataFrame(K_train_raw).to_csv(run_dir / "K_train_raw.csv", index=False)
     pd.DataFrame(K_train_psd).to_csv(run_dir / "K_train_psd.csv", index=False)
+    if diag_train is not None:
+        pd.DataFrame({"self_fidelity": diag_train}).to_csv(run_dir / "K_diag_train.csv", index=False)
+    if diag_test is not None:
+        pd.DataFrame({"self_fidelity": diag_test}).to_csv(run_dir / "K_diag_test.csv", index=False)
     pd.DataFrame(K_test).to_csv(run_dir / "K_test.csv", index=False)
     prediction_data = {
         "row_id": test_df["_row_id"].to_numpy(),
@@ -938,6 +991,8 @@ def main():
         "max_samples": args.max_samples,
         "split_file": None if args.split_file is None else str(args.split_file),
         "split_sha256": file_sha256(args.split_file),
+        "split_strategy": "grouped",
+        "grouping": group_summary(train_df, test_df, args.label, args.group_column),
         "feature_map_depth_pretranspile": feature_map.depth(),
         "feature_map_size_pretranspile": feature_map.size(),
         "transpiled_circuit_stats": {"K_train": train_circuit_stats, "K_test": test_circuit_stats},
@@ -949,6 +1004,16 @@ def main():
         "max_circuits_per_job": args.max_circuits_per_job,
         "runtime_job_tag": run_tag,
         "kernel_workload_estimate": workload,
+        "kernel_diagonal": args.kernel_diagonal,
+        "kernel_diagonal_note": (
+            "K_train_raw.csv keeps the hardware off-diagonal entries with diagonal 1; "
+            "K_test.csv is the kernel actually used for prediction. ideal: training diagonal "
+            "fixed to 1 while test entries are noisy hardware estimates (K(x,x) < 1 on "
+            "hardware). measured / measured_normalized: see K_diag_*.csv."
+        ),
+        "self_fidelity_train_mean": None if diag_train is None else float(np.mean(diag_train)),
+        "self_fidelity_test_mean": None if diag_test is None else float(np.mean(diag_test)),
+        "result_scope": "feasibility demonstration on one small grouped split; not a statistical accuracy estimate",
         "train_metrics": train_metrics,
         "test_metrics": test_metrics,
         "fit_diagnosis": diagnosis,

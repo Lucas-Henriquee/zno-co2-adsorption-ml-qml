@@ -1,0 +1,57 @@
+{
+  "metadata": {
+    "term": "H2",
+    "profile": "base",
+    "ecut_ev": 500.0,
+    "kpts": [
+      1,
+      1,
+      1
+    ],
+    "fmax_ev_per_ang": 0.05,
+    "n_slab_atoms": 0,
+    "n_atoms": 2,
+    "formula": "H2",
+    "cell_hash": "ec5877df7a874e37",
+    "initial_magmom_total": 0.0,
+    "box_vacuum_ang": 8.0
+  },
+  "energy_ev": -6.751316982689597,
+  "source": "optimize",
+  "n_steps": 1,
+  "fmax_final_ev_per_ang": 0.009945979460510889,
+  "magmom_final": 0.0,
+  "vibrations": {
+    "delta_ang": 0.01,
+    "indices": [
+      0,
+      1
+    ],
+    "energies_ev": [
+      [
+        0.0,
+        0.003984428378718661
+      ],
+      [
+        0.008702405449380233,
+        0.0
+      ],
+      [
+        0.012136200429175415,
+        0.0
+      ],
+      [
+        0.014132829056289263,
+        0.0
+      ],
+      [
+        0.01768517674136376,
+        0.0
+      ],
+      [
+        0.5338654125322206,
+        0.0
+      ]
+    ]
+  }
+}

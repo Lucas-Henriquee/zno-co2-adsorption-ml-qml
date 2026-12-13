@@ -1,0 +1,69 @@
+{
+  "metadata": {
+    "term": "co2_star",
+    "profile": "base",
+    "ecut_ev": 500.0,
+    "kpts": [
+      2,
+      3,
+      1
+    ],
+    "fmax_ev_per_ang": 0.05,
+    "n_slab_atoms": 16,
+    "n_atoms": 19,
+    "formula": "CO10Zn8",
+    "cell_hash": "5390debed584dd97",
+    "initial_magmom_total": 0.0
+  },
+  "energy_ev": -89.11696409963913,
+  "source": "dft_summary",
+  "n_steps": null,
+  "fmax_final_ev_per_ang": null,
+  "magmom_final": null,
+  "vibrations": {
+    "delta_ang": 0.01,
+    "indices": [
+      16,
+      17,
+      18
+    ],
+    "energies_ev": [
+      [
+        0.008315842167975259,
+        0.0
+      ],
+      [
+        0.014177751200987644,
+        0.0
+      ],
+      [
+        0.023883194078450905,
+        0.0
+      ],
+      [
+        0.025210786390180952,
+        0.0
+      ],
+      [
+        0.02664019307857116,
+        0.0
+      ],
+      [
+        0.07918749832716154,
+        0.0
+      ],
+      [
+        0.08047657410705544,
+        0.0
+      ],
+      [
+        0.16448306666385046,
+        0.0
+      ],
+      [
+        0.291124004234718,
+        0.0
+      ]
+    ]
+  }
+}

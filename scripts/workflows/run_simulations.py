@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import argparse
+import csv
+import fcntl
 import hashlib
 import json
 import os
@@ -13,13 +15,17 @@ import sys
 from datetime import datetime, timezone
 from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
-from typing import Any
+from typing import IO, Any
 
 import yaml
+
+from scripts.common.project_config import DFT_SITES, EXPLORATORY_SITES
+from scripts.workflows.active_environment import active_environment
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_CONFIG = PROJECT_ROOT / "configs" / "simulations" / "zno_production.yaml"
+LOCK_NAME = ".run_simulations.lock"
 METHOD_ORDER = ("geometry", "dft", "tddft", "co2rr", "md", "neb")
 METHOD_ALIASES = {"pathways": "co2rr"}
 DEPENDENCIES = {
@@ -39,7 +45,9 @@ MODULES = {
     "neb": "scripts.simulations.neb.run_neb",
 }
 VALID_MATERIALS = {"ZnO", "TiO2", "CeO2"}
-VALID_SITES = {"top_metal", "top_oxygen", "bridge"}
+VALID_SITES = set(DFT_SITES)
+# Methods that accept the DFT-only exploratory sites (e.g. carbonate).
+EXPLORATORY_SITE_METHODS = ("geometry", "dft")
 
 
 def parse_args() -> argparse.Namespace:
@@ -51,12 +59,23 @@ def parse_args() -> argparse.Namespace:
         nargs="*",
         help="One or more methods, or 'all'. Available: geometry, dft, tddft, co2rr, md, neb.",
     )
-    parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
+    parser.add_argument(
+        "--config",
+        type=Path,
+        default=None,
+        help="Configuration YAML (default: configs/simulations/zno_production.yaml; with --resume, "
+        "the run's own config.yaml snapshot, whose hash the manifest checks).",
+    )
     parser.add_argument("--run-id", help="Safe directory name for this isolated run.")
     parser.add_argument(
         "--resume",
         action="store_true",
         help="Continue an existing run and skip methods already marked completed.",
+    )
+    parser.add_argument(
+        "--retry-failed",
+        action="store_true",
+        help="With --resume: archive the outputs of failed or interrupted methods and run them again.",
     )
     parser.add_argument(
         "--dry-run",
@@ -77,6 +96,28 @@ def parse_args() -> argparse.Namespace:
 
 def fail(message: str) -> None:
     raise SystemExit(f"[error] {message}")
+
+
+def select_config_path(args: argparse.Namespace) -> Path:
+    """--config if given; when resuming without it, the run's config.yaml snapshot.
+
+    Resume refuses a configuration whose file hash differs from the one recorded at the
+    start of the run, so after any later edit of the reference YAML (even a comment) a
+    run can only be continued from its own snapshot.
+    """
+    if args.config is not None:
+        return args.config
+    if args.resume and args.run_id:
+        reference = load_config(DEFAULT_CONFIG)
+        output = reference.get("output") if isinstance(reference.get("output"), dict) else {}
+        root = Path(str(output.get("root", "results/simulations"))).expanduser()
+        if not root.is_absolute():
+            root = PROJECT_ROOT / root
+        snapshot = root / str(args.run_id) / "config.yaml"
+        if snapshot.is_file():
+            print(f"[plan] resuming with the run's configuration snapshot: {snapshot}")
+            return snapshot
+    return DEFAULT_CONFIG
 
 
 def load_config(path: Path) -> dict[str, Any]:
@@ -150,6 +191,17 @@ def validate_choice_list(values: list[str], valid: set[str], label: str) -> None
         fail(f"Unknown {label}: {', '.join(unknown)}")
 
 
+def validate_exploratory_sites(sites: list[str], methods: list[str]) -> None:
+    """Exploratory starts are DFT-only; other methods would crash on them, so fail early."""
+    exploratory = [site for site in sites if site in EXPLORATORY_SITES]
+    other_methods = [method for method in methods if method not in EXPLORATORY_SITE_METHODS]
+    if exploratory and other_methods:
+        fail(
+            f"{', '.join(exploratory)} is a DFT-only exploratory site; it cannot run with "
+            f"{', '.join(other_methods)}. Run it separately with: dft --sites {','.join(exploratory)}"
+        )
+
+
 def validate_triplet(value: Any, label: str) -> list[int]:
     if not isinstance(value, list) or len(value) != 3:
         fail(f"Configuration field '{label}' must contain three integers.")
@@ -184,6 +236,13 @@ def positive_int(settings: dict[str, Any], key: str, method: str) -> int:
     value = int(required_value(settings, key, method))
     if value <= 0:
         fail(f"methods.{method}.{key} must be a positive integer.")
+    return value
+
+
+def non_negative_int(settings: dict[str, Any], key: str, method: str) -> int:
+    value = int(required_value(settings, key, method))
+    if value < 0:
+        fail(f"methods.{method}.{key} must be a non-negative integer.")
     return value
 
 
@@ -223,6 +282,18 @@ def command_prefix(method: str, config: dict[str, Any], mpi_processes: int) -> l
     return [launcher, *[str(item) for item in extra_args], "-n", str(mpi_processes), "gpaw", "python", "-m", MODULES[method]]
 
 
+def archive_method_outputs(run_dir: Path, method: str) -> Path:
+    """Move a failed attempt's folder, top-level files and log out of the way."""
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    archive = run_dir / "failed_attempts" / f"{method}_{stamp}"
+    archive.mkdir(parents=True)
+    candidates = [run_dir / method, run_dir / "logs" / f"{method}.log", *run_dir.glob(f"{method}_*")]
+    for path in candidates:
+        if path.exists():
+            shutil.move(str(path), str(archive / path.name))
+    return archive
+
+
 def build_commands(
     method: str,
     config: dict[str, Any],
@@ -238,7 +309,7 @@ def build_commands(
 
     if method == "dft":
         kpoints = validate_triplet(required_value(settings, "kpoints", method), "methods.dft.kpoints")
-        return [[
+        command = [
             *prefix,
             "--materials", *materials,
             "--sites", *sites,
@@ -247,15 +318,33 @@ def build_commands(
             "--ecut", str(positive_float(settings, "ecut_ev", method)),
             "--kpts", *map(str, kpoints),
             "--co2-box-vacuum", str(positive_float(settings, "co2_box_vacuum_angstrom", method)),
-        ]]
+        ]
+        relax_extra_blocks = int(settings.get("relax_extra_blocks", 1))
+        if relax_extra_blocks < 0:
+            fail("methods.dft.relax_extra_blocks must be zero or a positive integer.")
+        command += ["--relax-extra-blocks", str(relax_extra_blocks)]
+        if settings.get("scf_force_convergence") is not None:
+            command += ["--scf-force-convergence", str(positive_float(settings, "scf_force_convergence", method))]
+        dispersion = str(settings.get("dispersion") or "none").strip().lower()
+        if dispersion not in ("none", "d3bj"):
+            fail("methods.dft.dispersion must be none or d3bj.")
+        command += ["--dispersion", dispersion]
+        return [command]
 
     if method == "tddft":
         return [[
             *prefix,
             "--materials", *materials,
             "--sites", *sites,
-            "--max-transitions", str(positive_int(settings, "max_transitions", method)),
+            # 0 = every computed transition (run_tddft writes all of them).
+            "--max-transitions", str(non_negative_int(settings, "max_transitions", method)),
             "--osc-threshold", str(positive_float(settings, "oscillator_strength_threshold", method)),
+            "--grid-spacing", str(positive_float(settings, "grid_spacing_angstrom", method)),
+            "--box-size", str(positive_float(settings, "box_size_angstrom", method)),
+            "--smearing-width", str(positive_float(settings, "smearing_width_ev", method)),
+            "--nbands", str(positive_int(settings, "nbands", method)),
+            "--converged-bands", str(positive_int(settings, "converged_bands", method)),
+            "--energy-window", str(positive_float(settings, "energy_window_ev", method)),
         ]]
 
     if method == "co2rr":
@@ -269,6 +358,7 @@ def build_commands(
             "--ecut", str(positive_float(settings, "ecut_ev", method)),
             "--kpts", *map(str, kpoints),
             "--molecule-box-vacuum", str(positive_float(settings, "molecule_box_vacuum_angstrom", method)),
+            "--config", config["_config_path"],
         ]]
 
     if method == "md":
@@ -324,8 +414,8 @@ def build_commands(
                 "--optimizer", optimizer,
                 "--climb-start-fraction", str(climb_start_fraction),
             ]
-            if bool(settings.get("climb", False)):
-                command.append("--climb")
+            # run_neb.py climbs by default, so climb: false must be passed explicitly.
+            command.append("--climb" if bool(settings.get("climb", True)) else "--no-climb")
             if bool(settings.get("parallel_images", False)):
                 command.append("--parallel-images")
             commands.append(command)
@@ -383,13 +473,65 @@ def run_command(command: list[str], log_path: Path, environment: dict[str, str])
         raise subprocess.CalledProcessError(return_code, command)
 
 
+def verify_method_outputs(method: str, run_dir: Path, materials: list[str], sites: list[str]) -> None:
+    """Second check after a zero exit code: every requested DFT case must be 'ok'.
+
+    The exit code is the primary failure signal for every method (run_command raises on
+    a non-zero one). Only the DFT summary is cross-checked here, because its per-case
+    status column is cheap to read; the other methods rely on their exit codes.
+    """
+    if method != "dft":
+        return
+    summary_path = run_dir / "dft_summary.csv"
+    if not summary_path.is_file():
+        raise RuntimeError(f"dft exited 0 but wrote no summary: {summary_path}")
+    with summary_path.open("r", newline="", encoding="utf-8") as handle:
+        status = {(row.get("material"), row.get("site")): row.get("dft_status") for row in csv.DictReader(handle)}
+    not_ok = [f"{material}/{site}" for material in materials for site in sites
+              if status.get((material, site)) != "ok"]
+    if not_ok:
+        raise RuntimeError(f"dft exited 0 but these cases are not ok: {', '.join(not_ok)}")
+
+
+def acquire_run_lock(run_dir: Path) -> IO[str]:
+    """Exclusive, non-blocking flock on RUN/.run_simulations.lock for the whole invocation.
+
+    A second run_simulations on the same run (e.g. a concurrent --resume --retry-failed,
+    which would archive the live run's outputs) stops here. The kernel drops the lock
+    when the process exits, also after a crash.
+    """
+    path = run_dir / LOCK_NAME
+    handle = path.open("a+", encoding="utf-8")
+    try:
+        fcntl.flock(handle.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        handle.seek(0)
+        holder = handle.read().strip()
+        handle.close()
+        fail(f"another run_simulations is using this run ({path}; held by {holder or 'unknown process'}).")
+    handle.seek(0)
+    handle.truncate()
+    handle.write(f"pid {os.getpid()} on {platform.node()} since {utc_now()}\n")
+    handle.flush()
+    return handle
+
+
+def release_run_lock(handle: IO[str] | None) -> None:
+    if handle is None or handle.closed:
+        return
+    try:
+        fcntl.flock(handle.fileno(), fcntl.LOCK_UN)
+    finally:
+        handle.close()
+
+
 def main() -> None:
     args = parse_args()
     if args.list_methods:
         print("\n".join(METHOD_ORDER))
         return
 
-    config = load_config(args.config)
+    config = load_config(select_config_path(args))
     if args.resume and not args.run_id:
         fail("--resume requires an explicit --run-id.")
     selected_methods = normalize_methods(args.methods)
@@ -400,10 +542,11 @@ def main() -> None:
     sites = parse_csv_override(args.sites, selection.get("sites"), "sites")
     validate_choice_list(materials, VALID_MATERIALS, "materials")
     validate_choice_list(sites, VALID_SITES, "sites")
+    validate_exploratory_sites(sites, resolved_methods)
 
     execution = require_mapping(config, "execution")
     configured_environment = str(execution.get("environment", "qml-zno-simulation"))
-    environment_name = os.environ.get("QML_ZNO_ACTIVE_ENVIRONMENT", configured_environment)
+    environment_name = active_environment(configured_environment)
     omp_threads = int(execution.get("omp_num_threads", 1))
     if omp_threads <= 0:
         fail("execution.omp_num_threads must be positive.")
@@ -432,6 +575,8 @@ def main() -> None:
     config_hash = file_sha256(config_path)
     current_versions = runtime_versions()
 
+    if args.retry_failed and not args.resume:
+        fail("--retry-failed requires --resume.")
     if args.no_dependencies and not args.resume:
         dependent = [method for method in selected_methods if DEPENDENCIES[method]]
         if dependent:
@@ -458,122 +603,146 @@ def main() -> None:
         print("[dry-run] Validation completed; no directories or result files were created.")
         return
 
-    if args.resume:
-        if not manifest_path.is_file():
-            fail(f"Cannot resume because the manifest does not exist: {manifest_path}")
-        with manifest_path.open("r", encoding="utf-8") as handle:
-            manifest = json.load(handle)
-        immutable_context = {
-            "config_sha256": config_hash,
-            "environment": environment_name,
-            "versions": current_versions,
-            "materials": materials,
-            "sites": sites,
-            "mpi_processes": mpi_processes,
-            "omp_num_threads": omp_threads,
-        }
-        for key, expected in immutable_context.items():
-            if manifest.get(key) != expected:
-                fail(
-                    f"Cannot resume with a different {key}. "
-                    f"Existing={manifest.get(key)!r}, requested={expected!r}."
-                )
-        previous_selected = [str(item) for item in manifest.get("selected_methods", [])]
-        previous_resolved = [str(item) for item in manifest.get("resolved_methods", [])]
-        manifest["selected_methods"] = list(dict.fromkeys([*previous_selected, *selected_methods]))
-        manifest["resolved_methods"] = [
-            method for method in METHOD_ORDER if method in {*previous_resolved, *resolved_methods}
-        ]
-    else:
-        if run_dir.exists():
-            fail(f"Run directory already exists; choose another --run-id: {run_dir}")
-        (run_dir / "logs").mkdir(parents=True)
-        (run_dir / "data" / "geometries").mkdir(parents=True)
-        shutil.copy2(config_path, run_dir / "config.yaml")
-        manifest = {
-            "schema_version": 1,
-            "run_id": run_id,
-            "created_at": utc_now(),
-            "updated_at": utc_now(),
-            "status": "planned",
-            "config_path": config["_config_path"],
-            "config_snapshot": str(run_dir / "config.yaml"),
-            "config_sha256": config_hash,
-            "environment": environment_name,
-            "versions": current_versions,
-            "selected_methods": selected_methods,
-            "resolved_methods": resolved_methods,
-            "materials": materials,
-            "sites": sites,
-            "mpi_processes": mpi_processes,
-            "omp_num_threads": omp_threads,
-            "paths": {
-                "run_directory": str(run_dir),
-                "geometry_directory": str(run_dir / "data" / "geometries"),
-                "log_directory": str(run_dir / "logs"),
-            },
-            "methods": {},
-        }
-        write_manifest(manifest_path, manifest)
-
-    runtime_environment = os.environ.copy()
-    runtime_environment["QML_ZNO_RESULTS_DIR"] = str(run_dir)
-    runtime_environment["QML_ZNO_GEOMETRY_DIR"] = str(run_dir / "data" / "geometries")
-    runtime_environment["OMP_NUM_THREADS"] = str(omp_threads)
-    runtime_environment["PYTHONUNBUFFERED"] = "1"
-    existing_python_path = runtime_environment.get("PYTHONPATH", "")
-    runtime_environment["PYTHONPATH"] = os.pathsep.join(
-        item for item in [str(PROJECT_ROOT), existing_python_path] if item
-    )
-
-    manifest["status"] = "running"
-    write_manifest(manifest_path, manifest)
-
+    lock = None
     try:
-        for method in resolved_methods:
-            previous_status = manifest.get("methods", {}).get(method, {}).get("status")
-            if previous_status == "completed":
-                print(f"[skip] {method} is already completed in this run.")
-                continue
-            if previous_status in {"running", "failed"}:
+        if args.resume:
+            if not manifest_path.is_file():
                 fail(
-                    f"Method '{method}' has status '{previous_status}'. Start a new run ID to preserve its partial outputs."
+                    f"Cannot resume because the manifest does not exist: {manifest_path}. "
+                    "For a run below another output root, pass --config <run directory>/config.yaml."
                 )
-
-            method_record = {
-                "status": "running",
-                "started_at": utc_now(),
-                "commands": commands_by_method[method],
+            lock = acquire_run_lock(run_dir)
+            with manifest_path.open("r", encoding="utf-8") as handle:
+                manifest = json.load(handle)
+            immutable_context = {
+                "config_sha256": config_hash,
+                "environment": environment_name,
+                "versions": current_versions,
+                "materials": materials,
+                "sites": sites,
+                "mpi_processes": mpi_processes,
+                "omp_num_threads": omp_threads,
             }
-            manifest.setdefault("methods", {})[method] = method_record
+            hints = {
+                "config_sha256": f" Omit --config, or pass the run's own snapshot {run_dir / 'config.yaml'}.",
+                "environment": " Run in the environment the run was started in, or set "
+                "QML_ZNO_ACTIVE_ENVIRONMENT to the recorded name if it is the same environment.",
+            }
+            for key, expected in immutable_context.items():
+                if manifest.get(key) != expected:
+                    fail(
+                        f"Cannot resume with a different {key}. "
+                        f"Existing={manifest.get(key)!r}, requested={expected!r}.{hints.get(key, '')}"
+                    )
+            previous_selected = [str(item) for item in manifest.get("selected_methods", [])]
+            previous_resolved = [str(item) for item in manifest.get("resolved_methods", [])]
+            manifest["selected_methods"] = list(dict.fromkeys([*previous_selected, *selected_methods]))
+            manifest["resolved_methods"] = [
+                method for method in METHOD_ORDER if method in {*previous_resolved, *resolved_methods}
+            ]
+        else:
+            if run_dir.exists():
+                fail(f"Run directory already exists; choose another --run-id: {run_dir}")
+            (run_dir / "logs").mkdir(parents=True)
+            lock = acquire_run_lock(run_dir)
+            (run_dir / "data" / "geometries").mkdir(parents=True)
+            shutil.copy2(config_path, run_dir / "config.yaml")
+            manifest = {
+                "schema_version": 1,
+                "run_id": run_id,
+                "created_at": utc_now(),
+                "updated_at": utc_now(),
+                "status": "planned",
+                "config_path": config["_config_path"],
+                "config_snapshot": str(run_dir / "config.yaml"),
+                "config_sha256": config_hash,
+                "environment": environment_name,
+                "versions": current_versions,
+                "selected_methods": selected_methods,
+                "resolved_methods": resolved_methods,
+                "materials": materials,
+                "sites": sites,
+                "mpi_processes": mpi_processes,
+                "omp_num_threads": omp_threads,
+                "paths": {
+                    "run_directory": str(run_dir),
+                    "geometry_directory": str(run_dir / "data" / "geometries"),
+                    "log_directory": str(run_dir / "logs"),
+                },
+                "methods": {},
+            }
             write_manifest(manifest_path, manifest)
 
-            log_path = run_dir / "logs" / f"{method}.log"
-            try:
-                for dependency in DEPENDENCIES[method]:
-                    if manifest.get("methods", {}).get(dependency, {}).get("status") != "completed":
-                        raise RuntimeError(f"{method} requires completed {dependency} in this run.")
-                for command in commands_by_method[method]:
-                    run_command(command, log_path, runtime_environment)
-            except BaseException as exc:
-                method_record["status"] = "failed"
-                method_record["failed_at"] = utc_now()
-                method_record["error"] = f"{type(exc).__name__}: {exc}"
+        runtime_environment = os.environ.copy()
+        runtime_environment["QML_ZNO_RESULTS_DIR"] = str(run_dir)
+        runtime_environment["QML_ZNO_GEOMETRY_DIR"] = str(run_dir / "data" / "geometries")
+        runtime_environment["OMP_NUM_THREADS"] = str(omp_threads)
+        runtime_environment["PYTHONUNBUFFERED"] = "1"
+        existing_python_path = runtime_environment.get("PYTHONPATH", "")
+        runtime_environment["PYTHONPATH"] = os.pathsep.join(
+            item for item in [str(PROJECT_ROOT), existing_python_path] if item
+        )
+
+        manifest["status"] = "running"
+        write_manifest(manifest_path, manifest)
+
+        try:
+            for method in resolved_methods:
+                previous_status = manifest.get("methods", {}).get(method, {}).get("status")
+                if previous_status == "completed":
+                    print(f"[skip] {method} is already completed in this run.")
+                    continue
+                previous_attempts: list[dict[str, Any]] = []
+                if previous_status in {"running", "failed"}:
+                    if not args.retry_failed:
+                        fail(
+                            f"Method '{method}' has status '{previous_status}'. Start a new run ID, or pass "
+                            "--retry-failed to archive its partial outputs and run it again."
+                        )
+                    previous = manifest["methods"][method]
+                    previous["archived_to"] = str(archive_method_outputs(run_dir, method))
+                    previous_attempts = [*previous.pop("previous_attempts", []), previous]
+                    print(f"[retry] {method} was '{previous_status}'; outputs archived to {previous['archived_to']}")
+
+                method_record = {
+                    "status": "running",
+                    "started_at": utc_now(),
+                    "commands": commands_by_method[method],
+                }
+                if previous_attempts:
+                    method_record["previous_attempts"] = previous_attempts
+                manifest.setdefault("methods", {})[method] = method_record
                 write_manifest(manifest_path, manifest)
-                raise
 
-            method_record["status"] = "completed"
-            method_record["completed_at"] = utc_now()
+                log_path = run_dir / "logs" / f"{method}.log"
+                try:
+                    for dependency in DEPENDENCIES[method]:
+                        if manifest.get("methods", {}).get(dependency, {}).get("status") != "completed":
+                            raise RuntimeError(f"{method} requires completed {dependency} in this run.")
+                    for command in commands_by_method[method]:
+                        run_command(command, log_path, runtime_environment)
+                    verify_method_outputs(method, run_dir, materials, sites)
+                except BaseException as exc:
+                    method_record["status"] = "failed"
+                    method_record["failed_at"] = utc_now()
+                    method_record["error"] = f"{type(exc).__name__}: {exc}"
+                    write_manifest(manifest_path, manifest)
+                    raise
+
+                method_record["status"] = "completed"
+                method_record["completed_at"] = utc_now()
+                write_manifest(manifest_path, manifest)
+
+            manifest["status"] = "completed"
             write_manifest(manifest_path, manifest)
-
-        manifest["status"] = "completed"
-        write_manifest(manifest_path, manifest)
-        print(f"[done] Simulation workflow completed: {run_dir}")
-    except BaseException as exc:
-        manifest["status"] = "failed"
-        manifest["error"] = f"{type(exc).__name__}: {exc}"
-        write_manifest(manifest_path, manifest)
-        raise
+            print(f"[done] Simulation workflow completed: {run_dir}")
+        except BaseException as exc:
+            manifest["status"] = "failed"
+            manifest["error"] = f"{type(exc).__name__}: {exc}"
+            write_manifest(manifest_path, manifest)
+            raise
+    finally:
+        release_run_lock(lock)
 
 
 if __name__ == "__main__":

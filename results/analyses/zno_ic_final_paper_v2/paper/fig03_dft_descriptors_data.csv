@@ -1,0 +1,13 @@
+panel,label,site,quantity,value,unit
+adsorption_energy,Adsorption energy,top_metal,adsorption_energy_ev,0.04165417026403162,eV
+adsorption_energy,Adsorption energy,top_oxygen,adsorption_energy_ev,-0.011162744289272553,eV
+adsorption_energy,Adsorption energy,bridge,adsorption_energy_ev,-0.02473768142585442,eV
+c_height_above_top_atom,C height above the topmost surface atom,top_metal,c_surface_distance_ang,2.5381679805489608,Angstrom
+c_height_above_top_atom,C height above the topmost surface atom,top_oxygen,c_surface_distance_ang,3.4551932352733683,Angstrom
+c_height_above_top_atom,C height above the topmost surface atom,bridge,c_surface_distance_ang,3.8464245404634383,Angstrom
+band_gap,Band gap at Gamma,top_metal,clean_band_gap_gamma_ev,0.8467099266099765,eV
+band_gap,Band gap at Gamma,top_oxygen,clean_band_gap_gamma_ev,0.8467099266099765,eV
+band_gap,Band gap at Gamma,bridge,clean_band_gap_gamma_ev,0.8467099266099765,eV
+band_gap,Band gap at Gamma,top_metal,adsorbed_band_gap_gamma_ev,0.8662541005358637,eV
+band_gap,Band gap at Gamma,top_oxygen,adsorbed_band_gap_gamma_ev,0.8500360852797098,eV
+band_gap,Band gap at Gamma,bridge,adsorbed_band_gap_gamma_ev,0.8575380366680392,eV

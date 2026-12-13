@@ -1,0 +1,147 @@
+{
+  "material": "ZnO",
+  "initial_site": "top_metal",
+  "final_site": "bridge",
+  "path": "top_metal_to_bridge",
+  "internal_images": 3,
+  "total_images": 5,
+  "fmax": 0.08,
+  "fmax_ci": 0.05,
+  "dft_fmax": 0.05,
+  "endpoint_energy_tol_ev": 0.02,
+  "endpoint_force_tol": 0.07500000000000001,
+  "max_steps": 300,
+  "ecut": 500.0,
+  "kpts": [
+    2,
+    3,
+    1
+  ],
+  "interpolation": "idpp",
+  "climb": true,
+  "climb_start_fraction": 0.3,
+  "optimizer": "FIRE",
+  "parallel_images": true,
+  "mpi_size": 6,
+  "config_path": "/home/bpdtec/Documents/QML_ZnO/results/simulations/zno_d3_stage1/config.yaml",
+  "status": "converged",
+  "message": "",
+  "dft_profile_initial": "base",
+  "dft_profile_final": "base",
+  "dft_profile": "base",
+  "dispersion": "d3bj",
+  "endpoint_files": {
+    "initial": {
+      "path": "/home/bpdtec/Documents/QML_ZnO/results/simulations/zno_d3_stage1/dft/ZnO/top_metal/ZnO_top_metal_optimized.xyz",
+      "sha256": "01d86169767e461033537d1bd02ec377cd55b99e845f650c3f2eba474d57b639"
+    },
+    "final": {
+      "path": "/home/bpdtec/Documents/QML_ZnO/results/simulations/zno_d3_stage1/dft/ZnO/bridge/ZnO_bridge_optimized.xyz",
+      "sha256": "7feb6c2ffbf7a2770d57290fbe917d39695b46231cb8ac2881da35c5410f58f0"
+    }
+  },
+  "dft_summary_sha256": "1bd49af2c8f32c4cf1e1a1e0337e1e9c6e64fc346cd6b707e2b24b0c16153fdf",
+  "fixed_indices": [
+    0,
+    1,
+    2,
+    3,
+    8,
+    9,
+    10,
+    11
+  ],
+  "endpoint_max_adsorbate_displacement_ang": 2.792254733741505,
+  "calculator": {
+    "builder": "scripts.simulations.dft.run_dft.build_calculator",
+    "profile": "base",
+    "ecut": 500.0,
+    "kpts": [
+      2,
+      3,
+      1
+    ],
+    "mode": "pw",
+    "smearing": 0.05,
+    "maxiter": 180,
+    "mixer": [
+      0.05,
+      5,
+      50
+    ],
+    "dispersion": "d3bj"
+  },
+  "endpoints": {
+    "initial": {
+      "site": "top_metal",
+      "energy_ev": -91.61940145154782,
+      "dft_summary_energy_ev": -91.61940174532437,
+      "energy_difference_ev": 2.9377655152984516e-07,
+      "max_free_force_ev_per_ang": 0.04791358414510292
+    },
+    "final": {
+      "site": "bridge",
+      "energy_ev": -91.62290034583329,
+      "dft_summary_energy_ev": -91.62290046980728,
+      "energy_difference_ev": 1.2397399018482247e-07,
+      "max_free_force_ev_per_ang": 0.04861605868590646
+    }
+  },
+  "neb_method": "improvedtangent",
+  "spring_constant_ev_per_ang2": 0.1,
+  "fmax_plain": 0.08,
+  "plain_step_budget": 90,
+  "n_steps_plain": 48,
+  "converged_plain": true,
+  "climb_activated": false,
+  "climb_skipped": true,
+  "climb_skip_reason": "no internal maximum after the plain phase: highest internal image 1 is -0.0029 eV vs IS and +0.0006 eV vs FS",
+  "climb_decision_energies_ev": [
+    -91.61940145154782,
+    -91.62229683524014,
+    -91.65003748430055,
+    -91.66556221362585,
+    -91.62290034583329
+  ],
+  "phase2": "plain_continued",
+  "phase2_step_budget": 252,
+  "n_steps_phase2": 5,
+  "converged_phase2": true,
+  "ci_step_budget": 0,
+  "n_steps_ci": 0,
+  "converged_ci": null,
+  "n_steps_total": 53,
+  "converged": true,
+  "energies_ev": [
+    -91.61940145154782,
+    -91.62332515619492,
+    -91.65519687401834,
+    -91.6701153385566,
+    -91.62290034583329
+  ],
+  "relative_energies": [
+    0.0,
+    -0.003923704647107229,
+    -0.03579542247052814,
+    -0.050713887008782876,
+    -0.0034988942854710103
+  ],
+  "forward_barrier_eV": 0.0,
+  "reverse_barrier_eV": 0.0034988942854710103,
+  "reaction_energy_eV": -0.0034988942854710103,
+  "highest_image_index": 0,
+  "highest_internal_image_index": 1,
+  "no_internal_saddle": true,
+  "barrier_resolution_eV": 0.03,
+  "barrier_resolved": false,
+  "reverse_barrier_resolved": false,
+  "initial_dip_eV": 0.050713887008782876,
+  "final_dip_eV": 0.047214992723311866,
+  "initial_not_minimum": true,
+  "final_not_minimum": true,
+  "endpoint_not_minimum": true,
+  "lowest_image_index": 3,
+  "barrier_from_lowest_eV": 0.050713887008782876,
+  "n_total_images": 5,
+  "n_internal_images": 3
+}
