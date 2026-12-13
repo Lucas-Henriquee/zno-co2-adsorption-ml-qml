@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "run_id": "zno_2x2_fix_geom",
+  "created_at": "2026-10-19T12:38:07+00:00",
+  "updated_at": "2026-10-19T12:38:10+00:00",
+  "status": "completed",
+  "config_path": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/configs/simulations/zno_production.yaml",
+  "config_snapshot": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/simulations/zno_2x2_fix_geom/config.yaml",
+  "config_sha256": "4e96931357759ee77265e8d4e2602f5c9a1474b4384b2466b8ac26fde56e0a63",
+  "environment": "qml-zno-simulation",
+  "versions": {
+    "python": "3.10.21",
+    "gpaw": "25.7.0",
+    "ase": "3.28.0",
+    "numpy": "2.2.6",
+    "scipy": "1.15.2",
+    "mpi4py": "4.1.2",
+    "pyyaml": "6.0.3"
+  },
+  "selected_methods": [
+    "geometry"
+  ],
+  "resolved_methods": [
+    "geometry"
+  ],
+  "materials": [
+    "ZnO"
+  ],
+  "sites": [
+    "top_metal",
+    "top_oxygen",
+    "bridge"
+  ],
+  "mpi_processes": 10,
+  "omp_num_threads": 1,
+  "paths": {
+    "run_directory": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/simulations/zno_2x2_fix_geom",
+    "geometry_directory": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/simulations/zno_2x2_fix_geom/data/geometries",
+    "log_directory": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/simulations/zno_2x2_fix_geom/logs"
+  },
+  "methods": {
+    "geometry": {
+      "status": "completed",
+      "started_at": "2026-10-19T12:38:07+00:00",
+      "commands": [
+        [
+          "/home/lucas/anaconda3/envs/qml-zno-simulation/bin/python",
+          "-m",
+          "scripts.simulations.dft.build_geometries",
+          "--materials",
+          "ZnO"
+        ]
+      ],
+      "completed_at": "2026-10-19T12:38:10+00:00"
+    }
+  }
+}

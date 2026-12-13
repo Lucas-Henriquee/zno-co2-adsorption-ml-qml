@@ -1,0 +1,77 @@
+{
+  "windows": [
+    {
+      "window": 0,
+      "t_start_fs": 0.0,
+      "t_end_fs": 40.0,
+      "trajectories": 18,
+      "seeds": [
+        1234,
+        2345,
+        3456,
+        4567,
+        5678,
+        6789
+      ],
+      "clipped_feature_values": 0,
+      "qsvm_bandwidths": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "kernels": [
+        {
+          "name": "w0_all",
+          "circuits": 153
+        }
+      ],
+      "circuits": 153
+    },
+    {
+      "window": 20,
+      "t_start_fs": 800.0,
+      "t_end_fs": 840.0,
+      "trajectories": 18,
+      "seeds": [
+        1234,
+        2345,
+        3456,
+        4567,
+        5678,
+        6789
+      ],
+      "clipped_feature_values": 0,
+      "qsvm_bandwidths": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "kernels": [
+        {
+          "name": "w20_all",
+          "circuits": 153
+        }
+      ],
+      "circuits": 153
+    }
+  ],
+  "total_circuits": 306,
+  "shots": 512,
+  "total_shots": 156672,
+  "scaling": "fixed",
+  "feature_range_ang": [
+    2.0,
+    6.0
+  ],
+  "qubits": 3,
+  "feature_map": "zz_feature_map",
+  "reps": 1,
+  "entanglement": "linear",
+  "qsvm_bandwidth": 1.0
+}

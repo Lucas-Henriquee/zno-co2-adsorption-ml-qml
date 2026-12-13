@@ -1,0 +1,9 @@
+temperature_k,window_start_fs,qsvm,svm_rbf_correct,qsvm_ideal_correct,qsvm_ibm_correct,n_trajectories,folder
+100.0,160.0,standard,17,17,16,18,ibm_100k_bw1_w160_800
+100.0,800.0,standard,14,10,10,18,ibm_100k_bw1_w160_800
+300.0,0.0,standard,18,18,18,18,ibm_300k_bw1_w0_800
+300.0,0.0,scaled,18,18,18,18,ibm_300k_bwauto
+300.0,160.0,standard,15,12,14,18,ibm_300k_bw1_w160
+300.0,160.0,scaled,15,13,13,18,ibm_300k_bwauto
+300.0,800.0,standard,8,9,10,18,ibm_300k_bw1_w0_800
+300.0,800.0,scaled,8,9,8,18,ibm_300k_bwauto

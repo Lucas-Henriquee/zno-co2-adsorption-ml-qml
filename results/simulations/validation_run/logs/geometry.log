@@ -1,0 +1,18 @@
+
+[2026-09-11T18:24:09+00:00] /home/lucas/anaconda3/envs/qml-zno-simulation/bin/python -m scripts.simulations.dft.build_geometries --materials ZnO
+[Dell-PopOS:00031] opal_ifinit: socket() failed with errno=1
+[Dell-PopOS:00031] pmix_ifinit: socket() failed with errno=1
+[1789151050.678255] [Dell-PopOS:31   :0]            sock.c:115  UCX  WARN  getifaddrs error: Operation not permitted
+[1789151050.678262] [Dell-PopOS:31   :0]            sock.c:115  UCX  WARN  getifaddrs error: Operation not permitted
+[1789151050.678264] [Dell-PopOS:31   :0]            sock.c:115  UCX  WARN  getifaddrs error: Operation not permitted
+[1789151050.678265] [Dell-PopOS:31   :0]            sock.c:115  UCX  WARN  getifaddrs error: Operation not permitted
+[1789151050.678266] [Dell-PopOS:31   :0]            sock.c:115  UCX  WARN  getifaddrs error: Operation not permitted
+[1789151050.678267] [Dell-PopOS:31   :0]            sock.c:115  UCX  WARN  getifaddrs error: Operation not permitted
+[1789151050.678268] [Dell-PopOS:31   :0]            sock.c:115  UCX  WARN  getifaddrs error: Operation not permitted
+[1789151050.678269] [Dell-PopOS:31   :0]            sock.c:115  UCX  WARN  getifaddrs error: Operation not permitted
+[1789151050.678270] [Dell-PopOS:31   :0]            sock.c:115  UCX  WARN  getifaddrs error: Operation not permitted
+[1789151050.678271] [Dell-PopOS:31   :0]            sock.c:115  UCX  WARN  getifaddrs error: Operation not permitted
+
+[START] Geometry total → ZnO
+[END] Geometry total → ZnO → 0.1715 s
+[geometry] generated structures for ZnO

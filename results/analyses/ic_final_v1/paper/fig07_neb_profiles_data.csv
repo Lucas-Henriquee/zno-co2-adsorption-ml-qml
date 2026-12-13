@@ -1,0 +1,11 @@
+segment,pair,reversed,image_index,global_index,endpoint_site,rel_energy_ev,mode
+top metal → bridge,top_metal_to_bridge,False,0,0,top_metal,0.0,chain
+top metal → bridge,top_metal_to_bridge,False,1,1,,-0.0335440824431145,chain
+top metal → bridge,top_metal_to_bridge,False,2,2,,-0.0953195102546686,chain
+top metal → bridge,top_metal_to_bridge,False,3,3,,-0.1027239112846274,chain
+top metal → bridge,top_metal_to_bridge,False,4,4,bridge,-0.0663910964472194,chain
+bridge → top oxygen,bridge_to_top_oxygen,False,0,4,bridge,-0.0663910964472194,chain
+bridge → top oxygen,bridge_to_top_oxygen,False,1,5,,-0.0660665913797658,chain
+bridge → top oxygen,bridge_to_top_oxygen,False,2,6,,-0.0534195368555288,chain
+bridge → top oxygen,bridge_to_top_oxygen,False,3,7,,-0.037647663994263794,chain
+bridge → top oxygen,bridge_to_top_oxygen,False,4,8,top_oxygen,-0.052816148739651694,chain

@@ -1,0 +1,18 @@
+[2026-11-06T18:53:59+00:00] /home/bpdtec/miniconda3/envs/gpaw-dft/bin/python -m scripts.analysis.md_trajectory_analysis --results-dir /home/bpdtec/Documents/QML_ZnO/results/simulations/zno_ic_final --material ZnO --output-dir /home/bpdtec/Documents/QML_ZnO/results/analyses/ic_final_v1/science/md --desorption-threshold 4.50
+[md-analysis] configuration: /home/bpdtec/Documents/QML_ZnO/results/simulations/zno_ic_final/config.yaml
+[md-analysis] top plane atoms [5, 7, 13, 15]; bridge pairs [(5, 7), (13, 15)]; log_interval=20 timestep=1.0 fs; desorption threshold 4.5 A (persistent: 3 frames); site radius 1.0 A
+[md-analysis] ZnO/top_metal/seed_1234: 26 eq + 76 production frames (complete); at start site 1.00 (adsorbed, within the site radius 0.26), desorbed 0.55 (persistent 0.09), other 0.74
+[md-analysis] ZnO/top_metal/seed_2345: 26 eq + 76 production frames (complete); at start site 0.89 (adsorbed, within the site radius 0.57), desorbed 0.03 (persistent 0.00), other 0.43
+[md-analysis] ZnO/top_metal/seed_3456: 26 eq + 76 production frames (complete); at start site 0.32 (adsorbed, within the site radius 0.20), desorbed 0.38 (persistent 0.00), other 0.18
+[md-analysis] wrote /home/bpdtec/Documents/QML_ZnO/results/simulations/zno_ic_final/md/ZnO/top_metal/md_frame_analysis.csv (306 frames)
+[md-analysis] ZnO/top_oxygen/seed_1234: 26 eq + 76 production frames (complete); at start site 0.08 (adsorbed, within the site radius 0.08), desorbed 0.43 (persistent 0.00), other 0.49
+[md-analysis] ZnO/top_oxygen/seed_2345: 26 eq + 76 production frames (complete); at start site 1.00 (adsorbed, within the site radius 0.39), desorbed 0.00 (persistent 0.00), other 0.61
+[md-analysis] ZnO/top_oxygen/seed_3456: 26 eq + 76 production frames (complete); at start site 0.71 (adsorbed, within the site radius 0.20), desorbed 0.00 (persistent 0.00), other 0.80
+[md-analysis] wrote /home/bpdtec/Documents/QML_ZnO/results/simulations/zno_ic_final/md/ZnO/top_oxygen/md_frame_analysis.csv (306 frames)
+[md-analysis] ZnO/bridge/seed_1234: 26 eq + 76 production frames (complete); at start site 0.01 (adsorbed, within the site radius 0.01), desorbed 0.41 (persistent 0.00), other 0.47
+[md-analysis] ZnO/bridge/seed_2345: 26 eq + 76 production frames (complete); at start site 0.25 (adsorbed, within the site radius 0.21), desorbed 0.00 (persistent 0.00), other 0.12
+[md-analysis] ZnO/bridge/seed_3456: 26 eq + 76 production frames (complete); at start site 0.29 (adsorbed, within the site radius 0.17), desorbed 0.21 (persistent 0.00), other 0.67
+[md-analysis] wrote /home/bpdtec/Documents/QML_ZnO/results/simulations/zno_ic_final/md/ZnO/bridge/md_frame_analysis.csv (306 frames)
+[md-analysis] wrote /home/bpdtec/Documents/QML_ZnO/results/analyses/ic_final_v1/science/md/md_trajectory_analysis_summary.csv (9 trajectories)
+[md-analysis] wrote /home/bpdtec/Documents/QML_ZnO/results/analyses/ic_final_v1/science/md/md_desorption_sensitivity.csv (27 rows)
+[md-analysis] wrote /home/bpdtec/Documents/QML_ZnO/results/analyses/ic_final_v1/science/md/md_nearest_site_occupancy.png

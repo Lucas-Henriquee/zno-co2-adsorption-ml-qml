@@ -1,0 +1,13 @@
+site,state,relative_free_energy_ev,energy_basis,source,validity,unbound,potential_v_rhe
+top_metal,* + CO2(g),0.0,free_energy_CHE,corrected variant c,ok,False,0.0
+top_metal,COOH*,1.9823160733752148,free_energy_CHE,corrected variant c,ok,False,0.0
+top_metal,CO* + H2O(g),0.6845898158763868,free_energy_CHE,corrected variant c,ok,False,0.0
+top_metal,* + CO(g) + H2O(g),0.25104867247957774,free_energy_CHE,corrected variant c,ok,False,0.0
+top_oxygen,* + CO2(g),0.0,free_energy_CHE,corrected variant c,unbound,True,0.0
+top_oxygen,COOH*,2.517691299118154,free_energy_CHE,corrected variant c,unbound,True,0.0
+top_oxygen,CO* + H2O(g),0.8902802751361572,free_energy_CHE,corrected variant c,unbound,True,0.0
+top_oxygen,* + CO(g) + H2O(g),0.25104867247957774,free_energy_CHE,corrected variant c,unbound,True,0.0
+bridge,* + CO2(g),0.0,free_energy_CHE,corrected variant c,ok,False,0.0
+bridge,COOH*,2.0474150865476717,free_energy_CHE,corrected variant c,ok,False,0.0
+bridge,CO* + H2O(g),0.7006995382745709,free_energy_CHE,corrected variant c,ok,False,0.0
+bridge,* + CO(g) + H2O(g),0.25104867247957774,free_energy_CHE,corrected variant c,ok,False,0.0

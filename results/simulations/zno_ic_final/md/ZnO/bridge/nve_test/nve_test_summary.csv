@@ -1,0 +1,2 @@
+material,site,seed,dft_profile,timestep_fs,steps,simulated_time_fs,n_atoms,force_evaluations,drift_mev_per_atom_per_ps,max_abs_deviation_mev_per_atom,threshold_mev_per_atom_per_ps,verdict
+ZnO,bridge,1234,base,1.0,200,200.0,19,201,-2.4775914278676177,0.4429607827429855,1.0,too_large

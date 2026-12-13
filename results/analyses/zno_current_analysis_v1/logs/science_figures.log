@@ -1,0 +1,498 @@
+[2026-09-11T14:46:53+00:00] /home/lucas/anaconda3/envs/qml-zno-modeling/bin/python -m scripts.visualization.render_publication_figures --analysis-dir /home/lucas/Documents/GitHub_Repository/QML_ZnO/qml-co2-splitting-mo/results/analyses/zno_current_analysis_v1/science/co2_reduction --tddft-dir /home/lucas/Documents/GitHub_Repository/QML_ZnO/qml-co2-splitting-mo/results/tddft --output-dir /home/lucas/Documents/GitHub_Repository/QML_ZnO/qml-co2-splitting-mo/results/analyses/zno_current_analysis_v1/science/figures --dpi 600
+/home/lucas/.config/matplotlib is not a writable directory
+Matplotlib created a temporary cache directory at /tmp/matplotlib-1yxtwr66 because there was an issue with the default path (/home/lucas/.config/matplotlib); it is highly recommended to set the MPLCONFIGDIR environment variable to a writable directory, in particular to speed up the import of Matplotlib and to better support multiprocessing.
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/home/lucas/anaconda3/envs/qml-zno-modeling/var/cache/fontconfig
+	/home/lucas/.cache/fontconfig
+	/home/lucas/.fontconfig
+[figures] wrote /home/lucas/Documents/GitHub_Repository/QML_ZnO/qml-co2-splitting-mo/results/analyses/zno_current_analysis_v1/science/figures/fig01_adsorption_heatmap.png
+[figures] wrote /home/lucas/Documents/GitHub_Repository/QML_ZnO/qml-co2-splitting-mo/results/analyses/zno_current_analysis_v1/science/figures/fig01_adsorption_heatmap.pdf
+[figures] wrote /home/lucas/Documents/GitHub_Repository/QML_ZnO/qml-co2-splitting-mo/results/analyses/zno_current_analysis_v1/science/figures/fig01_adsorption_heatmap.svg
+[figures] wrote /home/lucas/Documents/GitHub_Repository/QML_ZnO/qml-co2-splitting-mo/results/analyses/zno_current_analysis_v1/science/figures/fig02_activation_scatter.png
+[figures] wrote /home/lucas/Documents/GitHub_Repository/QML_ZnO/qml-co2-splitting-mo/results/analyses/zno_current_analysis_v1/science/figures/fig02_activation_scatter.pdf
+[figures] wrote /home/lucas/Documents/GitHub_Repository/QML_ZnO/qml-co2-splitting-mo/results/analyses/zno_current_analysis_v1/science/figures/fig02_activation_scatter.svg
+[figures] wrote /home/lucas/Documents/GitHub_Repository/QML_ZnO/qml-co2-splitting-mo/results/analyses/zno_current_analysis_v1/science/figures/fig03_photo_thermo_map.png
+[figures] wrote /home/lucas/Documents/GitHub_Repository/QML_ZnO/qml-co2-splitting-mo/results/analyses/zno_current_analysis_v1/science/figures/fig03_photo_thermo_map.pdf
+[figures] wrote /home/lucas/Documents/GitHub_Repository/QML_ZnO/qml-co2-splitting-mo/results/analyses/zno_current_analysis_v1/science/figures/fig03_photo_thermo_map.svg
+[figures] wrote /home/lucas/Documents/GitHub_Repository/QML_ZnO/qml-co2-splitting-mo/results/analyses/zno_current_analysis_v1/science/figures/fig04_site_ranking.png
+[figures] wrote /home/lucas/Documents/GitHub_Repository/QML_ZnO/qml-co2-splitting-mo/results/analyses/zno_current_analysis_v1/science/figures/fig04_site_ranking.pdf
+[figures] wrote /home/lucas/Documents/GitHub_Repository/QML_ZnO/qml-co2-splitting-mo/results/analyses/zno_current_analysis_v1/science/figures/fig04_site_ranking.svg
+[figures] wrote /home/lucas/Documents/GitHub_Repository/QML_ZnO/qml-co2-splitting-mo/results/analyses/zno_current_analysis_v1/science/figures/fig05_tddft_gaussian_spectra.png
+[figures] wrote /home/lucas/Documents/GitHub_Repository/QML_ZnO/qml-co2-splitting-mo/results/analyses/zno_current_analysis_v1/science/figures/fig05_tddft_gaussian_spectra.pdf
+[figures] wrote /home/lucas/Documents/GitHub_Repository/QML_ZnO/qml-co2-splitting-mo/results/analyses/zno_current_analysis_v1/science/figures/fig05_tddft_gaussian_spectra.svg

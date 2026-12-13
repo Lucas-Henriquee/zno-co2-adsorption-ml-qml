@@ -1,0 +1,4 @@
+window,t_start_fs,t_end_fs,model,balanced_accuracy,n_correct,n_trajectories,p_value,null_mean,n_null,exact_null,qsvm_bandwidth_mean
+0,0.0,40.0,svm_rbf,1.0,18,18,0.000999000999000999,0.3302777777777778,1000,False,
+0,0.0,40.0,qsvm_ideal,1.0,18,18,0.000999000999000999,0.32972222222222225,1000,False,1.0
+0,0.0,40.0,qsvm_ibm,1.0,18,18,0.000999000999000999,0.3287777777777777,1000,False,1.0

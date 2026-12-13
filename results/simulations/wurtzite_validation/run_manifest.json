@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "run_id": "wurtzite_validation",
+  "created_at": "2026-09-11T18:28:21+00:00",
+  "updated_at": "2026-09-11T18:29:25+00:00",
+  "status": "failed",
+  "config_path": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/data/snapshots/configuration_backup/configs/simulations/zno_smoke.yaml",
+  "config_snapshot": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/simulations/wurtzite_validation/config.yaml",
+  "config_sha256": "17353dc44acf168fe59318978f4c7c6830517c1eccc0a30c312d3c691d8bc8fa",
+  "environment": "qml-zno-simulation",
+  "versions": {
+    "python": "3.10.21",
+    "gpaw": "25.7.0",
+    "ase": "3.28.0",
+    "numpy": "2.2.6",
+    "scipy": "1.15.2",
+    "mpi4py": "4.1.2",
+    "pyyaml": "6.0.3"
+  },
+  "selected_methods": [
+    "geometry",
+    "dft"
+  ],
+  "resolved_methods": [
+    "geometry",
+    "dft"
+  ],
+  "materials": [
+    "ZnO"
+  ],
+  "sites": [
+    "top_metal",
+    "bridge"
+  ],
+  "mpi_processes": 1,
+  "omp_num_threads": 1,
+  "paths": {
+    "run_directory": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/simulations/wurtzite_validation",
+    "geometry_directory": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/simulations/wurtzite_validation/data/geometries",
+    "log_directory": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/simulations/wurtzite_validation/logs"
+  },
+  "methods": {
+    "geometry": {
+      "status": "completed",
+      "started_at": "2026-09-11T18:28:21+00:00",
+      "commands": [
+        [
+          "/home/lucas/anaconda3/envs/qml-zno-simulation/bin/python",
+          "-m",
+          "scripts.simulations.dft.build_geometries",
+          "--materials",
+          "ZnO"
+        ]
+      ],
+      "outputs": [
+        {
+          "path": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/simulations/wurtzite_validation/data/geometries/ZnO/clean_slab.traj",
+          "sha256": "d6c85e2a5aa1c5f0f038e571d1b45ac28d1eaefd8157ed34ed328b5883883aed",
+          "bytes": 671
+        },
+        {
+          "path": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/simulations/wurtzite_validation/data/geometries/ZnO/co2_top_metal.traj",
+          "sha256": "f8b07fc45eca04acdf2488a036ebe0d364e1ca47933cc301c87e112cedbac085",
+          "bytes": 794
+        },
+        {
+          "path": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/simulations/wurtzite_validation/data/geometries/ZnO/co2_bridge.traj",
+          "sha256": "aae0aaeda4db192d5c83b45dbc29e91d5dc5bc4785537e06c6cbd3118719d399",
+          "bytes": 794
+        }
+      ],
+      "completed_at": "2026-09-11T18:28:23+00:00"
+    },
+    "dft": {
+      "status": "failed",
+      "started_at": "2026-09-11T18:28:38+00:00",
+      "commands": [
+        [
+          "/home/lucas/anaconda3/envs/qml-zno-simulation/bin/python",
+          "-m",
+          "scripts.simulations.dft.run_dft",
+          "--materials",
+          "ZnO",
+          "--sites",
+          "top_metal",
+          "bridge",
+          "--fmax",
+          "0.2",
+          "--steps",
+          "2",
+          "--ecut",
+          "300.0",
+          "--kpts",
+          "1",
+          "1",
+          "1",
+          "--co2-box-vacuum",
+          "6.0"
+        ]
+      ],
+      "failed_at": "2026-09-11T18:29:25+00:00",
+      "error": "CalledProcessError: Command '['/home/lucas/anaconda3/envs/qml-zno-simulation/bin/python', '-m', 'scripts.simulations.dft.run_dft', '--materials', 'ZnO', '--sites', 'top_metal', 'bridge', '--fmax', '0.2', '--steps', '2', '--ecut', '300.0', '--kpts', '1', '1', '1', '--co2-box-vacuum', '6.0']' returned non-zero exit status 1."
+    }
+  },
+  "error": "CalledProcessError: Command '['/home/lucas/anaconda3/envs/qml-zno-simulation/bin/python', '-m', 'scripts.simulations.dft.run_dft', '--materials', 'ZnO', '--sites', 'top_metal', 'bridge', '--fmax', '0.2', '--steps', '2', '--ecut', '300.0', '--kpts', '1', '1', '1', '--co2-box-vacuum', '6.0']' returned non-zero exit status 1."
+}

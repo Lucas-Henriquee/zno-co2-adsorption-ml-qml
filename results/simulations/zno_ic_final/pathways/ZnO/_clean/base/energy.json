@@ -1,0 +1,23 @@
+{
+  "metadata": {
+    "term": "clean_slab",
+    "profile": "base",
+    "ecut_ev": 500.0,
+    "kpts": [
+      2,
+      3,
+      1
+    ],
+    "fmax_ev_per_ang": 0.05,
+    "n_slab_atoms": 16,
+    "n_atoms": 16,
+    "formula": "O8Zn8",
+    "cell_hash": "5390debed584dd97",
+    "initial_magmom_total": 0.0
+  },
+  "energy_ev": -66.36593689026093,
+  "source": "dft_summary",
+  "n_steps": null,
+  "fmax_final_ev_per_ang": null,
+  "magmom_final": null
+}

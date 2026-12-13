@@ -1,0 +1,37 @@
+
+[2026-10-27T16:55:24+00:00] mpiexec --mca btl self,vader -n 6 gpaw python -m scripts.simulations.co2rr.run_co2rr_pathways --materials ZnO --sites top_metal top_oxygen bridge --fmax 0.05 --steps 260 --ecut 500.0 --kpts 2 3 1 --molecule-box-vacuum 8.0 --config /home/bpdtec/Documents/QML_ZnO/configs/simulations/zno_production.yaml
+[pathways] start ZnO top_metal (profile=base, overwrite=False)
+[pathways] clean_slab: reuse checkpoint (E=-66.365937 eV, profile=base)
+[pathways] ZnO_top_metal_co2_star: reuse checkpoint (E=-89.064147 eV, profile=base)
+[pathways] ZnO_top_metal_cooh: reuse checkpoint (E=-91.036252 eV, profile=base)
+[pathways] ZnO_top_metal_co: reuse checkpoint (E=-81.337381 eV, profile=base)
+[pathways] co2: reuse checkpoint (E=-22.739864 eV, profile=base)
+[pathways] reference CO2 (base): E = -22.739864 eV
+[pathways] co: reuse checkpoint (E=-14.685096 eV, profile=base)
+[pathways] reference CO (base): E = -14.685096 eV
+[pathways] h2o: reuse checkpoint (E=-14.036733 eV, profile=base)
+[pathways] reference H2O (base): E = -14.036733 eV
+[pathways] h2: reuse checkpoint (E=-6.751317 eV, profile=base)
+[pathways] reference H2 (base): E = -6.751317 eV
+[pathways] imaginary modes removed from the thermochemistry: COOH*:3
+[pathways] ZnO top_metal done (free_energy_CHE): CO2_to_COOH=2.282 COOH_to_CO=-1.407 CO_desorption=-0.194 eV, U_L=-2.282 V vs RHE
+[pathways] start ZnO top_oxygen (profile=base, overwrite=False)
+[pathways] ZnO_top_oxygen_co2_star: reuse checkpoint (E=-89.116964 eV, profile=base)
+
+[START] Pathways ZnO_top_oxygen_cooh (base)
+[END] Pathways ZnO_top_oxygen_cooh (base) → 9592.7508 s
+
+[START] Pathways ZnO_top_oxygen_co (base)
+[END] Pathways ZnO_top_oxygen_co (base) → 2404.1649 s
+[pathways] imaginary modes removed from the thermochemistry: COOH*:1;CO*:1
+[pathways] ZnO top_oxygen done (free_energy_CHE): CO2_to_COOH=2.744 COOH_to_CO=-1.633 CO_desorption=-0.430 eV, U_L=-2.744 V vs RHE flags=cooh_desorbed;co_desorbed
+[pathways] start ZnO bridge (profile=base, overwrite=False)
+
+[START] Pathways ZnO_bridge_cooh (base)
+[END] Pathways ZnO_bridge_cooh (base) → 9500.0899 s
+
+[START] Pathways ZnO_bridge_co (base)
+[END] Pathways ZnO_bridge_co (base) → 1399.2566 s
+[pathways] imaginary modes removed from the thermochemistry: COOH*:2;CO*:1
+[pathways] ZnO bridge done (free_energy_CHE): CO2_to_COOH=2.310 COOH_to_CO=-1.383 CO_desorption=-0.246 eV, U_L=-2.310 V vs RHE
+[pathways] wrote summary: /home/bpdtec/Documents/QML_ZnO/results/simulations/zno_ic_final/co2rr_pathway_summary.csv

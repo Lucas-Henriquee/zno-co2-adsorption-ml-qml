@@ -1,0 +1,1 @@
+RuntimeError: clean_slab: geometry optimization reached its step limit before convergence.

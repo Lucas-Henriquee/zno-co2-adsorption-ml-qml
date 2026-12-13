@@ -1,0 +1,11 @@
+pair,initial_site,final_site,status,image_index,abs_energy_eV,rel_energy_eV,is_highest_image,is_highest_internal_image,is_lowest_image
+bridge_to_top_oxygen,bridge,top_oxygen,converged,0,-89.13053959676856,0.0,False,False,True
+bridge_to_top_oxygen,bridge,top_oxygen,converged,1,-89.1302150917011,0.0003245050674536287,False,False,False
+bridge_to_top_oxygen,bridge,top_oxygen,converged,2,-89.11756803717687,0.012971559591690607,False,False,False
+bridge_to_top_oxygen,bridge,top_oxygen,converged,3,-89.1017961643156,0.02874343245295563,True,True,False
+bridge_to_top_oxygen,bridge,top_oxygen,converged,4,-89.11696464906099,0.01357494770756773,False,False,False
+top_metal_to_bridge,top_metal,bridge,converged,0,-89.06414850032134,0.0,True,False,False
+top_metal_to_bridge,top_metal,bridge,converged,1,-89.09769258276445,-0.033544082443114576,False,True,False
+top_metal_to_bridge,top_metal,bridge,converged,2,-89.159468010576,-0.09531951025466867,False,False,False
+top_metal_to_bridge,top_metal,bridge,converged,3,-89.16687241160596,-0.10272391128462743,False,False,True
+top_metal_to_bridge,top_metal,bridge,converged,4,-89.13053959676856,-0.06639109644721941,False,False,False

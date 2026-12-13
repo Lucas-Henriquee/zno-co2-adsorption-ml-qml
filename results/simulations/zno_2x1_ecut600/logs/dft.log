@@ -1,0 +1,15 @@
+
+[2026-10-26T12:24:01+00:00] mpiexec --mca btl self,vader -n 6 gpaw python -m scripts.simulations.dft.run_dft --materials ZnO --sites bridge --fmax 0.05 --steps 180 --ecut 600.0 --kpts 2 3 1 --co2-box-vacuum 8.0
+
+[START] DFT clean slab → ZnO
+[END] DFT clean slab → ZnO → 862.4800 s
+[dft] ZnO clean slab energy = -69.118692 eV (profile=base)
+
+[START] CO2 reference → base
+[END] CO2 reference → base → 41.1662 s
+[dft] CO2 gas reference energy (base) = -23.413200 eV
+
+[START] DFT adsorption → ZnO | bridge
+[END] DFT adsorption → ZnO | bridge → 3600.7990 s
+[dft] ZnO bridge adsorption energy = -0.074046 eV (profile=base)
+[dft] wrote summary: /home/bpdtec/Documents/QML_ZnO/results/simulations/zno_2x1_ecut600/dft_summary.csv

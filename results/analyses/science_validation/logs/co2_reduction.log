@@ -1,0 +1,8 @@
+[2026-09-18T20:17:27+00:00] /home/lucas/anaconda3/envs/qml-zno-modeling/bin/python -m scripts.analysis.analysis_co2_reduction --results-dir /home/lucas/Documents/GitHub_Repository/QML_ZnO/qml-co2-splitting-mo/results --output-dir /home/lucas/Documents/GitHub_Repository/QML_ZnO/qml-co2-splitting-mo/results/analyses/science_validation/science/co2_reduction
+[co2-analysis] wrote /home/lucas/Documents/GitHub_Repository/QML_ZnO/qml-co2-splitting-mo/results/analyses/science_validation/science/co2_reduction/co2_reduction_table.csv
+[co2-analysis] wrote /home/lucas/Documents/GitHub_Repository/QML_ZnO/qml-co2-splitting-mo/results/analyses/science_validation/science/co2_reduction/figure_adsorption_heatmap.csv
+[co2-analysis] wrote /home/lucas/Documents/GitHub_Repository/QML_ZnO/qml-co2-splitting-mo/results/analyses/science_validation/science/co2_reduction/figure_activation_scatter.csv
+[co2-analysis] wrote /home/lucas/Documents/GitHub_Repository/QML_ZnO/qml-co2-splitting-mo/results/analyses/science_validation/science/co2_reduction/figure_photo_thermo_map.csv
+[co2-analysis] wrote /home/lucas/Documents/GitHub_Repository/QML_ZnO/qml-co2-splitting-mo/results/analyses/science_validation/science/co2_reduction/figure_site_ranking.csv
+[co2-analysis] wrote /home/lucas/Documents/GitHub_Repository/QML_ZnO/qml-co2-splitting-mo/results/analyses/science_validation/science/co2_reduction/co2rr_pathway_template.csv
+[co2-analysis] wrote /home/lucas/Documents/GitHub_Repository/QML_ZnO/qml-co2-splitting-mo/results/analyses/science_validation/science/co2_reduction/figure_manifest.md

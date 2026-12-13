@@ -1,0 +1,16 @@
+[2026-09-11T18:26:00+00:00] /home/lucas/anaconda3/envs/qml-zno-modeling/bin/python -m scripts.visualization.render_publication_figures --analysis-dir /home/lucas/Documents/GitHub_Repository/QML_ZnO/qml-co2-splitting-mo/results/analyses/validation_run/science/co2_reduction --tddft-dir /home/lucas/Documents/GitHub_Repository/QML_ZnO/qml-co2-splitting-mo/results/tddft --output-dir /home/lucas/Documents/GitHub_Repository/QML_ZnO/qml-co2-splitting-mo/results/analyses/validation_run/science/figures --dpi 600
+[figures] wrote /home/lucas/Documents/GitHub_Repository/QML_ZnO/qml-co2-splitting-mo/results/analyses/validation_run/science/figures/fig01_adsorption_heatmap.png
+[figures] wrote /home/lucas/Documents/GitHub_Repository/QML_ZnO/qml-co2-splitting-mo/results/analyses/validation_run/science/figures/fig01_adsorption_heatmap.pdf
+[figures] wrote /home/lucas/Documents/GitHub_Repository/QML_ZnO/qml-co2-splitting-mo/results/analyses/validation_run/science/figures/fig01_adsorption_heatmap.svg
+[figures] wrote /home/lucas/Documents/GitHub_Repository/QML_ZnO/qml-co2-splitting-mo/results/analyses/validation_run/science/figures/fig02_activation_scatter.png
+[figures] wrote /home/lucas/Documents/GitHub_Repository/QML_ZnO/qml-co2-splitting-mo/results/analyses/validation_run/science/figures/fig02_activation_scatter.pdf
+[figures] wrote /home/lucas/Documents/GitHub_Repository/QML_ZnO/qml-co2-splitting-mo/results/analyses/validation_run/science/figures/fig02_activation_scatter.svg
+[figures] wrote /home/lucas/Documents/GitHub_Repository/QML_ZnO/qml-co2-splitting-mo/results/analyses/validation_run/science/figures/fig03_photo_thermo_map.png
+[figures] wrote /home/lucas/Documents/GitHub_Repository/QML_ZnO/qml-co2-splitting-mo/results/analyses/validation_run/science/figures/fig03_photo_thermo_map.pdf
+[figures] wrote /home/lucas/Documents/GitHub_Repository/QML_ZnO/qml-co2-splitting-mo/results/analyses/validation_run/science/figures/fig03_photo_thermo_map.svg
+[figures] wrote /home/lucas/Documents/GitHub_Repository/QML_ZnO/qml-co2-splitting-mo/results/analyses/validation_run/science/figures/fig04_site_ranking.png
+[figures] wrote /home/lucas/Documents/GitHub_Repository/QML_ZnO/qml-co2-splitting-mo/results/analyses/validation_run/science/figures/fig04_site_ranking.pdf
+[figures] wrote /home/lucas/Documents/GitHub_Repository/QML_ZnO/qml-co2-splitting-mo/results/analyses/validation_run/science/figures/fig04_site_ranking.svg
+[figures] wrote /home/lucas/Documents/GitHub_Repository/QML_ZnO/qml-co2-splitting-mo/results/analyses/validation_run/science/figures/fig05_tddft_gaussian_spectra.png
+[figures] wrote /home/lucas/Documents/GitHub_Repository/QML_ZnO/qml-co2-splitting-mo/results/analyses/validation_run/science/figures/fig05_tddft_gaussian_spectra.pdf
+[figures] wrote /home/lucas/Documents/GitHub_Repository/QML_ZnO/qml-co2-splitting-mo/results/analyses/validation_run/science/figures/fig05_tddft_gaussian_spectra.svg

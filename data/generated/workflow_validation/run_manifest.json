@@ -1,0 +1,220 @@
+{
+  "schema_version": 1,
+  "run_id": "workflow_validation",
+  "created_at": "2026-09-18T20:17:36+00:00",
+  "updated_at": "2026-09-18T20:17:36+00:00",
+  "status": "completed",
+  "config_path": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/configs/datasets/zno_existing_results.yaml",
+  "config_snapshot": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/data/generated/workflow_validation/config.yaml",
+  "config_sha256": "98fe84ec2835d24bdeb371c3013a205ae9167f5e1c2384041185c8e4cac20578",
+  "environment": "qml-zno-modeling",
+  "versions": {
+    "python": "3.10.21",
+    "numpy": "2.1.3",
+    "pandas": "2.2.3",
+    "pyyaml": "6.0.3"
+  },
+  "source_results": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results",
+  "output_directory": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/data/generated/workflow_validation",
+  "selected_methods": [
+    "tddft",
+    "multitech",
+    "qml_features"
+  ],
+  "inputs": [
+    {
+      "path": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/analyses/science_validation/science/screening/ranked_candidates.csv",
+      "bytes": 805,
+      "sha256": "e244fa9de12ce1a9de8c0bfed020cbddbdd7bd8418370c063b5acbaa7bb32d1f"
+    },
+    {
+      "path": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/co2rr_pathway_summary.csv",
+      "bytes": 1040,
+      "sha256": "dcaed3b5696a973fbef8ae7402dcf28dac4bb907c5642a655ca159fabae4e1b7"
+    },
+    {
+      "path": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/dft_summary.csv",
+      "bytes": 880,
+      "sha256": "072cbe3e0e1b25bcfaf528c10d97b9f87516aec06379dd94df8652290891a97a"
+    },
+    {
+      "path": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/md/ZnO/bridge/md_summary_bridge.csv",
+      "bytes": 18122,
+      "sha256": "a0b1f62862101643f1ee2b5200a3869bcd974649a9931e673abfd84b28284cdd"
+    },
+    {
+      "path": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/md/ZnO/top_metal/md_summary_topMetal.csv",
+      "bytes": 18186,
+      "sha256": "f14a7e2b146c027175d1ba19746679e66c51abb7d829642f6a162a7cb3bf2437"
+    },
+    {
+      "path": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/md/ZnO/top_oxygen/md_summary_topOxygen.csv",
+      "bytes": 18175,
+      "sha256": "9f77971f5b3be61e87f19d6445edd05bad2770bedb37206ee2ef1a40b25d2713"
+    },
+    {
+      "path": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/tddft/ZnO/bridge/transitions.csv",
+      "bytes": 1086,
+      "sha256": "036a8a064e0a0049f862fce4b5e6d02d4073f67133b3ef610ed56a42ee72d1b8"
+    },
+    {
+      "path": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/tddft/ZnO/top_metal/transitions.csv",
+      "bytes": 1093,
+      "sha256": "12c709687be0f7b6666916bc851c312e76dcbc1280ac2b6d00fd19a147ae14e2"
+    },
+    {
+      "path": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/tddft/ZnO/top_oxygen/transitions.csv",
+      "bytes": 1105,
+      "sha256": "b111b7bf916748de9adba0b1ea76132fb8a18e89235d440d088a36a029a1e6ad"
+    },
+    {
+      "path": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/tddft_summary.csv",
+      "bytes": 463,
+      "sha256": "be124f90e04b88f257874f6ab249e6e5e97863689c1aacbcf56a7941f360845e"
+    }
+  ],
+  "methods": {
+    "tddft": {
+      "status": "completed",
+      "started_at": "2026-09-18T20:17:36+00:00",
+      "command": [
+        "/home/lucas/anaconda3/envs/qml-zno-modeling/bin/python",
+        "-m",
+        "scripts.datasets.prepare_tddft_qml_dataset",
+        "--summary",
+        "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/tddft_summary.csv",
+        "--mode",
+        "both",
+        "--summary-output",
+        "/home/lucas/Documents/GitHub_Repository/QML_ZnO/data/generated/workflow_validation/tddft/tddft_summary_dataset.csv",
+        "--transitions-output",
+        "/home/lucas/Documents/GitHub_Repository/QML_ZnO/data/generated/workflow_validation/tddft/tddft_transitions_dataset.csv",
+        "--tddft-dir",
+        "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/tddft"
+      ],
+      "input_files": [
+        "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/tddft_summary.csv",
+        "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/tddft/ZnO/bridge/transitions.csv",
+        "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/tddft/ZnO/top_metal/transitions.csv",
+        "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/tddft/ZnO/top_oxygen/transitions.csv"
+      ],
+      "outputs": [
+        {
+          "path": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/data/generated/workflow_validation/tddft/tddft_summary_dataset.csv",
+          "bytes": 342,
+          "sha256": "f98ae1bb3ca217fded8034653dcb82f9273773c9c3b4d2451492d7fdf96308d3"
+        },
+        {
+          "path": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/data/generated/workflow_validation/tddft/tddft_transitions_dataset.csv",
+          "bytes": 7411,
+          "sha256": "c69ebe982c322ac2946f466bf5c776e3f7538537d79ca24a1bd0d08949c0fdd4"
+        }
+      ],
+      "completed_at": "2026-09-18T20:17:36+00:00"
+    },
+    "multitech": {
+      "status": "completed",
+      "started_at": "2026-09-18T20:17:36+00:00",
+      "command": [
+        "/home/lucas/anaconda3/envs/qml-zno-modeling/bin/python",
+        "-m",
+        "scripts.datasets.prepare_multitech_dataset",
+        "--results-dir",
+        "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results",
+        "--output-dir",
+        "/home/lucas/Documents/GitHub_Repository/QML_ZnO/data/generated/workflow_validation/multitech",
+        "--targets",
+        "summary",
+        "expanded",
+        "md_windows",
+        "--md-windows-per-site",
+        "10"
+      ],
+      "input_files": [
+        "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/tddft_summary.csv",
+        "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/dft_summary.csv",
+        "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/co2rr_pathway_summary.csv",
+        "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/tddft/ZnO/bridge/transitions.csv",
+        "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/tddft/ZnO/top_metal/transitions.csv",
+        "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/tddft/ZnO/top_oxygen/transitions.csv",
+        "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/md/ZnO/bridge/md_summary_bridge.csv",
+        "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/md/ZnO/top_metal/md_summary_topMetal.csv",
+        "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/md/ZnO/top_oxygen/md_summary_topOxygen.csv"
+      ],
+      "outputs": [
+        {
+          "path": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/data/generated/workflow_validation/multitech/md_window_unique_dataset.csv",
+          "bytes": 2681,
+          "sha256": "a65c4e4065f884f42946999bdbacede08e8558cf0a33ef1dd322c9568e42d9db"
+        },
+        {
+          "path": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/data/generated/workflow_validation/multitech/md_window_unique_dataset_feature_columns.txt",
+          "bytes": 124,
+          "sha256": "1eda96d273049e06ad5e95679f5c5036c920c34a19eecc4e1a26a2c8d40f14fe"
+        },
+        {
+          "path": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/data/generated/workflow_validation/multitech/md_window_unique_dataset_label_columns.txt",
+          "bytes": 25,
+          "sha256": "44dd2386122de9efb2cb2e3bfa96a98126befcf3c7048ae6a8b295edb78b7665"
+        },
+        {
+          "path": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/data/generated/workflow_validation/multitech/multitech_expanded_ml_dataset_clean.csv",
+          "bytes": 236285,
+          "sha256": "2616c8ce4cd0243f88d8c7b01eeb9fde174d53fe508ad587b976f558c73fddb2"
+        },
+        {
+          "path": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/data/generated/workflow_validation/multitech/multitech_expanded_ml_dataset_clean_feature_columns.txt",
+          "bytes": 446,
+          "sha256": "ecfc456785202c4ead239d07a01547979070b20927db531841e6f7f68337941b"
+        },
+        {
+          "path": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/data/generated/workflow_validation/multitech/multitech_expanded_ml_dataset_clean_label_columns.txt",
+          "bytes": 25,
+          "sha256": "44dd2386122de9efb2cb2e3bfa96a98126befcf3c7048ae6a8b295edb78b7665"
+        },
+        {
+          "path": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/data/generated/workflow_validation/multitech/multitech_selected_features_dataset.csv",
+          "bytes": 1178,
+          "sha256": "eaccfe75437db8c66d6778d505607e86da200a81e1acf894f1776881f07d7e57"
+        },
+        {
+          "path": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/data/generated/workflow_validation/multitech/multitech_selected_features_dataset_feature_columns.txt",
+          "bytes": 393,
+          "sha256": "1339317de0312f13670658779646247538e2705e9f584857a6226ba0fbf167d2"
+        },
+        {
+          "path": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/data/generated/workflow_validation/multitech/multitech_selected_features_dataset_label_columns.txt",
+          "bytes": 25,
+          "sha256": "44dd2386122de9efb2cb2e3bfa96a98126befcf3c7048ae6a8b295edb78b7665"
+        }
+      ],
+      "completed_at": "2026-09-18T20:17:36+00:00"
+    },
+    "qml_features": {
+      "status": "completed",
+      "started_at": "2026-09-18T20:17:36+00:00",
+      "command": [
+        "/home/lucas/anaconda3/envs/qml-zno-modeling/bin/python",
+        "-m",
+        "scripts.datasets.export_qml_dataset",
+        "--ranking",
+        "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/analyses/science_validation/science/screening/ranked_candidates.csv",
+        "--output",
+        "/home/lucas/Documents/GitHub_Repository/QML_ZnO/data/generated/workflow_validation/qml_features/qml_features.csv",
+        "--default-material",
+        "ZnO"
+      ],
+      "input_files": [
+        "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/analyses/science_validation/science/screening/ranked_candidates.csv"
+      ],
+      "outputs": [
+        {
+          "path": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/data/generated/workflow_validation/qml_features/qml_features.csv",
+          "bytes": 316,
+          "sha256": "1dc8fef32c7c03f308311bddac9f54b3af7cf466b6abf1d9a4690f0e141231c4"
+        }
+      ],
+      "completed_at": "2026-09-18T20:17:36+00:00"
+    }
+  }
+}

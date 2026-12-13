@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "run_id": "model_validation",
+  "created_at": "2026-09-18T20:17:44+00:00",
+  "updated_at": "2026-09-18T20:17:48+00:00",
+  "status": "completed",
+  "config_path": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/configs/analysis/zno_current.yaml",
+  "config_snapshot": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/analyses/model_validation/config.yaml",
+  "config_sha256": "1be51faed69e9609960da7409e404bc1aac924d29655ad01151c44e723d4819b",
+  "environment": "qml-zno-modeling",
+  "versions": {
+    "python": "3.10.21",
+    "numpy": "2.1.3",
+    "pandas": "2.2.3",
+    "matplotlib": "3.10.9",
+    "pyyaml": "6.0.3"
+  },
+  "scientific_results": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results",
+  "model_run": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/models/workflow_validation",
+  "selected_methods": [
+    "model_analysis"
+  ],
+  "resolved_methods": [
+    "model_analysis"
+  ],
+  "inputs": [
+    {
+      "path": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/models/workflow_validation/benchmark/run_01/benchmark_summary.csv",
+      "bytes": 3156,
+      "sha256": "ec04cdabf4c5c2711f17c77e1dcdf6a48c7b5fa1ebf37f44e421198d57752a25"
+    },
+    {
+      "path": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/models/workflow_validation/benchmark/run_01/qsvm/qsvm_md3_3q_linear_r1_power_minmax_reference_seed42/confusion_matrix.csv",
+      "bytes": 31,
+      "sha256": "b47e8aa467fdde3707484684a5de3b892cb2f2786341685077c9ec2f2d48d4a3"
+    },
+    {
+      "path": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/models/workflow_validation/benchmark/run_01/svm/svm_md3_rbf_power_seed42/confusion_matrix.csv",
+      "bytes": 31,
+      "sha256": "edd7389db5851c88e1a8d814480bb25405cecb4f62f89f10d7bd9924e75c8ff7"
+    }
+  ],
+  "methods": {
+    "model_analysis": {
+      "status": "completed",
+      "started_at": "2026-09-18T20:17:44+00:00",
+      "commands": [
+        [
+          "/home/lucas/anaconda3/envs/qml-zno-modeling/bin/python",
+          "-m",
+          "scripts.analysis.analyze_model_results",
+          "--benchmark-summary",
+          "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/models/workflow_validation/benchmark/run_01/benchmark_summary.csv",
+          "--output-dir",
+          "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/analyses/model_validation/models/tables"
+        ],
+        [
+          "/home/lucas/anaconda3/envs/qml-zno-modeling/bin/python",
+          "-m",
+          "scripts.visualization.plot_current_model_results",
+          "--comparison",
+          "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/analyses/model_validation/models/tables/model_comparison.csv",
+          "--model-run-dir",
+          "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/models/workflow_validation",
+          "--output-dir",
+          "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/analyses/model_validation/models/figures",
+          "--dpi",
+          "300"
+        ]
+      ],
+      "input_files": [
+        "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/models/workflow_validation/benchmark/run_01/benchmark_summary.csv",
+        "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/models/workflow_validation/benchmark/run_01/qsvm/qsvm_md3_3q_linear_r1_power_minmax_reference_seed42/confusion_matrix.csv",
+        "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/models/workflow_validation/benchmark/run_01/svm/svm_md3_rbf_power_seed42/confusion_matrix.csv"
+      ],
+      "outputs": [
+        {
+          "path": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/analyses/model_validation/models/figures/model_confusion_matrices.pdf",
+          "bytes": 16196,
+          "sha256": "eedc5da1f7e6d62d285790b5eeabd9c92743d23531e491311e4faf927fb47a21"
+        },
+        {
+          "path": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/analyses/model_validation/models/figures/model_confusion_matrices.png",
+          "bytes": 96179,
+          "sha256": "87c3142cb70283a0224913b5667265b6315b0e2ca05bbf11dc28d2eb49a6b903"
+        },
+        {
+          "path": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/analyses/model_validation/models/figures/model_confusion_matrices.svg",
+          "bytes": 42311,
+          "sha256": "6675417dda85c3ba743c86d795a47d54cc58f9abbef79b726555c1e018add2ab"
+        },
+        {
+          "path": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/analyses/model_validation/models/figures/model_metrics_comparison.pdf",
+          "bytes": 14655,
+          "sha256": "a2da4a008251114caf444fa78fc10e3af429d0e981f04cce75b1b8b9b6afbd7a"
+        },
+        {
+          "path": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/analyses/model_validation/models/figures/model_metrics_comparison.png",
+          "bytes": 81267,
+          "sha256": "ebe6264e4a2a92a8ff714d319c77cade9ca9497b1a63cad9b32411cca23e422a"
+        },
+        {
+          "path": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/analyses/model_validation/models/figures/model_metrics_comparison.svg",
+          "bytes": 32468,
+          "sha256": "0f1e250b7bedb85c2a4f72994185a7330b2123b61c09c5ead30d3c7f70559d35"
+        },
+        {
+          "path": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/analyses/model_validation/models/tables/model_comparison.csv",
+          "bytes": 1025,
+          "sha256": "8db1f7488d825592c6a9c9c3fe1b15f66f7b2aec2bb746ca8bd6f266b572d30d"
+        },
+        {
+          "path": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/analyses/model_validation/models/tables/model_report.md",
+          "bytes": 860,
+          "sha256": "368115a62d30bcaa408b50a6348d18e0e2e1ab0ab89c0adc10d0f5f56e913f30"
+        }
+      ],
+      "completed_at": "2026-09-18T20:17:48+00:00"
+    }
+  }
+}

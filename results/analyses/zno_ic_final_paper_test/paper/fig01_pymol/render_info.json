@@ -1,0 +1,12 @@
+{
+  "requested": "auto",
+  "renderer": "ase",
+  "dpi": 600,
+  "tilt_deg": 20.0,
+  "panels": {
+    "top_metal": "fig01_top_metal.png",
+    "top_oxygen": "fig01_top_oxygen.png",
+    "bridge": "fig01_bridge.png"
+  },
+  "combined": "fig01_adsorption_structures.png"
+}

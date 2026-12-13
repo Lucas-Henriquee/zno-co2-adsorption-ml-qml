@@ -1,0 +1,6 @@
+
+[2026-09-11T23:59:07+00:00] /home/lucas/anaconda3/envs/qml-zno-simulation/bin/python -m scripts.simulations.dft.build_geometries --materials ZnO
+
+[START] Geometry total → ZnO
+[END] Geometry total → ZnO → 0.4403 s
+[geometry] generated structures for ZnO

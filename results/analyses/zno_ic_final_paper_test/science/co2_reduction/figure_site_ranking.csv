@@ -1,0 +1,4 @@
+rank,material,site,limiting_potential_v,limiting_step,pathway_validity,quality_flag
+1,ZnO,top_metal,-1.9823160733752148,CO2_to_COOH,ok,ok
+2,ZnO,bridge,-2.0474150865476717,CO2_to_COOH,ok,ok
+,ZnO,top_oxygen,nan,,unbound,ok

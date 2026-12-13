@@ -1,0 +1,90 @@
+{
+  "created_at": "2026-11-21T14:37:04.215991+00:00",
+  "runs": [
+    "/home/bpdtec/Documents/QML_ZnO/results/simulations/zno_md_100k",
+    "/home/bpdtec/Documents/QML_ZnO/results/simulations/zno_md_100k_extra"
+  ],
+  "inputs": [
+    {
+      "path": "/home/bpdtec/Documents/QML_ZnO/results/simulations/zno_md_100k/md/ZnO/top_metal/md_frame_analysis.csv",
+      "sha256": "36c046ccc11b64988f84ad135c9537c79f75bf33ca86f59e5cb93935be1c5811"
+    },
+    {
+      "path": "/home/bpdtec/Documents/QML_ZnO/results/simulations/zno_md_100k/md/ZnO/top_oxygen/md_frame_analysis.csv",
+      "sha256": "9720bb638647c55d0f06c416edb36ca4e8d8d42d24c9745ed21c02f89d900fb1"
+    },
+    {
+      "path": "/home/bpdtec/Documents/QML_ZnO/results/simulations/zno_md_100k/md/ZnO/bridge/md_frame_analysis.csv",
+      "sha256": "5ead706f4dddb6f83898d5640fb1d43feff2d018ad08a2cfd3cc2c9125587b22"
+    },
+    {
+      "path": "/home/bpdtec/Documents/QML_ZnO/results/simulations/zno_md_100k_extra/md/ZnO/top_metal/md_frame_analysis.csv",
+      "sha256": "e31fcdada75781e0094ff9427692235a57d10100f6ca22b161d6a154d1664074"
+    },
+    {
+      "path": "/home/bpdtec/Documents/QML_ZnO/results/simulations/zno_md_100k_extra/md/ZnO/top_oxygen/md_frame_analysis.csv",
+      "sha256": "5248c803f4734674c082635c0d56664fd30f6230acaaae848a4b5d529ef8422e"
+    },
+    {
+      "path": "/home/bpdtec/Documents/QML_ZnO/results/simulations/zno_md_100k_extra/md/ZnO/bridge/md_frame_analysis.csv",
+      "sha256": "e64b8bc3c3c56d59a55f1eaa5e107cddba58b550aaaba0d95aaf8750ffaa9b67"
+    }
+  ],
+  "md_settings": {
+    "temperature_kelvin": 100.0,
+    "timestep_fs": 1.0,
+    "log_interval": 20.0,
+    "equilibration_steps": 500.0
+  },
+  "material": "ZnO",
+  "sites": [
+    "top_metal",
+    "top_oxygen",
+    "bridge"
+  ],
+  "seeds": [
+    1234,
+    2345,
+    3456,
+    4567,
+    5678,
+    6789
+  ],
+  "seeds_left_out": [],
+  "features": [
+    "c_height_top_plane_ang",
+    "c_min_slab_distance_ang",
+    "c_o_min_slab_distance_ang"
+  ],
+  "window_fs": 40.0,
+  "t_max_fs": 1040.0,
+  "models": [
+    "svm_rbf",
+    "qsvm",
+    "qsvm_bw"
+  ],
+  "c": 1.0,
+  "preprocessing": "MinMax to [0, pi/2] fitted on the training seeds of each split (same for every model)",
+  "validation": "leave one seed out; one row per trajectory per window",
+  "permutation": "site labels permuted within each seed; whole evaluation rerun",
+  "qsvm_kernel": {
+    "name": "statevector",
+    "feature_map": "zz_feature_map",
+    "reps": 2,
+    "entanglement": "linear",
+    "qubits": 3,
+    "bandwidth": {
+      "qsvm": 1.0,
+      "qsvm_bw": "per split, from the training features only: the lambda in [0.02, 1] whose ZZ kernel on lambda * x has the mean off-diagonal entry of the RBF (gamma = scale) kernel; the mean per window is in site_memory_windows.csv"
+    }
+  },
+  "alpha": 0.05,
+  "chance_level": 0.3333333333333333,
+  "memory_time_fs": {
+    "svm_rbf": 1040.0,
+    "qsvm": 280.0,
+    "qsvm_bw": 320.0
+  },
+  "memory_time_definition": "end of the last window of the run of consecutive windows from t = 0 with p <= alpha",
+  "note": "t = 0 is the DFT geometry of each site, so the first windows are identifiable by construction."
+}

@@ -1,0 +1,13 @@
+site,variant,state_index,state,dG_ev,pathway_validity,limiting_potential_v
+top_metal,c,0,CO2(g),0.0,ok,-1.9823160733752148
+top_metal,c,1,COOH*,1.9823160733752148,ok,-1.9823160733752148
+top_metal,c,2,CO*,0.6845898158763868,ok,-1.9823160733752148
+top_metal,c,3,CO(g),0.25104867247957774,ok,-1.9823160733752148
+top_oxygen,c,0,CO2(g),0.0,unbound,
+top_oxygen,c,1,COOH*,2.517691299118154,unbound,
+top_oxygen,c,2,CO*,0.8902802751361572,unbound,
+top_oxygen,c,3,CO(g),0.25104867247957774,unbound,
+bridge,c,0,CO2(g),0.0,ok,-2.0474150865476717
+bridge,c,1,COOH*,2.0474150865476717,ok,-2.0474150865476717
+bridge,c,2,CO*,0.7006995382745709,ok,-2.0474150865476717
+bridge,c,3,CO(g),0.25104867247957774,ok,-2.0474150865476717

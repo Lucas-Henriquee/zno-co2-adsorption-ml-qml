@@ -1,0 +1,2 @@
+[2026-09-11T18:24:10+00:00] /home/lucas/anaconda3/envs/qml-zno-modeling/bin/python -m scripts.datasets.export_qml_dataset --ranking /home/lucas/Documents/GitHub_Repository/QML_ZnO/qml-co2-splitting-mo/results/zno_solution_ranked.csv --output /home/lucas/Documents/GitHub_Repository/QML_ZnO/qml-co2-splitting-mo/data/generated/validation_run/qml_features/qml_features.csv --default-material ZnO
+[qml-export] wrote /home/lucas/Documents/GitHub_Repository/QML_ZnO/qml-co2-splitting-mo/data/generated/validation_run/qml_features/qml_features.csv

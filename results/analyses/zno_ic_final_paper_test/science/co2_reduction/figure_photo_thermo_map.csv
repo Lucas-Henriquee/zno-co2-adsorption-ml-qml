@@ -1,0 +1,4 @@
+material,site,adsorption_energy_ev,eads_warning,co2_isolated_first_bright_excitation_ev,co2_isolated_peak_ev,co2_isolated_peak_f,quality_flag
+ZnO,top_metal,0.04165417026403162,not bound at PBE level (E_ads > 0); |E_ads| below the ~0.05 eV numerical uncertainty,9.517929721518527,10.44703101581345,0.03871047302085685,ok
+ZnO,bridge,-0.02473768142585442,,9.521172951203265,10.448875551506175,0.036630666473026534,ok
+ZnO,top_oxygen,-0.011162744289272553,,9.521273275649646,10.448519710030476,0.03689963378924849,ok

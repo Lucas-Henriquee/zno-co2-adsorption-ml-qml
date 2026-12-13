@@ -1,0 +1,3 @@
+material,site,dft_status,dft_profile,error_message,clean_slab_energy_ev,adsorbed_energy_ev,co2_reference_energy_ev,adsorption_energy_ev,clean_band_gap_ev,adsorbed_band_gap_ev,co_bond_1_ang,co_bond_2_ang,oco_angle_deg,c_surface_distance_ang
+ZnO,top_metal,clean_failed,none,RuntimeError: All optimization profiles failed for clean_slab. Last error: clean_slab: geometry optimization reached its step limit before convergence.,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan
+ZnO,bridge,clean_failed,none,RuntimeError: All optimization profiles failed for clean_slab. Last error: clean_slab: geometry optimization reached its step limit before convergence.,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan

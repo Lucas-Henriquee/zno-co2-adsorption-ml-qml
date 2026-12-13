@@ -1,0 +1,19 @@
+\begin{table*}
+\centering
+\small
+\begin{tabular}{lllllllp{4.5cm}lll}
+\toprule
+Site & $E_\mathrm{ads}$ (eV) & Final state & O--C--O ($^\circ$) & Shortest C--surface distance (\AA) & $U_\mathrm{L}$ (c, V) & Limiting step & NEB paths & MD ads. at start & MD desorbed & TDDFT $E_1$ (eV) \\
+\midrule
+Top metal & +0.042 & physisorbed & 178.9 & 2.99 & -1.98 & CO2\_to\_COOH & top\_metal $\rightarrow$ bridge: endpoint not a minimum & 0.34 (0.20--0.57, n=3) & 0.03 (0.00--0.09, n=3) & 8.180 \\
+Top oxygen & -0.011 & physisorbed & 179.3 & 3.46 & unbound & - & bridge $\rightarrow$ top\_oxygen: fwd $<$ 0.03 eV, rev $<$ 0.03 eV & 0.22 (0.08--0.39, n=3) & 0.00 (0.00--0.00, n=3) & 8.193 \\
+Bridge & -0.025 & physisorbed & 179.9 & 4.11 & -2.05 & CO2\_to\_COOH & bridge $\rightarrow$ top\_oxygen: fwd $<$ 0.03 eV, rev $<$ 0.03 eV; top\_metal $\rightarrow$ bridge: endpoint not a minimum & 0.13 (0.01--0.21, n=3) & 0.00 (0.00--0.00, n=3) & 8.199 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+{\footnotesize Differences within \textasciitilde{}0.05 eV in E\_ads and \textasciitilde{}0.1 V in U\_L are not resolved; sites are listed in a fixed geometric order.\par}
+{\footnotesize U\_L: CHE limiting potential of CO2 $\rightarrow$ CO, variant c, only for pathway\_validity ok. NEB: barrier given only when resolved in neb\_barriers.csv (fwd = from initial site, rev = from final site); otherwise below the barrier resolution, no saddle or endpoint not a minimum.\par}
+{\footnotesize Shortest C--surface distance: minimum distance from C to any slab atom (not the C height above the topmost surface atom of Fig. 3b).\par}
+{\footnotesize MD: mean over the trajectories with the per-seed range and n (partial = trajectory not finished) of the production fractions adsorbed at the start site (site assignment within the site radius, persistently desorbed frames excluded) and persistently desorbed (shortest CO2--surface distance above the threshold). TDDFT: isolated CO2 in the adsorbed geometry.\par}
+{\footnotesize Material: ZnO; DFT: GPAW PBE.\par}
+\end{table*}

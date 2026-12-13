@@ -1,0 +1,4 @@
+material,site,adsorption_energy_ev,eads_warning,quality_flag
+ZnO,top_metal,0.04165417026403162,not bound at PBE level (E_ads > 0); |E_ads| below the ~0.05 eV numerical uncertainty,ok
+ZnO,bridge,-0.02473768142585442,,ok
+ZnO,top_oxygen,-0.011162744289272553,,ok

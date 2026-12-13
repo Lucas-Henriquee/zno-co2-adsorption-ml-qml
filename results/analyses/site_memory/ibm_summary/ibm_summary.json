@@ -1,0 +1,21 @@
+{
+  "created_at": "2026-11-16T14:11:42.937628+00:00",
+  "folders": [
+    "/home/bpdtec/Documents/QML_ZnO/results/analyses/site_memory/ibm_300k_bw1_w0_800",
+    "/home/bpdtec/Documents/QML_ZnO/results/analyses/site_memory/ibm_300k_bw1_w160",
+    "/home/bpdtec/Documents/QML_ZnO/results/analyses/site_memory/ibm_300k_bw1_w160_r2",
+    "/home/bpdtec/Documents/QML_ZnO/results/analyses/site_memory/ibm_300k_bw1_w160_rep2",
+    "/home/bpdtec/Documents/QML_ZnO/results/analyses/site_memory/ibm_300k_bw1_w160_s1024",
+    "/home/bpdtec/Documents/QML_ZnO/results/analyses/site_memory/ibm_300k_bw1_w160_s256",
+    "/home/bpdtec/Documents/QML_ZnO/results/analyses/site_memory/ibm_300k_bwauto"
+  ],
+  "data_id": "39992cb00757",
+  "backends": [
+    "ibm_marrakesh"
+  ],
+  "hardware_windows": 10,
+  "circuits": 1530,
+  "shots": 822528,
+  "quantum_seconds": 262.0,
+  "quantum_seconds_missing_in": []
+}

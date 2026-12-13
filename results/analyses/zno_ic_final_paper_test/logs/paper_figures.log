@@ -1,0 +1,17 @@
+[2026-11-03T10:16:39+00:00] /home/bpdtec/miniconda3/envs/gpaw-dft/bin/python -m scripts.visualization.paper_figures --results-dir /home/bpdtec/Documents/QML_ZnO/results/simulations/zno_ic_final --analysis-dir /home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_test --output-dir /home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_test/paper --material ZnO --dpi 600 --tddft-sigma-ev 0.10 --desorption-threshold 4.50 --md-seed 1234 --co2rr-variant c
+[paper-figures] wrote /home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_test/paper/fig03_dft_descriptors.png
+[paper-figures] wrote /home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_test/paper/fig03_dft_descriptors.pdf
+[paper-figures] wrote /home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_test/paper/fig03_dft_descriptors_data.csv
+[paper-figures] wrote /home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_test/paper/fig04_tddft_spectra.png
+[paper-figures] wrote /home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_test/paper/fig04_tddft_spectra.pdf
+[paper-figures] wrote /home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_test/paper/fig04_tddft_spectra_data.csv
+[paper-figures] wrote /home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_test/paper/fig05_co2rr_pathway.png
+[paper-figures] wrote /home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_test/paper/fig05_co2rr_pathway.pdf
+[paper-figures] wrote /home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_test/paper/fig05_co2rr_pathway_data.csv
+[paper-figures] wrote /home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_test/paper/fig06_md_distance.png
+[paper-figures] wrote /home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_test/paper/fig06_md_distance.pdf
+[paper-figures] wrote /home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_test/paper/fig06_md_distance_data.csv
+[paper-figures] wrote /home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_test/paper/fig07_neb_profiles.png
+[paper-figures] wrote /home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_test/paper/fig07_neb_profiles.pdf
+[paper-figures] wrote /home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_test/paper/fig07_neb_profiles_data.csv
+[paper-figures] 5 of 5 requested figures written to /home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_test/paper

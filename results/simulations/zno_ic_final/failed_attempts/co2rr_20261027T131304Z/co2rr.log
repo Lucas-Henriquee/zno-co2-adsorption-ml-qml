@@ -1,0 +1,5 @@
+
+[2026-10-27T04:50:32+00:00] mpiexec --mca btl self,vader -n 6 gpaw python -m scripts.simulations.co2rr.run_co2rr_pathways --materials ZnO --sites top_metal top_oxygen bridge --fmax 0.05 --steps 260 --ecut 500.0 --kpts 2 3 1 --molecule-box-vacuum 8.0 --config /home/bpdtec/Documents/QML_ZnO/configs/simulations/zno_production.yaml
+[pathways] start ZnO top_metal (profile=base, overwrite=False)
+
+[START] Pathways ZnO_top_metal_cooh (base)

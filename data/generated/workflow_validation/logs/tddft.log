@@ -1,0 +1,19 @@
+[2026-09-18T20:17:36+00:00] /home/lucas/anaconda3/envs/qml-zno-modeling/bin/python -m scripts.datasets.prepare_tddft_qml_dataset --summary /home/lucas/Documents/GitHub_Repository/QML_ZnO/qml-co2-splitting-mo/results/tddft_summary.csv --mode both --summary-output /home/lucas/Documents/GitHub_Repository/QML_ZnO/qml-co2-splitting-mo/data/generated/workflow_validation/tddft/tddft_summary_dataset.csv --transitions-output /home/lucas/Documents/GitHub_Repository/QML_ZnO/qml-co2-splitting-mo/data/generated/workflow_validation/tddft/tddft_transitions_dataset.csv --tddft-dir /home/lucas/Documents/GitHub_Repository/QML_ZnO/qml-co2-splitting-mo/results/tddft
+
+Saved: /home/lucas/Documents/GitHub_Repository/QML_ZnO/qml-co2-splitting-mo/data/generated/workflow_validation/tddft/tddft_summary_dataset.csv
+Samples: 3
+Classes:
+label_site
+bridge        1
+top_metal     1
+top_oxygen    1
+Name: count, dtype: int64
+
+Saved: /home/lucas/Documents/GitHub_Repository/QML_ZnO/qml-co2-splitting-mo/data/generated/workflow_validation/tddft/tddft_transitions_dataset.csv
+Samples: 96
+Classes:
+label_site
+bridge        32
+top_metal     32
+top_oxygen    32
+Name: count, dtype: int64

@@ -1,0 +1,119 @@
+{
+  "created_at": "2026-12-13T15:28:01.273164+00:00",
+  "runs": [
+    "/home/bpdtec/Documents/QML_ZnO/results/simulations/zno_ic_final",
+    "/home/bpdtec/Documents/QML_ZnO/results/simulations/zno_md_300k_extra"
+  ],
+  "inputs": [
+    {
+      "path": "/home/bpdtec/Documents/QML_ZnO/results/simulations/zno_ic_final/md/ZnO/top_metal/md_frame_analysis.csv",
+      "sha256": "48a1766e90d5d1faaee5cf0e587865ccbc77a74978aedc7962a1fd0c6355610a"
+    },
+    {
+      "path": "/home/bpdtec/Documents/QML_ZnO/results/simulations/zno_ic_final/md/ZnO/top_oxygen/md_frame_analysis.csv",
+      "sha256": "02937c37a132a9696346a0fa9d0b30008950aab43dafc52dfcd47366905900fd"
+    },
+    {
+      "path": "/home/bpdtec/Documents/QML_ZnO/results/simulations/zno_ic_final/md/ZnO/bridge/md_frame_analysis.csv",
+      "sha256": "d0991eccb5e25ada82fc37377c9c497f8b0e67f351b3150802e436a875c4aadb"
+    },
+    {
+      "path": "/home/bpdtec/Documents/QML_ZnO/results/simulations/zno_md_300k_extra/md/ZnO/top_metal/md_frame_analysis.csv",
+      "sha256": "3bd1c67ad8ddafd9fae34191bb7caf2fcd153d2de9f2ffc2dcd5c5ecd123943a"
+    },
+    {
+      "path": "/home/bpdtec/Documents/QML_ZnO/results/simulations/zno_md_300k_extra/md/ZnO/top_oxygen/md_frame_analysis.csv",
+      "sha256": "667786b659499702a6c2c2bb9470ab06b0e1c64a250a2a439f6a050b76673d11"
+    },
+    {
+      "path": "/home/bpdtec/Documents/QML_ZnO/results/simulations/zno_md_300k_extra/md/ZnO/bridge/md_frame_analysis.csv",
+      "sha256": "c38a43650c714f3db6f39155c6228987f95d6bbb6814bf51ca17a3de444031fb"
+    }
+  ],
+  "md_settings": {
+    "temperature_kelvin": 300.0,
+    "timestep_fs": 1.0,
+    "log_interval": 20.0,
+    "equilibration_steps": 500.0
+  },
+  "sites": [
+    "top_metal",
+    "top_oxygen",
+    "bridge"
+  ],
+  "seeds": [
+    1234,
+    2345,
+    3456,
+    4567,
+    5678,
+    6789
+  ],
+  "seeds_left_out": [],
+  "features": [
+    "c_height_top_plane_ang",
+    "c_min_slab_distance_ang",
+    "c_o_min_slab_distance_ang"
+  ],
+  "window_fs": 40.0,
+  "plan": {
+    "windows": [
+      {
+        "window": 24,
+        "t_start_fs": 960.0,
+        "t_end_fs": 1000.0,
+        "trajectories": 18,
+        "seeds": [
+          1234,
+          2345,
+          3456,
+          4567,
+          5678,
+          6789
+        ],
+        "clipped_feature_values": 0,
+        "qsvm_bandwidths": [
+          0.780675,
+          0.780675,
+          0.780675,
+          0.780675,
+          0.780675,
+          0.780675
+        ],
+        "kernels": [
+          {
+            "name": "w24_all",
+            "circuits": 153
+          }
+        ],
+        "circuits": 153
+      }
+    ],
+    "total_circuits": 153,
+    "shots": 512,
+    "total_shots": 78336,
+    "scaling": "fixed",
+    "feature_range_ang": [
+      2.0,
+      6.0
+    ],
+    "qubits": 3,
+    "feature_map": "zz_feature_map",
+    "reps": 1,
+    "entanglement": "linear",
+    "qsvm_bandwidth": "auto"
+  },
+  "c": 1.0,
+  "ideal_kernel": "statevector",
+  "hardware": {
+    "backend": "ibm_marrakesh",
+    "job_tag": "site-memory-aa42825e",
+    "shots": 512,
+    "optimization_level": 2,
+    "transpiler_seed": 42,
+    "quantum_seconds": 25.0,
+    "reused_from": null
+  },
+  "hardware_kernel_handling": "training diagonal 1, training kernel projected to PSD, test entries as measured",
+  "validation": "leave one seed out; same rows, splits, scaling and C for every model"
+}

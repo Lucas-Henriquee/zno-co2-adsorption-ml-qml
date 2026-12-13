@@ -1,0 +1,23 @@
+{
+  "created_at": "2026-12-13T15:29:41.664556+00:00",
+  "folders": [
+    "/home/bpdtec/Documents/QML_ZnO/results/analyses/site_memory/ibm_300k_bw1_w0_800",
+    "/home/bpdtec/Documents/QML_ZnO/results/analyses/site_memory/ibm_300k_bw1_w160",
+    "/home/bpdtec/Documents/QML_ZnO/results/analyses/site_memory/ibm_300k_bw1_w160_r2",
+    "/home/bpdtec/Documents/QML_ZnO/results/analyses/site_memory/ibm_300k_bw1_w160_rep2",
+    "/home/bpdtec/Documents/QML_ZnO/results/analyses/site_memory/ibm_300k_bw1_w160_s1024",
+    "/home/bpdtec/Documents/QML_ZnO/results/analyses/site_memory/ibm_300k_bw1_w160_s256",
+    "/home/bpdtec/Documents/QML_ZnO/results/analyses/site_memory/ibm_300k_bw1_w960",
+    "/home/bpdtec/Documents/QML_ZnO/results/analyses/site_memory/ibm_300k_bwauto",
+    "/home/bpdtec/Documents/QML_ZnO/results/analyses/site_memory/ibm_300k_bwauto_w960"
+  ],
+  "data_id": "39992cb00757",
+  "backends": [
+    "ibm_marrakesh"
+  ],
+  "hardware_windows": 12,
+  "circuits": 1836,
+  "shots": 979200,
+  "quantum_seconds": 312.0,
+  "quantum_seconds_missing_in": []
+}

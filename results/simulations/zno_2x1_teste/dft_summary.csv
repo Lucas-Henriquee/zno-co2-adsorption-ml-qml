@@ -1,0 +1,2 @@
+material,site,dft_status,dft_profile,error_message,clean_slab_energy_ev,adsorbed_energy_ev,co2_reference_energy_ev,adsorption_energy_ev,clean_band_gap_ev,adsorbed_band_gap_ev,clean_n_steps,clean_fmax_final_ev_per_ang,adsorbed_n_steps,adsorbed_fmax_final_ev_per_ang,co_bond_1_ang,co_bond_2_ang,oco_angle_deg,c_surface_distance_ang
+ZnO,top_metal,ok,base,,-66.36593689029085,-89.06449863370817,-22.7398644650877,0.041302721670383846,nan,nan,18,0.04989425075889635,36,0.0466037941327336,1.1737308091687773,1.1736021899123794,179.2464998517642,2.542083514753468

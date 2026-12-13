@@ -1,0 +1,1084 @@
+{
+  "schema_version": 1,
+  "run_id": "zno_ic_final_paper_v2",
+  "created_at": "2026-12-13T13:31:16+00:00",
+  "updated_at": "2026-12-13T13:31:44+00:00",
+  "status": "completed",
+  "project_root": "/home/bpdtec/Documents/QML_ZnO",
+  "config_path": "/home/bpdtec/Documents/QML_ZnO/configs/analysis/zno_current.yaml",
+  "config_snapshot": "/home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_v2/config.yaml",
+  "config_sha256": "e52aeb1768998bd0f3d03e229a5a0cd1d7cfa018eb8666f7cb71b394770f980d",
+  "environment": "gpaw-dft",
+  "versions": {
+    "python": "3.10.20",
+    "ase": "3.28.0",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "matplotlib": "3.10.8",
+    "pyyaml": "6.0.3"
+  },
+  "git": {
+    "commit": "84787351ca7f8617fce2b94a2e23721294d044fb",
+    "dirty": false
+  },
+  "scientific_results": "/home/bpdtec/Documents/QML_ZnO/results/simulations/zno_ic_final",
+  "simulation_run_manifest": {
+    "path": "results/simulations/zno_ic_final/run_manifest.json",
+    "sha256": "a8af85407b83c2e02050f1d3ef3e714d538bd5160dc4d8b5a3ad365fe4809f0d",
+    "present": true
+  },
+  "model_run": "/home/bpdtec/Documents/QML_ZnO/results/models/zno_md_grouped_local",
+  "selected_methods": [
+    "co2rr_corrections",
+    "neb",
+    "md_trajectory",
+    "structures",
+    "paper_figures",
+    "paper_tables"
+  ],
+  "resolved_methods": [
+    "co2rr_corrections",
+    "neb",
+    "md_trajectory",
+    "structures",
+    "paper_figures",
+    "paper_tables"
+  ],
+  "inputs": [
+    {
+      "path": "results/simulations/zno_ic_final/co2rr_pathway_summary.csv",
+      "bytes": 2784,
+      "sha256": "46cbb13e76fcd107e9efba526d881dfb46f27f063792ed083e4f115319403e39"
+    },
+    {
+      "path": "results/simulations/zno_ic_final/config.yaml",
+      "bytes": 4528,
+      "sha256": "e696b77c33a3a3dd79c2126b94c7c4412933a1cf572782793f91faa6621396b2"
+    },
+    {
+      "path": "results/simulations/zno_ic_final/data/geometries/ZnO/clean_slab.traj",
+      "bytes": 1078,
+      "sha256": "2393a4abc1744c5a2b1ec4a30bdd8d05bc83421c2c105f0854d44564f05618c4"
+    },
+    {
+      "path": "results/simulations/zno_ic_final/data/geometries/ZnO/metadata.json",
+      "bytes": 2123,
+      "sha256": "6553ddbc35a87dbff6a1b3c9d238ccee33ad69b94be5039c0d3482b3dfb4eafb"
+    },
+    {
+      "path": "results/simulations/zno_ic_final/dft/ZnO/bridge/ZnO_bridge_optimized.xyz",
+      "bytes": 3005,
+      "sha256": "dbc0b5c736821cd750cda8056eabd1f7e1429d45bc58b20e05c158bd8fcd4209"
+    },
+    {
+      "path": "results/simulations/zno_ic_final/dft/ZnO/top_metal/ZnO_top_metal_optimized.xyz",
+      "bytes": 3003,
+      "sha256": "3481b316bb5bfff3c85b5a8f50055108436d2953f83ce583e97ec67ed933ab6e"
+    },
+    {
+      "path": "results/simulations/zno_ic_final/dft/ZnO/top_oxygen/ZnO_top_oxygen_optimized.xyz",
+      "bytes": 3006,
+      "sha256": "b3cbd4c31df4e3a4385be60e457681f4fd50e2647333bf57174884755941f521"
+    },
+    {
+      "path": "results/simulations/zno_ic_final/dft_summary.csv",
+      "bytes": 1805,
+      "sha256": "693703ff294240580572201870144d129b4ed7e70d24d663575d9c29783b3136"
+    },
+    {
+      "path": "results/simulations/zno_ic_final/md/ZnO/bridge/seed_1234/md_equilibration.traj",
+      "bytes": 68325,
+      "sha256": "519271ad94299003292f7e53ea64ad7367a94b2652aaf3bbaf3e39ccb94eb927"
+    },
+    {
+      "path": "results/simulations/zno_ic_final/md/ZnO/bridge/seed_1234/md_production.traj",
+      "bytes": 212544,
+      "sha256": "dc488b33f6804c18d70ec1488bbe1229500816c6510ccfb874c3f2c35f3c3282"
+    },
+    {
+      "path": "results/simulations/zno_ic_final/md/ZnO/bridge/seed_2345/md_equilibration.traj",
+      "bytes": 68315,
+      "sha256": "0ac5aab984466b1ef4c977ca8f08008f2d7c6a17adcdb91cc78eaa2c05d77c33"
+    },
+    {
+      "path": "results/simulations/zno_ic_final/md/ZnO/bridge/seed_2345/md_production.traj",
+      "bytes": 212497,
+      "sha256": "d2ce29f498207da8e5d88e7b1da733d705537a78dfdeeeb2195f86f74b7997f3"
+    },
+    {
+      "path": "results/simulations/zno_ic_final/md/ZnO/bridge/seed_3456/md_equilibration.traj",
+      "bytes": 68313,
+      "sha256": "7e22efdf46e2b40a08f18a6d322df946b276a1fd67f823f186cf8afe53008e17"
+    },
+    {
+      "path": "results/simulations/zno_ic_final/md/ZnO/bridge/seed_3456/md_production.traj",
+      "bytes": 212535,
+      "sha256": "19473e4ba9fd65a54a616d571952f3bc5a26b6897a14bb145a6ca311ad97a140"
+    },
+    {
+      "path": "results/simulations/zno_ic_final/md/ZnO/top_metal/seed_1234/md_equilibration.traj",
+      "bytes": 68298,
+      "sha256": "a0a239de5e278f8cdb1c470171a41556acb855689f09a8ea5b0b732a315db34e"
+    },
+    {
+      "path": "results/simulations/zno_ic_final/md/ZnO/top_metal/seed_1234/md_production.traj",
+      "bytes": 212480,
+      "sha256": "374c6485bced4f71f4496d1e79653d234bc9fcc7a82920e1af0217a69db429e4"
+    },
+    {
+      "path": "results/simulations/zno_ic_final/md/ZnO/top_metal/seed_2345/md_equilibration.traj",
+      "bytes": 68304,
+      "sha256": "2c3120e911268738d6d6f5a0f64ecd3eca8c4d28aa8ccfe4ca0523135ea141f6"
+    },
+    {
+      "path": "results/simulations/zno_ic_final/md/ZnO/top_metal/seed_2345/md_production.traj",
+      "bytes": 212561,
+      "sha256": "643ca93e4481016d708a435a5b0e09949e23d693f9d465cccffab12095f76407"
+    },
+    {
+      "path": "results/simulations/zno_ic_final/md/ZnO/top_metal/seed_3456/md_equilibration.traj",
+      "bytes": 68306,
+      "sha256": "3f1205b62421eb8f0bec11b9418be3cb24c7639706430857377850e5ae47c4c0"
+    },
+    {
+      "path": "results/simulations/zno_ic_final/md/ZnO/top_metal/seed_3456/md_production.traj",
+      "bytes": 212520,
+      "sha256": "68cc5280fa69cb0d5e1ee32e20725f5a7822b2d2d5861fd1fa9f0a0f299773f8"
+    },
+    {
+      "path": "results/simulations/zno_ic_final/md/ZnO/top_oxygen/seed_1234/md_equilibration.traj",
+      "bytes": 68326,
+      "sha256": "83a1f07e579f440987ceb2710e02136e70893af89bcc24f2cec0452a9d87d6a3"
+    },
+    {
+      "path": "results/simulations/zno_ic_final/md/ZnO/top_oxygen/seed_1234/md_production.traj",
+      "bytes": 212609,
+      "sha256": "0e22b96037f50521d4cce630111b4e5cf36a572516e33dd176af818d9c9b3cd0"
+    },
+    {
+      "path": "results/simulations/zno_ic_final/md/ZnO/top_oxygen/seed_2345/md_equilibration.traj",
+      "bytes": 68332,
+      "sha256": "903abf339cbab925360bc7a5da0238bbe18a810db9881d48f38959a1ae272233"
+    },
+    {
+      "path": "results/simulations/zno_ic_final/md/ZnO/top_oxygen/seed_2345/md_production.traj",
+      "bytes": 212658,
+      "sha256": "8ad818e096e3de1d837ec8e89623b23f20147f23e70a47ce3d1fe76af356b96b"
+    },
+    {
+      "path": "results/simulations/zno_ic_final/md/ZnO/top_oxygen/seed_3456/md_equilibration.traj",
+      "bytes": 68331,
+      "sha256": "9e6ccef5f5b108554151f6b5839c06effb3210685dca0d22dd25273766b42975"
+    },
+    {
+      "path": "results/simulations/zno_ic_final/md/ZnO/top_oxygen/seed_3456/md_production.traj",
+      "bytes": 212627,
+      "sha256": "613dc89a7f32012d405cbde540c584b45bf17d8bb0229ec44f6252ac40ef69e1"
+    },
+    {
+      "path": "results/simulations/zno_ic_final/neb/ZnO/bridge_to_top_oxygen/neb_final_images.traj",
+      "bytes": 9602,
+      "sha256": "22779727bdac051996d12766ca4ab2f3910c0d923f8588a1cc4336d358a4c52f"
+    },
+    {
+      "path": "results/simulations/zno_ic_final/neb/ZnO/bridge_to_top_oxygen/neb_run_summary.json",
+      "bytes": 3033,
+      "sha256": "972e631576eb88cf2a4686bcc3d46c0a4f8ad4f5b4f0bc5013d0ff35d6f2d0e3"
+    },
+    {
+      "path": "results/simulations/zno_ic_final/neb/ZnO/top_metal_to_bridge/neb_final_images.traj",
+      "bytes": 9609,
+      "sha256": "b10636c2a830bc9a417e2ce73ccb75d6349a09d3b850a516d8e1cc253282b831"
+    },
+    {
+      "path": "results/simulations/zno_ic_final/neb/ZnO/top_metal_to_bridge/neb_run_summary.json",
+      "bytes": 3038,
+      "sha256": "b41f6cfa94dd0c68ac711f1db25dd671a4d5c7beb6564b629e3bce9c16a96b25"
+    },
+    {
+      "path": "results/simulations/zno_ic_final/pathways/ZnO/_clean/base/energy.json",
+      "bytes": 444,
+      "sha256": "4b9f9289686eec0117836262ee5d0752a42542e5d38cf7efa7bcc1d783099e4c"
+    },
+    {
+      "path": "results/simulations/zno_ic_final/pathways/ZnO/bridge/base/co/energy.json",
+      "bytes": 910,
+      "sha256": "563ce6f640bf615507d609c638aa394f2ebf7b7330be59567ed2858a9d50a86e"
+    },
+    {
+      "path": "results/simulations/zno_ic_final/pathways/ZnO/bridge/base/co2_star/energy.json",
+      "bytes": 1094,
+      "sha256": "96e1ed49eedbbda498ae6df9be43919464d03f7b43ca60367ac58030dba41e8c"
+    },
+    {
+      "path": "results/simulations/zno_ic_final/pathways/ZnO/bridge/base/cooh/energy.json",
+      "bytes": 1297,
+      "sha256": "5ddab5de7cb43662bf5fecdae8c8858da1de086d114ac19aea0930ad5d40193b"
+    },
+    {
+      "path": "results/simulations/zno_ic_final/pathways/ZnO/top_metal/base/co/energy.json",
+      "bytes": 915,
+      "sha256": "6ba360dca415094741d1d442d518b29a76143c6d784b83e1b35f480a5f9a128b"
+    },
+    {
+      "path": "results/simulations/zno_ic_final/pathways/ZnO/top_metal/base/co2_star/energy.json",
+      "bytes": 1094,
+      "sha256": "0fd23acf61307d4b0973f8ddd8b49439944e3e723be419371cb772b0d68a5077"
+    },
+    {
+      "path": "results/simulations/zno_ic_final/pathways/ZnO/top_metal/base/cooh/energy.json",
+      "bytes": 1299,
+      "sha256": "92a70d6fb6bd8b35f904e5027af5b40882ec0b7bd3dec40849bbfc0540e80945"
+    },
+    {
+      "path": "results/simulations/zno_ic_final/pathways/ZnO/top_oxygen/base/co/energy.json",
+      "bytes": 914,
+      "sha256": "0e5fae484518285b556cb7c7044156bb7948fe02371a515c39d7d062ee215fbc"
+    },
+    {
+      "path": "results/simulations/zno_ic_final/pathways/ZnO/top_oxygen/base/co2_star/energy.json",
+      "bytes": 1093,
+      "sha256": "f449aba5e51b8a8a00276ac554a4f6de3c67dbe04569e23e64351f75f9e766d6"
+    },
+    {
+      "path": "results/simulations/zno_ic_final/pathways/ZnO/top_oxygen/base/cooh/energy.json",
+      "bytes": 1298,
+      "sha256": "fa1551c59a1617f35cbaeba30f8ebe8deeea72df08f7c3d14a5a00a909c29773"
+    },
+    {
+      "path": "results/simulations/zno_ic_final/pathways/_references/base/co/energy.json",
+      "bytes": 932,
+      "sha256": "2a99beb0dd5739e20baf55744eadfb52bd06c6e7707e1c968713d58f2f780078"
+    },
+    {
+      "path": "results/simulations/zno_ic_final/pathways/_references/base/co2/energy.json",
+      "bytes": 1116,
+      "sha256": "65b6dd1730ff972468e525659ea967d5b632c4f275db212abcd06819f5799318"
+    },
+    {
+      "path": "results/simulations/zno_ic_final/pathways/_references/base/h2/energy.json",
+      "bytes": 931,
+      "sha256": "f509e2959b62fa3a787b6add0261b5cb92de3a02d65211652691564cccb9fabc"
+    },
+    {
+      "path": "results/simulations/zno_ic_final/pathways/_references/base/h2o/energy.json",
+      "bytes": 1117,
+      "sha256": "c56422fb86b1566025b5a7fc5f7537a8154037be7a6ed21f5a475d2e4aea033d"
+    },
+    {
+      "path": "results/simulations/zno_ic_final/tddft/ZnO/bridge/transitions.csv",
+      "bytes": 44367,
+      "sha256": "2550dc45eaf11a392bd320b86867d2e55b70eeb4db93bfbb46ea4565bc52c165"
+    },
+    {
+      "path": "results/simulations/zno_ic_final/tddft/ZnO/top_metal/transitions.csv",
+      "bytes": 44429,
+      "sha256": "fb0c16d5f83dab613678768f40174a860a78639d77fb7a5fa9b29feb4c1e4337"
+    },
+    {
+      "path": "results/simulations/zno_ic_final/tddft/ZnO/top_oxygen/transitions.csv",
+      "bytes": 44338,
+      "sha256": "bbf5c7cd498612b2628bf60a038667982d5cd1cb9e85a4d9ee3774670e247733"
+    },
+    {
+      "path": "results/simulations/zno_ic_final/tddft_summary.csv",
+      "bytes": 1365,
+      "sha256": "1d146adf50b2df575edcd0ac54a10a8ede17f3c096d1b7ad618addc69bb0572f"
+    }
+  ],
+  "methods": {
+    "co2rr_corrections": {
+      "status": "completed",
+      "started_at": "2026-12-13T13:31:16+00:00",
+      "commands": [
+        [
+          "/home/bpdtec/miniconda3/envs/gpaw-dft/bin/python",
+          "-m",
+          "scripts.analysis.co2rr_corrections",
+          "--results-dir",
+          "/home/bpdtec/Documents/QML_ZnO/results/simulations/zno_ic_final",
+          "--output-dir",
+          "/home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_v2/science/co2rr"
+        ],
+        [
+          "/home/bpdtec/miniconda3/envs/gpaw-dft/bin/python",
+          "-m",
+          "scripts.visualization.plot_co2rr_pathway",
+          "--summary",
+          "/home/bpdtec/Documents/QML_ZnO/results/simulations/zno_ic_final/co2rr_pathway_summary.csv",
+          "--corrected",
+          "/home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_v2/science/co2rr/co2rr_corrected_summary.csv",
+          "--variant",
+          "c",
+          "--material",
+          "ZnO",
+          "--output-dir",
+          "/home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_v2/science/co2rr"
+        ]
+      ],
+      "input_files": [
+        "results/simulations/zno_ic_final/co2rr_pathway_summary.csv",
+        "results/simulations/zno_ic_final/pathways/ZnO/_clean/base/energy.json",
+        "results/simulations/zno_ic_final/pathways/ZnO/bridge/base/co/energy.json",
+        "results/simulations/zno_ic_final/pathways/ZnO/bridge/base/co2_star/energy.json",
+        "results/simulations/zno_ic_final/pathways/ZnO/bridge/base/cooh/energy.json",
+        "results/simulations/zno_ic_final/pathways/ZnO/top_metal/base/co/energy.json",
+        "results/simulations/zno_ic_final/pathways/ZnO/top_metal/base/co2_star/energy.json",
+        "results/simulations/zno_ic_final/pathways/ZnO/top_metal/base/cooh/energy.json",
+        "results/simulations/zno_ic_final/pathways/ZnO/top_oxygen/base/co/energy.json",
+        "results/simulations/zno_ic_final/pathways/ZnO/top_oxygen/base/co2_star/energy.json",
+        "results/simulations/zno_ic_final/pathways/ZnO/top_oxygen/base/cooh/energy.json",
+        "results/simulations/zno_ic_final/pathways/_references/base/co/energy.json",
+        "results/simulations/zno_ic_final/pathways/_references/base/co2/energy.json",
+        "results/simulations/zno_ic_final/pathways/_references/base/h2/energy.json",
+        "results/simulations/zno_ic_final/pathways/_references/base/h2o/energy.json",
+        "results/simulations/zno_ic_final/config.yaml"
+      ],
+      "outputs": [
+        {
+          "path": "results/analyses/zno_ic_final_paper_v2/science/co2rr/co2rr_corrected_summary.csv",
+          "bytes": 2695,
+          "sha256": "8087522885125e3913d87d2c0c5c1ea1cd008f5a3c4fb0fab581c0112fdf29ab"
+        },
+        {
+          "path": "results/analyses/zno_ic_final_paper_v2/science/co2rr/co2rr_corrections_note.md",
+          "bytes": 2584,
+          "sha256": "64a5592168ba4c11866fd1238e6d3faf8e83a575909167275a9f1858c3a98736"
+        },
+        {
+          "path": "results/analyses/zno_ic_final_paper_v2/science/co2rr/co2rr_pathway.png",
+          "bytes": 209722,
+          "sha256": "cb6eca5184e632503d853a845e0b610c946e764a7c7354df5b27a544a0e14571"
+        },
+        {
+          "path": "results/analyses/zno_ic_final_paper_v2/science/co2rr/co2rr_pathway_profile_table.csv",
+          "bytes": 1149,
+          "sha256": "a2a27a1ac8a3182df033f3d6e39a3671c991e9b00bb382f608ab864b05346312"
+        }
+      ],
+      "completed_at": "2026-12-13T13:31:24+00:00"
+    },
+    "neb": {
+      "status": "completed",
+      "started_at": "2026-12-13T13:31:24+00:00",
+      "commands": [
+        [
+          "/home/bpdtec/miniconda3/envs/gpaw-dft/bin/python",
+          "-m",
+          "scripts.analysis.neb_energy_table",
+          "--base",
+          "/home/bpdtec/Documents/QML_ZnO/results/simulations/zno_ic_final/neb/ZnO",
+          "--output-dir",
+          "/home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_v2/science/neb"
+        ],
+        [
+          "/home/bpdtec/miniconda3/envs/gpaw-dft/bin/python",
+          "-m",
+          "scripts.visualization.plot_neb",
+          "--base",
+          "/home/bpdtec/Documents/QML_ZnO/results/simulations/zno_ic_final/neb/ZnO",
+          "--output-dir",
+          "/home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_v2/science/neb",
+          "--smooth-band",
+          "--dpi",
+          "600"
+        ]
+      ],
+      "input_files": [
+        "results/simulations/zno_ic_final/neb/ZnO/bridge_to_top_oxygen/neb_run_summary.json",
+        "results/simulations/zno_ic_final/neb/ZnO/top_metal_to_bridge/neb_run_summary.json",
+        "results/simulations/zno_ic_final/neb/ZnO/bridge_to_top_oxygen/neb_final_images.traj",
+        "results/simulations/zno_ic_final/neb/ZnO/top_metal_to_bridge/neb_final_images.traj",
+        "results/simulations/zno_ic_final/config.yaml"
+      ],
+      "outputs": [
+        {
+          "path": "results/analyses/zno_ic_final_paper_v2/science/neb/individual_profiles/neb_profile_bridge_to_top_oxygen.png",
+          "bytes": 501906,
+          "sha256": "a1b699b68311686b7b638e8274e5c8647468cff44e523573507e61c097aaf937"
+        },
+        {
+          "path": "results/analyses/zno_ic_final_paper_v2/science/neb/individual_profiles/neb_profile_top_metal_to_bridge.png",
+          "bytes": 590639,
+          "sha256": "5406a4fd94b34f6b269651090f4977bfa182c85cc519ded5caf3fd969f2af54a"
+        },
+        {
+          "path": "results/analyses/zno_ic_final_paper_v2/science/neb/migration_barrier_comparison.png",
+          "bytes": 392377,
+          "sha256": "52f5783756e30769db429e0b760e651d55af60b3072a62259edba7aaf837a9c9"
+        },
+        {
+          "path": "results/analyses/zno_ic_final_paper_v2/science/neb/neb_barriers.csv",
+          "bytes": 832,
+          "sha256": "89dc101bab0c4b3ee71ebb271cefdc1c728b827626013193c5c7f5daea0e24c7"
+        },
+        {
+          "path": "results/analyses/zno_ic_final_paper_v2/science/neb/neb_energy_table.csv",
+          "bytes": 1164,
+          "sha256": "3cf7309420224112efd09cb01038c95c4526a1474451bbfc39c2b707291d9e5f"
+        },
+        {
+          "path": "results/analyses/zno_ic_final_paper_v2/science/neb/neb_image_energies.csv",
+          "bytes": 1182,
+          "sha256": "fe2b235ae30f7bbe24d3e60703713199e5c97475a1638a5cc0c52d6a29dc7498"
+        },
+        {
+          "path": "results/analyses/zno_ic_final_paper_v2/science/neb/neb_summary_table.csv",
+          "bytes": 914,
+          "sha256": "3fc3da8c613a67f9daae2bbed95abc80b9f32d99f0e8ba7970cf20e4188206c6"
+        }
+      ],
+      "completed_at": "2026-12-13T13:31:29+00:00"
+    },
+    "md_trajectory": {
+      "status": "completed",
+      "started_at": "2026-12-13T13:31:29+00:00",
+      "commands": [
+        [
+          "/home/bpdtec/miniconda3/envs/gpaw-dft/bin/python",
+          "-m",
+          "scripts.analysis.md_trajectory_analysis",
+          "--results-dir",
+          "/home/bpdtec/Documents/QML_ZnO/results/simulations/zno_ic_final",
+          "--material",
+          "ZnO",
+          "--output-dir",
+          "/home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_v2/science/md",
+          "--desorption-threshold",
+          "4.50"
+        ]
+      ],
+      "input_files": [
+        "results/simulations/zno_ic_final/md/ZnO/bridge/seed_1234/md_equilibration.traj",
+        "results/simulations/zno_ic_final/md/ZnO/bridge/seed_1234/md_production.traj",
+        "results/simulations/zno_ic_final/md/ZnO/bridge/seed_2345/md_equilibration.traj",
+        "results/simulations/zno_ic_final/md/ZnO/bridge/seed_2345/md_production.traj",
+        "results/simulations/zno_ic_final/md/ZnO/bridge/seed_3456/md_equilibration.traj",
+        "results/simulations/zno_ic_final/md/ZnO/bridge/seed_3456/md_production.traj",
+        "results/simulations/zno_ic_final/md/ZnO/top_metal/seed_1234/md_equilibration.traj",
+        "results/simulations/zno_ic_final/md/ZnO/top_metal/seed_1234/md_production.traj",
+        "results/simulations/zno_ic_final/md/ZnO/top_metal/seed_2345/md_equilibration.traj",
+        "results/simulations/zno_ic_final/md/ZnO/top_metal/seed_2345/md_production.traj",
+        "results/simulations/zno_ic_final/md/ZnO/top_metal/seed_3456/md_equilibration.traj",
+        "results/simulations/zno_ic_final/md/ZnO/top_metal/seed_3456/md_production.traj",
+        "results/simulations/zno_ic_final/md/ZnO/top_oxygen/seed_1234/md_equilibration.traj",
+        "results/simulations/zno_ic_final/md/ZnO/top_oxygen/seed_1234/md_production.traj",
+        "results/simulations/zno_ic_final/md/ZnO/top_oxygen/seed_2345/md_equilibration.traj",
+        "results/simulations/zno_ic_final/md/ZnO/top_oxygen/seed_2345/md_production.traj",
+        "results/simulations/zno_ic_final/md/ZnO/top_oxygen/seed_3456/md_equilibration.traj",
+        "results/simulations/zno_ic_final/md/ZnO/top_oxygen/seed_3456/md_production.traj",
+        "results/simulations/zno_ic_final/config.yaml"
+      ],
+      "outputs": [
+        {
+          "path": "results/analyses/zno_ic_final_paper_v2/science/md/md_desorption_sensitivity.csv",
+          "bytes": 1147,
+          "sha256": "79c0f85dce76265c314576c5acda3192a5793d1617f5b5b87fb3788c520ac0ee"
+        },
+        {
+          "path": "results/analyses/zno_ic_final_paper_v2/science/md/md_nearest_site_occupancy.png",
+          "bytes": 87806,
+          "sha256": "acf218d081dcd33fea621e265d369fdc3f97eaf5d83426ef5d85fa7567baf50a"
+        },
+        {
+          "path": "results/analyses/zno_ic_final_paper_v2/science/md/md_trajectory_analysis_summary.csv",
+          "bytes": 2804,
+          "sha256": "6611ff50f134cd0680390eb61311c839aa4dbcdec2578362c9a51cf4b57bfb42"
+        }
+      ],
+      "run_outputs": [
+        {
+          "path": "results/simulations/zno_ic_final/md/ZnO/bridge/md_frame_analysis.csv",
+          "bytes": 48768,
+          "sha256": "d0991eccb5e25ada82fc37377c9c497f8b0e67f351b3150802e436a875c4aadb"
+        },
+        {
+          "path": "results/simulations/zno_ic_final/md/ZnO/top_metal/md_frame_analysis.csv",
+          "bytes": 48985,
+          "sha256": "48a1766e90d5d1faaee5cf0e587865ccbc77a74978aedc7962a1fd0c6355610a"
+        },
+        {
+          "path": "results/simulations/zno_ic_final/md/ZnO/top_oxygen/md_frame_analysis.csv",
+          "bytes": 49177,
+          "sha256": "02937c37a132a9696346a0fa9d0b30008950aab43dafc52dfcd47366905900fd"
+        }
+      ],
+      "completed_at": "2026-12-13T13:31:32+00:00"
+    },
+    "structures": {
+      "status": "completed",
+      "started_at": "2026-12-13T13:31:32+00:00",
+      "commands": [
+        [
+          "/home/bpdtec/miniconda3/envs/gpaw-dft/bin/python",
+          "-m",
+          "scripts.visualization.export_pymol",
+          "--input-dir",
+          "/home/bpdtec/Documents/QML_ZnO/results/simulations/zno_ic_final/dft/ZnO",
+          "--summary",
+          "/home/bpdtec/Documents/QML_ZnO/results/simulations/zno_ic_final/dft_summary.csv",
+          "--material",
+          "ZnO",
+          "--output-dir",
+          "/home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_v2/science/structures/pymol",
+          "--render",
+          "auto",
+          "--dpi",
+          "600"
+        ],
+        [
+          "/home/bpdtec/miniconda3/envs/gpaw-dft/bin/python",
+          "-m",
+          "scripts.visualization.render_adsorption_structures",
+          "--input-dir",
+          "/home/bpdtec/Documents/QML_ZnO/results/simulations/zno_ic_final/dft/ZnO",
+          "--summary",
+          "/home/bpdtec/Documents/QML_ZnO/results/simulations/zno_ic_final/dft_summary.csv",
+          "--site-metadata",
+          "/home/bpdtec/Documents/QML_ZnO/results/simulations/zno_ic_final/data/geometries/ZnO/metadata.json",
+          "--initial-slab",
+          "/home/bpdtec/Documents/QML_ZnO/results/simulations/zno_ic_final/data/geometries/ZnO/clean_slab.traj",
+          "--output-dir",
+          "/home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_v2/science/structures",
+          "--dpi",
+          "600"
+        ]
+      ],
+      "input_files": [
+        "results/simulations/zno_ic_final/dft_summary.csv",
+        "results/simulations/zno_ic_final/dft/ZnO/top_metal/ZnO_top_metal_optimized.xyz",
+        "results/simulations/zno_ic_final/dft/ZnO/top_oxygen/ZnO_top_oxygen_optimized.xyz",
+        "results/simulations/zno_ic_final/dft/ZnO/bridge/ZnO_bridge_optimized.xyz",
+        "results/simulations/zno_ic_final/data/geometries/ZnO/metadata.json",
+        "results/simulations/zno_ic_final/data/geometries/ZnO/clean_slab.traj"
+      ],
+      "outputs": [
+        {
+          "path": "results/analyses/zno_ic_final_paper_v2/science/structures/pymol/README.txt",
+          "bytes": 1661,
+          "sha256": "9824090839c169b4b1ad033e29522db956dc3521038a81169421ff612b522b9b"
+        },
+        {
+          "path": "results/analyses/zno_ic_final_paper_v2/science/structures/pymol/bridge.cif",
+          "bytes": 2268,
+          "sha256": "c832b33a3c2f0d9905992369c7d1b1050c39c90dc17b1a94349b2c01517de350"
+        },
+        {
+          "path": "results/analyses/zno_ic_final_paper_v2/science/structures/pymol/bridge.pdb",
+          "bytes": 1617,
+          "sha256": "9179bc5e1490f958e608312a4a59bcf8bfb3eb4a5ce543f40c8d67edfed7f513"
+        },
+        {
+          "path": "results/analyses/zno_ic_final_paper_v2/science/structures/pymol/fig01_adsorption_structures.pml",
+          "bytes": 6001,
+          "sha256": "8a5658ddafbb266675840159ffd67e835ccf1c8c9f0cc065b385aa5d71f5b4df"
+        },
+        {
+          "path": "results/analyses/zno_ic_final_paper_v2/science/structures/pymol/fig01_adsorption_structures.png",
+          "bytes": 922469,
+          "sha256": "f52a44bb1745f69dacffdb48f3989a8cbad64307b25ddb7208953a11fe3fc68d"
+        },
+        {
+          "path": "results/analyses/zno_ic_final_paper_v2/science/structures/pymol/fig01_adsorption_structures_contact.png",
+          "bytes": 974225,
+          "sha256": "254aca5e81c4d2b9a896e36db5269fbd689ff7516b0e65b8c175cb2443896fd1"
+        },
+        {
+          "path": "results/analyses/zno_ic_final_paper_v2/science/structures/pymol/fig01_bridge.png",
+          "bytes": 193654,
+          "sha256": "06d94602165a004b4ce3b4a2ebb8c1eb2746797826f4558a45de0eef861149ff"
+        },
+        {
+          "path": "results/analyses/zno_ic_final_paper_v2/science/structures/pymol/fig01_bridge_contact.png",
+          "bytes": 199992,
+          "sha256": "946101433b268673aef29e111fbdcb51e63a235094f628e5cf5f5421e20e56ee"
+        },
+        {
+          "path": "results/analyses/zno_ic_final_paper_v2/science/structures/pymol/fig01_top_metal.png",
+          "bytes": 163579,
+          "sha256": "b0e5b1ee1507141f514ff45a55a91feef958ce282d11eb19719fb32b238f7892"
+        },
+        {
+          "path": "results/analyses/zno_ic_final_paper_v2/science/structures/pymol/fig01_top_metal_contact.png",
+          "bytes": 169168,
+          "sha256": "99a7284ec6dd1e2c7a60c612b3b8303407104bc4e303c7969f8eca4b3448c6b4"
+        },
+        {
+          "path": "results/analyses/zno_ic_final_paper_v2/science/structures/pymol/fig01_top_oxygen.png",
+          "bytes": 169354,
+          "sha256": "a10fd9de0f8080ae3df7873cc65ee1aa69a47962f54d5f5ceb0e4abd173f5a21"
+        },
+        {
+          "path": "results/analyses/zno_ic_final_paper_v2/science/structures/pymol/fig01_top_oxygen_contact.png",
+          "bytes": 177353,
+          "sha256": "6ffa86ff606522c32257b0515d8aba95642e27f2d1b7d69329cd576d46b1662e"
+        },
+        {
+          "path": "results/analyses/zno_ic_final_paper_v2/science/structures/pymol/render_info.json",
+          "bytes": 906,
+          "sha256": "88683881abe77e3f63ec654f94f8bd2a8ad235987cbfaf953a0f64b52bd1ad46"
+        },
+        {
+          "path": "results/analyses/zno_ic_final_paper_v2/science/structures/pymol/top_metal.cif",
+          "bytes": 2237,
+          "sha256": "cc01a06a6637d834c448c4412e9ce8f8014fb0c5c72ea9fff90826efef566553"
+        },
+        {
+          "path": "results/analyses/zno_ic_final_paper_v2/science/structures/pymol/top_metal.pdb",
+          "bytes": 1617,
+          "sha256": "b88cc82337beb585b0da31523c92cf07b1cff2d1e87c4d6531344bf33d81d4ba"
+        },
+        {
+          "path": "results/analyses/zno_ic_final_paper_v2/science/structures/pymol/top_oxygen.cif",
+          "bytes": 2228,
+          "sha256": "4429b3a7dfa2d25052ed03b98e5cd83696d8cd455c87b6774e57e339b0a60834"
+        },
+        {
+          "path": "results/analyses/zno_ic_final_paper_v2/science/structures/pymol/top_oxygen.pdb",
+          "bytes": 1617,
+          "sha256": "f7aaadd9b94b843590844ab3b2693c724880da50369754165bdf05fc4c1d2595"
+        },
+        {
+          "path": "results/analyses/zno_ic_final_paper_v2/science/structures/zno_adsorption_sites_combined.png",
+          "bytes": 270952,
+          "sha256": "7b0ff61e2f6192140e8578a8719232095628bc461116bc92052d44e079ddb7a3"
+        }
+      ],
+      "completed_at": "2026-12-13T13:31:38+00:00"
+    },
+    "paper_figures": {
+      "status": "completed",
+      "started_at": "2026-12-13T13:31:38+00:00",
+      "commands": [
+        [
+          "/home/bpdtec/miniconda3/envs/gpaw-dft/bin/python",
+          "-m",
+          "scripts.visualization.paper_figures",
+          "--results-dir",
+          "/home/bpdtec/Documents/QML_ZnO/results/simulations/zno_ic_final",
+          "--analysis-dir",
+          "/home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_v2",
+          "--output-dir",
+          "/home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_v2/paper",
+          "--material",
+          "ZnO",
+          "--dpi",
+          "600",
+          "--tddft-sigma-ev",
+          "0.10",
+          "--md-seed",
+          "1234",
+          "--co2rr-variant",
+          "c"
+        ]
+      ],
+      "input_files": [
+        "results/simulations/zno_ic_final/dft_summary.csv",
+        "results/simulations/zno_ic_final/tddft_summary.csv",
+        "results/simulations/zno_ic_final/tddft/ZnO/bridge/transitions.csv",
+        "results/simulations/zno_ic_final/tddft/ZnO/top_metal/transitions.csv",
+        "results/simulations/zno_ic_final/tddft/ZnO/top_oxygen/transitions.csv"
+      ],
+      "outputs": [
+        {
+          "path": "results/analyses/zno_ic_final_paper_v2/paper/fig03_dft_descriptors.pdf",
+          "bytes": 18884,
+          "sha256": "654aab660cd5acbb9f8be22739b5c4a76ab98021eee72c59c69a5b6e002f3d15"
+        },
+        {
+          "path": "results/analyses/zno_ic_final_paper_v2/paper/fig03_dft_descriptors.png",
+          "bytes": 278921,
+          "sha256": "5779b0dff7bafc3eae22a997907a897a1f395f9dca345b2f0a15368a6f4eabcf"
+        },
+        {
+          "path": "results/analyses/zno_ic_final_paper_v2/paper/fig03_dft_descriptors_data.csv",
+          "bytes": 1184,
+          "sha256": "e5ed0cc30a56969ed59f1c34171a993cd07511167eccc9ba3e94b97547d63d30"
+        },
+        {
+          "path": "results/analyses/zno_ic_final_paper_v2/paper/fig04_tddft_spectra.pdf",
+          "bytes": 24413,
+          "sha256": "b1dd3e5ba65cfcc682610a87c49b11f78ae7091501edfa18683244248ec83a4c"
+        },
+        {
+          "path": "results/analyses/zno_ic_final_paper_v2/paper/fig04_tddft_spectra.png",
+          "bytes": 287485,
+          "sha256": "003b1ae6e8533aeea0b2e22dfe6c6312b6ca5e34858fb1c66711864502a12ac6"
+        },
+        {
+          "path": "results/analyses/zno_ic_final_paper_v2/paper/fig04_tddft_spectra_data.csv",
+          "bytes": 4037408,
+          "sha256": "6855dbaaff08e42612c8b6186ccd81fc983c317097c67b2df709c6751539bd63"
+        },
+        {
+          "path": "results/analyses/zno_ic_final_paper_v2/paper/fig05_co2rr_pathway.pdf",
+          "bytes": 17608,
+          "sha256": "e482d3cd7a90f18608a16ee8994d174da07e85bc9b780fe1f634eea1457d61aa"
+        },
+        {
+          "path": "results/analyses/zno_ic_final_paper_v2/paper/fig05_co2rr_pathway.png",
+          "bytes": 230087,
+          "sha256": "952e662dce7013d6f12fbee1876c34c4609937f4d607053b2aaca6955487c5ed"
+        },
+        {
+          "path": "results/analyses/zno_ic_final_paper_v2/paper/fig05_co2rr_pathway_data.csv",
+          "bytes": 709,
+          "sha256": "c38a973940ffe7fe88d148b96f8fd5498ad98f99863b5a6aacaa86f2889498d2"
+        },
+        {
+          "path": "results/analyses/zno_ic_final_paper_v2/paper/fig06_md_distance.pdf",
+          "bytes": 21117,
+          "sha256": "78314accb645cda34efd19ace1703d6a446d5e605a5bc4a31897064503020783"
+        },
+        {
+          "path": "results/analyses/zno_ic_final_paper_v2/paper/fig06_md_distance.png",
+          "bytes": 250831,
+          "sha256": "9f1cf7d7a8945583b1f6e26ba904a749f3cbe2629de0bda232acf63d2f1c7837"
+        },
+        {
+          "path": "results/analyses/zno_ic_final_paper_v2/paper/fig06_md_distance_data.csv",
+          "bytes": 9993,
+          "sha256": "92a0cfdd9d8f1ae60b4696a83a5233af48220b7a3a6dff17fb9c5c89a05b66dc"
+        },
+        {
+          "path": "results/analyses/zno_ic_final_paper_v2/paper/fig07_neb_profiles.pdf",
+          "bytes": 16898,
+          "sha256": "b01be4c1342c9fca4668769906b1930e677c4e801e10c2c394e47b8dcdfa0802"
+        },
+        {
+          "path": "results/analyses/zno_ic_final_paper_v2/paper/fig07_neb_profiles.png",
+          "bytes": 247347,
+          "sha256": "47e7e6459aaa65ae901459fb3d6e83b09399165e5205222d557a9e599d568c9f"
+        },
+        {
+          "path": "results/analyses/zno_ic_final_paper_v2/paper/fig07_neb_profiles_data.csv",
+          "bytes": 889,
+          "sha256": "395c63ce9e10e660830627a6921e7cad43d7c9aaf615b32104a3def2763d3b52"
+        }
+      ],
+      "completed_at": "2026-12-13T13:31:42+00:00"
+    },
+    "paper_tables": {
+      "status": "completed",
+      "started_at": "2026-12-13T13:31:42+00:00",
+      "commands": [
+        [
+          "/home/bpdtec/miniconda3/envs/gpaw-dft/bin/python",
+          "-m",
+          "scripts.analysis.paper_tables",
+          "--results-dir",
+          "/home/bpdtec/Documents/QML_ZnO/results/simulations/zno_ic_final",
+          "--analysis-dir",
+          "/home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_v2",
+          "--output-dir",
+          "/home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_v2/paper",
+          "--material",
+          "ZnO",
+          "--co2rr-variant",
+          "c"
+        ]
+      ],
+      "input_files": [
+        "results/simulations/zno_ic_final/dft_summary.csv",
+        "results/simulations/zno_ic_final/tddft_summary.csv"
+      ],
+      "outputs": [
+        {
+          "path": "results/analyses/zno_ic_final_paper_v2/paper/table02_site_summary.csv",
+          "bytes": 1402,
+          "sha256": "142bc509696ddf43f47e93fae34bdc4d4ce6e49d571c255031468cdf642150be"
+        },
+        {
+          "path": "results/analyses/zno_ic_final_paper_v2/paper/table02_site_summary.md",
+          "bytes": 1766,
+          "sha256": "c063158ec5dd17b46248f045bfdcc54822f1c4ff1451a947c78d757781187b0d"
+        },
+        {
+          "path": "results/analyses/zno_ic_final_paper_v2/paper/table02_site_summary.tex",
+          "bytes": 2044,
+          "sha256": "3e6164332eb47daff600bae8da4e4aaafc68fbc8c18ab6543d993e3421f7b1a4"
+        }
+      ],
+      "completed_at": "2026-12-13T13:31:44+00:00"
+    }
+  },
+  "paper": {
+    "status": "completed",
+    "started_at": "2026-12-13T13:31:44+00:00",
+    "completed_at": "2026-12-13T13:31:44+00:00",
+    "copied": [
+      {
+        "method": "structures",
+        "source": "/home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_v2/science/structures/pymol/README.txt",
+        "file": "fig01_pymol/README.txt"
+      },
+      {
+        "method": "structures",
+        "source": "/home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_v2/science/structures/pymol/bridge.cif",
+        "file": "fig01_pymol/bridge.cif"
+      },
+      {
+        "method": "structures",
+        "source": "/home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_v2/science/structures/pymol/bridge.pdb",
+        "file": "fig01_pymol/bridge.pdb"
+      },
+      {
+        "method": "structures",
+        "source": "/home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_v2/science/structures/pymol/fig01_adsorption_structures.pml",
+        "file": "fig01_pymol/fig01_adsorption_structures.pml"
+      },
+      {
+        "method": "structures",
+        "source": "/home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_v2/science/structures/pymol/fig01_bridge.png",
+        "file": "fig01_pymol/fig01_bridge.png"
+      },
+      {
+        "method": "structures",
+        "source": "/home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_v2/science/structures/pymol/fig01_bridge_contact.png",
+        "file": "fig01_pymol/fig01_bridge_contact.png"
+      },
+      {
+        "method": "structures",
+        "source": "/home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_v2/science/structures/pymol/fig01_top_metal.png",
+        "file": "fig01_pymol/fig01_top_metal.png"
+      },
+      {
+        "method": "structures",
+        "source": "/home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_v2/science/structures/pymol/fig01_top_metal_contact.png",
+        "file": "fig01_pymol/fig01_top_metal_contact.png"
+      },
+      {
+        "method": "structures",
+        "source": "/home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_v2/science/structures/pymol/fig01_top_oxygen.png",
+        "file": "fig01_pymol/fig01_top_oxygen.png"
+      },
+      {
+        "method": "structures",
+        "source": "/home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_v2/science/structures/pymol/fig01_top_oxygen_contact.png",
+        "file": "fig01_pymol/fig01_top_oxygen_contact.png"
+      },
+      {
+        "method": "structures",
+        "source": "/home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_v2/science/structures/pymol/render_info.json",
+        "file": "fig01_pymol/render_info.json"
+      },
+      {
+        "method": "structures",
+        "source": "/home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_v2/science/structures/pymol/top_metal.cif",
+        "file": "fig01_pymol/top_metal.cif"
+      },
+      {
+        "method": "structures",
+        "source": "/home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_v2/science/structures/pymol/top_metal.pdb",
+        "file": "fig01_pymol/top_metal.pdb"
+      },
+      {
+        "method": "structures",
+        "source": "/home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_v2/science/structures/pymol/top_oxygen.cif",
+        "file": "fig01_pymol/top_oxygen.cif"
+      },
+      {
+        "method": "structures",
+        "source": "/home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_v2/science/structures/pymol/top_oxygen.pdb",
+        "file": "fig01_pymol/top_oxygen.pdb"
+      },
+      {
+        "method": "structures",
+        "source": "/home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_v2/science/structures/pymol/fig01_adsorption_structures.png",
+        "file": "fig01_adsorption_structures.png"
+      },
+      {
+        "method": "structures",
+        "source": "/home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_v2/science/structures/pymol/fig01_adsorption_structures_contact.png",
+        "file": "fig01_adsorption_structures_contact.png"
+      }
+    ],
+    "registry": {
+      "path": "results/analyses/zno_ic_final_paper_v2/paper/figure_registry.csv",
+      "sha256": "caeb6569c0b28aaf1c7c2c67ecbabc1a2e3009bf80d1b24aeb0b42828f7d0d4d"
+    },
+    "files": [
+      {
+        "path": "results/analyses/zno_ic_final_paper_v2/paper/fig01_adsorption_structures.png",
+        "bytes": 922469,
+        "sha256": "f52a44bb1745f69dacffdb48f3989a8cbad64307b25ddb7208953a11fe3fc68d"
+      },
+      {
+        "path": "results/analyses/zno_ic_final_paper_v2/paper/fig01_adsorption_structures_contact.png",
+        "bytes": 974225,
+        "sha256": "254aca5e81c4d2b9a896e36db5269fbd689ff7516b0e65b8c175cb2443896fd1"
+      },
+      {
+        "path": "results/analyses/zno_ic_final_paper_v2/paper/fig01_pymol/README.txt",
+        "bytes": 1661,
+        "sha256": "9824090839c169b4b1ad033e29522db956dc3521038a81169421ff612b522b9b"
+      },
+      {
+        "path": "results/analyses/zno_ic_final_paper_v2/paper/fig01_pymol/bridge.cif",
+        "bytes": 2268,
+        "sha256": "c832b33a3c2f0d9905992369c7d1b1050c39c90dc17b1a94349b2c01517de350"
+      },
+      {
+        "path": "results/analyses/zno_ic_final_paper_v2/paper/fig01_pymol/bridge.pdb",
+        "bytes": 1617,
+        "sha256": "9179bc5e1490f958e608312a4a59bcf8bfb3eb4a5ce543f40c8d67edfed7f513"
+      },
+      {
+        "path": "results/analyses/zno_ic_final_paper_v2/paper/fig01_pymol/fig01_adsorption_structures.pml",
+        "bytes": 6001,
+        "sha256": "8a5658ddafbb266675840159ffd67e835ccf1c8c9f0cc065b385aa5d71f5b4df"
+      },
+      {
+        "path": "results/analyses/zno_ic_final_paper_v2/paper/fig01_pymol/fig01_bridge.png",
+        "bytes": 193654,
+        "sha256": "06d94602165a004b4ce3b4a2ebb8c1eb2746797826f4558a45de0eef861149ff"
+      },
+      {
+        "path": "results/analyses/zno_ic_final_paper_v2/paper/fig01_pymol/fig01_bridge_contact.png",
+        "bytes": 199992,
+        "sha256": "946101433b268673aef29e111fbdcb51e63a235094f628e5cf5f5421e20e56ee"
+      },
+      {
+        "path": "results/analyses/zno_ic_final_paper_v2/paper/fig01_pymol/fig01_top_metal.png",
+        "bytes": 163579,
+        "sha256": "b0e5b1ee1507141f514ff45a55a91feef958ce282d11eb19719fb32b238f7892"
+      },
+      {
+        "path": "results/analyses/zno_ic_final_paper_v2/paper/fig01_pymol/fig01_top_metal_contact.png",
+        "bytes": 169168,
+        "sha256": "99a7284ec6dd1e2c7a60c612b3b8303407104bc4e303c7969f8eca4b3448c6b4"
+      },
+      {
+        "path": "results/analyses/zno_ic_final_paper_v2/paper/fig01_pymol/fig01_top_oxygen.png",
+        "bytes": 169354,
+        "sha256": "a10fd9de0f8080ae3df7873cc65ee1aa69a47962f54d5f5ceb0e4abd173f5a21"
+      },
+      {
+        "path": "results/analyses/zno_ic_final_paper_v2/paper/fig01_pymol/fig01_top_oxygen_contact.png",
+        "bytes": 177353,
+        "sha256": "6ffa86ff606522c32257b0515d8aba95642e27f2d1b7d69329cd576d46b1662e"
+      },
+      {
+        "path": "results/analyses/zno_ic_final_paper_v2/paper/fig01_pymol/render_info.json",
+        "bytes": 906,
+        "sha256": "88683881abe77e3f63ec654f94f8bd2a8ad235987cbfaf953a0f64b52bd1ad46"
+      },
+      {
+        "path": "results/analyses/zno_ic_final_paper_v2/paper/fig01_pymol/top_metal.cif",
+        "bytes": 2237,
+        "sha256": "cc01a06a6637d834c448c4412e9ce8f8014fb0c5c72ea9fff90826efef566553"
+      },
+      {
+        "path": "results/analyses/zno_ic_final_paper_v2/paper/fig01_pymol/top_metal.pdb",
+        "bytes": 1617,
+        "sha256": "b88cc82337beb585b0da31523c92cf07b1cff2d1e87c4d6531344bf33d81d4ba"
+      },
+      {
+        "path": "results/analyses/zno_ic_final_paper_v2/paper/fig01_pymol/top_oxygen.cif",
+        "bytes": 2228,
+        "sha256": "4429b3a7dfa2d25052ed03b98e5cd83696d8cd455c87b6774e57e339b0a60834"
+      },
+      {
+        "path": "results/analyses/zno_ic_final_paper_v2/paper/fig01_pymol/top_oxygen.pdb",
+        "bytes": 1617,
+        "sha256": "f7aaadd9b94b843590844ab3b2693c724880da50369754165bdf05fc4c1d2595"
+      },
+      {
+        "path": "results/analyses/zno_ic_final_paper_v2/paper/fig03_dft_descriptors.pdf",
+        "bytes": 18884,
+        "sha256": "654aab660cd5acbb9f8be22739b5c4a76ab98021eee72c59c69a5b6e002f3d15"
+      },
+      {
+        "path": "results/analyses/zno_ic_final_paper_v2/paper/fig03_dft_descriptors.png",
+        "bytes": 278921,
+        "sha256": "5779b0dff7bafc3eae22a997907a897a1f395f9dca345b2f0a15368a6f4eabcf"
+      },
+      {
+        "path": "results/analyses/zno_ic_final_paper_v2/paper/fig03_dft_descriptors_data.csv",
+        "bytes": 1184,
+        "sha256": "e5ed0cc30a56969ed59f1c34171a993cd07511167eccc9ba3e94b97547d63d30"
+      },
+      {
+        "path": "results/analyses/zno_ic_final_paper_v2/paper/fig04_tddft_spectra.pdf",
+        "bytes": 24413,
+        "sha256": "b1dd3e5ba65cfcc682610a87c49b11f78ae7091501edfa18683244248ec83a4c"
+      },
+      {
+        "path": "results/analyses/zno_ic_final_paper_v2/paper/fig04_tddft_spectra.png",
+        "bytes": 287485,
+        "sha256": "003b1ae6e8533aeea0b2e22dfe6c6312b6ca5e34858fb1c66711864502a12ac6"
+      },
+      {
+        "path": "results/analyses/zno_ic_final_paper_v2/paper/fig04_tddft_spectra_data.csv",
+        "bytes": 4037408,
+        "sha256": "6855dbaaff08e42612c8b6186ccd81fc983c317097c67b2df709c6751539bd63"
+      },
+      {
+        "path": "results/analyses/zno_ic_final_paper_v2/paper/fig05_co2rr_pathway.pdf",
+        "bytes": 17608,
+        "sha256": "e482d3cd7a90f18608a16ee8994d174da07e85bc9b780fe1f634eea1457d61aa"
+      },
+      {
+        "path": "results/analyses/zno_ic_final_paper_v2/paper/fig05_co2rr_pathway.png",
+        "bytes": 230087,
+        "sha256": "952e662dce7013d6f12fbee1876c34c4609937f4d607053b2aaca6955487c5ed"
+      },
+      {
+        "path": "results/analyses/zno_ic_final_paper_v2/paper/fig05_co2rr_pathway_data.csv",
+        "bytes": 709,
+        "sha256": "c38a973940ffe7fe88d148b96f8fd5498ad98f99863b5a6aacaa86f2889498d2"
+      },
+      {
+        "path": "results/analyses/zno_ic_final_paper_v2/paper/fig06_md_distance.pdf",
+        "bytes": 21117,
+        "sha256": "78314accb645cda34efd19ace1703d6a446d5e605a5bc4a31897064503020783"
+      },
+      {
+        "path": "results/analyses/zno_ic_final_paper_v2/paper/fig06_md_distance.png",
+        "bytes": 250831,
+        "sha256": "9f1cf7d7a8945583b1f6e26ba904a749f3cbe2629de0bda232acf63d2f1c7837"
+      },
+      {
+        "path": "results/analyses/zno_ic_final_paper_v2/paper/fig06_md_distance_data.csv",
+        "bytes": 9993,
+        "sha256": "92a0cfdd9d8f1ae60b4696a83a5233af48220b7a3a6dff17fb9c5c89a05b66dc"
+      },
+      {
+        "path": "results/analyses/zno_ic_final_paper_v2/paper/fig07_neb_profiles.pdf",
+        "bytes": 16898,
+        "sha256": "b01be4c1342c9fca4668769906b1930e677c4e801e10c2c394e47b8dcdfa0802"
+      },
+      {
+        "path": "results/analyses/zno_ic_final_paper_v2/paper/fig07_neb_profiles.png",
+        "bytes": 247347,
+        "sha256": "47e7e6459aaa65ae901459fb3d6e83b09399165e5205222d557a9e599d568c9f"
+      },
+      {
+        "path": "results/analyses/zno_ic_final_paper_v2/paper/fig07_neb_profiles_data.csv",
+        "bytes": 889,
+        "sha256": "395c63ce9e10e660830627a6921e7cad43d7c9aaf615b32104a3def2763d3b52"
+      },
+      {
+        "path": "results/analyses/zno_ic_final_paper_v2/paper/figure_registry.csv",
+        "bytes": 15453,
+        "sha256": "caeb6569c0b28aaf1c7c2c67ecbabc1a2e3009bf80d1b24aeb0b42828f7d0d4d"
+      },
+      {
+        "path": "results/analyses/zno_ic_final_paper_v2/paper/table02_site_summary.csv",
+        "bytes": 1402,
+        "sha256": "142bc509696ddf43f47e93fae34bdc4d4ce6e49d571c255031468cdf642150be"
+      },
+      {
+        "path": "results/analyses/zno_ic_final_paper_v2/paper/table02_site_summary.md",
+        "bytes": 1766,
+        "sha256": "c063158ec5dd17b46248f045bfdcc54822f1c4ff1451a947c78d757781187b0d"
+      },
+      {
+        "path": "results/analyses/zno_ic_final_paper_v2/paper/table02_site_summary.tex",
+        "bytes": 2044,
+        "sha256": "3e6164332eb47daff600bae8da4e4aaafc68fbc8c18ab6543d993e3421f7b1a4"
+      }
+    ],
+    "missing": []
+  }
+}

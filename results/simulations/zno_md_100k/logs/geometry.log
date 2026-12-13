@@ -1,0 +1,6 @@
+
+[2026-11-07T05:27:06+00:00] /home/bpdtec/miniconda3/envs/gpaw-dft/bin/python -m scripts.simulations.dft.build_geometries --materials ZnO
+
+[START] Geometry total → ZnO
+[END] Geometry total → ZnO → 0.1597 s
+[geometry] generated structures for ZnO

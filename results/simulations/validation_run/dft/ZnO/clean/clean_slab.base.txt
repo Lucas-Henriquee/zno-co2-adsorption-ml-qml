@@ -1,0 +1,810 @@
+
+  ___ ___ ___ _ _ _  
+ |   |   |_  | | | | 
+ | | | | | . | | | | 
+ |__ |  _|___|_____|  25.7.0
+ |___|_|             
+
+User:   lucas@Dell-PopOS
+Date:   Fri Sep 11 15:24:49 2026
+Arch:   x86_64
+Pid:    17879
+CWD:    /home/lucas/Documents/GitHub_Repository/QML_ZnO/qml-co2-splitting-mo
+Python: 3.10.21
+gpaw:   /home/lucas/anaconda3/envs/qml-zno-simulation/lib/python3.10/site-packages/gpaw
+_gpaw:  /home/lucas/anaconda3/envs/qml-zno-simulation/lib/python3.10/site-packages/
+        _gpaw.cpython-310-x86_64-linux-gnu.so
+ase:    /home/lucas/anaconda3/envs/qml-zno-simulation/lib/python3.10/site-packages/ase (version 3.28.0)
+numpy:  /home/lucas/anaconda3/envs/qml-zno-simulation/lib/python3.10/site-packages/numpy (version 2.2.6)
+scipy:  /home/lucas/anaconda3/envs/qml-zno-simulation/lib/python3.10/site-packages/scipy (version 1.15.2)
+libxc:  7.0.0
+units:  Angstrom and eV
+cores: 1
+OpenMP: True
+OMP_NUM_THREADS: 1
+
+Input parameters:
+  kpts: [1 1 1]
+  maxiter: 180
+  mixer: {backend: pulay,
+          beta: 0.05,
+          method: separate,
+          nmaxold: 5,
+          weight: 50}
+  mode: {ecut: 300.0,
+         name: pw}
+  occupations: {fixmagmom: False,
+                name: fermi-dirac,
+                width: 0.05}
+  symmetry: off
+  xc: PBE
+
+System changes: positions, numbers, cell, pbc, initial_charges, initial_magmoms 
+
+Initialize ...
+
+species:
+  Zn:
+    name: Zinc
+    id: 9da902d12d12265ad8e0029a903fe3c0
+    Z: 30.0
+    valence: 12
+    core: 18
+    charge: 0.0
+    file: /home/lucas/gpaw-datasets/gpaw-setups-24.11.0/Zn.PBE.gz
+    compensation charges: {type: gauss,
+                           rc: 0.37,
+                           lmax: 2}
+    cutoffs: {filter: 2.14,
+              core: 2.28}
+    projectors:
+      #              energy  rcut
+      - 4s(2.00)    -5.977   1.286
+      - 4p(0.00)    -1.117   1.270
+      - 3d(10.00)   -10.142   1.180
+      -  s          21.234   1.286
+      -  p          26.095   1.270
+      -  d          17.070   1.180
+  
+    # Using partial waves for Zn as LCAO basis
+
+  O:
+    name: Oxygen
+    id: 32ecd46bf208036f09c70b0ec9a88b78
+    Z: 8.0
+    valence: 6
+    core: 2
+    charge: 0.0
+    file: /home/lucas/gpaw-datasets/gpaw-setups-24.11.0/O.PBE.gz
+    compensation charges: {type: gauss,
+                           rc: 0.21,
+                           lmax: 2}
+    cutoffs: {filter: 1.17,
+              core: 0.83}
+    projectors:
+      #              energy  rcut
+      - 2s(2.00)   -23.961   0.688
+      - 2p(4.00)    -9.029   0.598
+      -  s           3.251   0.688
+      -  p          18.182   0.598
+      -  d           0.000   0.619
+  
+    # Using partial waves for O as LCAO basis
+
+Reference energy: -203608.715816  # eV
+
+Spin-paired calculation
+
+Convergence criteria:
+ Maximum [total energy] change in last 3 cyles: 0.0005 eV / valence electron
+ Maximum integral of absolute [dens]ity change: 0.0001 electrons / valence electron
+ Maximum integral of absolute [eigenst]ate change: 4e-08 eV^2 / valence electron
+ Maximum number of scf [iter]ations: 180
+ (Square brackets indicate name in SCF output, whereas a 'c' in
+ the SCF output indicates the quantity has converged.)
+
+Symmetries present (total): 1
+
+  ( 1  0  0)
+  ( 0  1  0)
+  ( 0  0  1)
+
+1 k-point (Gamma)
+1 k-point in the irreducible part of the Brillouin zone
+       k-points in crystal coordinates                weights
+   0:     0.00000000    0.00000000    0.00000000          1/1
+
+Wave functions: Plane wave expansion
+  Cutoff energy: 300.000 eV
+  Number of coefficients: 4595 (reduced to 2298)
+  Pulay-stress correction: 0.000000 eV/Ang^3 (de/decut=0.000000)
+  Using FFTW library
+  ScaLapack parameters: grid=1x1, blocksize=None
+  Wavefunction extrapolation:
+    Improved wavefunction reuse through dual PAW basis 
+
+Occupation numbers: Fermi-Dirac:
+  width: 0.0500  # eV
+ 
+
+Eigensolver
+   Davidson(niter=2) 
+
+Densities:
+  Coarse grid: 14*21*96 grid
+  Fine grid: 28*42*192 grid
+  Total Charge: 0.000000 
+
+Density mixing:
+  Method: separate
+  Backend: pulay
+  Linear mixing parameter: 0.05
+  old densities: 5
+  Damping of long wavelength oscillations: 50 
+
+Hamiltonian:
+  XC and Coulomb potentials evaluated on a 28*42*192 grid
+  Using the PBE Exchange-Correlation functional
+  External potential:
+    NoExternalPotential
+ 
+
+XC parameters: PBE with 2 nearest neighbor stencil
+
+Memory estimate:
+  Process memory now: 142.50 MiB
+  Calculator: 22.29 MiB
+    Density: 13.79 MiB
+      Arrays: 5.60 MiB
+      Localized functions: 6.04 MiB
+      Mixer: 2.15 MiB
+    Hamiltonian: 3.81 MiB
+      Arrays: 3.66 MiB
+      XC: 0.00 MiB
+      Poisson: 0.00 MiB
+      vbar: 0.15 MiB
+    Wavefunctions: 4.69 MiB
+      Arrays psit_nG: 1.68 MiB
+      Eigensolver: 2.04 MiB
+      Projections: 0.05 MiB
+      Projectors: 0.35 MiB
+      PW-descriptor: 0.58 MiB
+
+Total number of cores used: 1
+
+Number of atoms: 8
+Number of atomic orbitals: 52
+Number of bands in calculation: 48
+Number of valence electrons: 72
+Bands to converge: occupied
+
+... initialized
+
+Initializing position-dependent things.
+
+Density initialized from atomic densities
+Creating initial wave functions:
+  48 bands from LCAO basis set
+
+    .-------.  
+   /|       |  
+  / |       |  
+ *  |       |  
+ |  |       |  
+ |  |       |  
+ |  |       |  
+ |  |       |  
+ |  |       |  
+ |  |       |  
+ |  |       |  
+ |  |       |  
+ |  |       |  
+ |  |   O   |  
+ |  | OZn   |  
+ |  |Zn     |  
+ |  |       O  
+ |Zn|       |  
+ |O |       |  
+ Zn |       |  
+ |  |       |  
+ |  |       |  
+ |  |       |  
+ |  |       |  
+ |  |       |  
+ |  |       |  
+ |  |       |  
+ |  |       |  
+ |  .-------.  
+ | /       /   
+ |/       /    
+ *-------*     
+
+Atomic positions and initial magnetic moments
+
+Positions:
+   0 Zn     0.000000    0.000000   10.000000    ( 0.0000,  0.0000,  0.0000)
+   1 Zn     0.000000    2.603000   10.000000    ( 0.0000,  0.0000,  0.0000)
+   2 O      0.000000    1.991295   10.000000    ( 0.0000,  0.0000,  0.0000)
+   3 O     -0.000000    4.594295   10.000000    ( 0.0000,  0.0000,  0.0000)
+   4 Zn     1.624500    0.000000   12.813717    ( 0.0000,  0.0000,  0.0000)
+   5 Zn     1.624500    2.603000   12.813717    ( 0.0000,  0.0000,  0.0000)
+   6 O      1.624500    1.991295   12.813717    ( 0.0000,  0.0000,  0.0000)
+   7 O      1.624500    4.594295   12.813717    ( 0.0000,  0.0000,  0.0000)
+
+Unit cell:
+           periodic     x           y           z      points  spacing
+  1. axis:    yes    3.249000    0.000000    0.000000    14     0.2321
+  2. axis:    yes    0.000000    5.206000    0.000000    21     0.2479
+  3. axis:    no     0.000000    0.000000   22.813717    96     0.2376
+
+  Lengths:   3.249000   5.206000  22.813717
+  Angles:   90.000000  90.000000  90.000000
+
+Effective grid spacing dv^(1/3) = 0.2391
+
+     iter     time        total  log10-change:
+                         energy   eigst   dens
+iter:   1 15:24:50   678.648468
+iter:   2 15:24:51   679.331417   +0.83  -0.83
+iter:   3 15:24:51   606.066716   +0.65  -0.81
+iter:   4 15:24:51   722.276263   +0.11  -0.59
+iter:   5 15:24:51   729.841076   -0.13  -1.07
+iter:   6 15:24:51   733.560680   -0.71  -1.17
+iter:   7 15:24:52   734.048324   -0.39  -1.41
+iter:   8 15:24:52   733.929129   -1.34  -1.67
+iter:   9 15:24:52   733.963520   -1.90  -1.67
+iter:  10 15:24:52   733.993858   -2.87  -1.64
+iter:  11 15:24:53   734.095000   -1.81  -1.64
+iter:  12 15:24:53   734.130730   -2.47  -1.74
+iter:  13 15:24:53   734.179752   -2.85  -1.75
+iter:  14 15:24:53   734.400610   -1.61  -1.78
+iter:  15 15:24:53   734.431542   -1.75  -2.11
+iter:  16 15:24:53   734.437209   -2.12  -2.20
+iter:  17 15:24:54   734.446754c  -3.35  -2.25
+iter:  18 15:24:54   734.456996c  -3.01  -2.31
+iter:  19 15:24:54   734.457429c  -3.04  -2.49
+iter:  20 15:24:54   734.456158c  -3.53  -2.58
+iter:  21 15:24:54   734.456107c  -4.01  -2.60
+iter:  22 15:24:55   734.452913c  -3.37  -2.62
+iter:  23 15:24:55   734.458214c  -3.88  -2.68
+iter:  24 15:24:55   734.451982c  -3.70  -2.68
+iter:  25 15:24:55   734.459768c  -3.08  -2.63
+iter:  26 15:24:55   734.460706c  -3.54  -2.81
+iter:  27 15:24:56   734.460441c  -4.29  -2.83
+iter:  28 15:24:56   734.460320c  -4.70  -2.88
+iter:  29 15:24:56   734.459767c  -3.93  -2.94
+iter:  30 15:24:56   734.459486c  -4.95  -2.97
+iter:  31 15:24:56   734.460381c  -4.11  -3.00
+iter:  32 15:24:56   734.460130c  -5.13  -3.15
+iter:  33 15:24:57   734.460123c  -5.99  -3.19
+iter:  34 15:24:57   734.460435c  -4.16  -3.20
+iter:  35 15:24:57   734.460452c  -5.23  -3.53
+iter:  36 15:24:57   734.460414c  -5.46  -3.61
+iter:  37 15:24:57   734.460519c  -4.88  -3.49
+iter:  38 15:24:58   734.460523c  -5.77  -3.61
+iter:  39 15:24:58   734.460461c  -5.41  -3.63
+iter:  40 15:24:58   734.460516c  -4.86  -3.55
+iter:  41 15:24:58   734.460526c  -6.00  -3.64
+iter:  42 15:24:58   734.460507c  -5.23  -3.63
+iter:  43 15:24:58   734.460525c  -6.20  -3.66
+iter:  44 15:24:59   734.460533c  -6.24  -3.69
+iter:  45 15:24:59   734.460513c  -5.61  -3.75
+iter:  46 15:24:59   734.460536c  -5.59  -3.79
+iter:  47 15:24:59   734.460535c  -6.76  -3.98
+iter:  48 15:24:59   734.460530c  -6.57  -4.00
+iter:  49 15:25:00   734.460535c  -6.57  -3.99
+iter:  50 15:25:00   734.460536c  -6.74  -4.12c
+iter:  51 15:25:00   734.460541c  -7.29  -4.10c
+iter:  52 15:25:00   734.460541c  -7.62c -4.17c
+
+Converged after 52 iterations.
+
+Dipole moment: (-0.000000, 4.087804, -0.000000) |e|*Ang
+
+Energy contributions relative to reference atoms: (reference = -203608.715816)
+
+Kinetic:       +2004.415942
+Potential:     -1178.426733
+External:        +0.000000
+XC:            -197.501935
+Entropy (-ST):   -0.000000
+Local:         +105.973268
+SIC:             +0.000000
+--------------------------
+Free energy:   +734.460541
+Extrapolated:  +734.460541
+
+ Band  Eigenvalues  Occupancy
+    0    -34.16219    2.00000
+    1    -34.15872    2.00000
+    2    -32.56940    2.00000
+    3    -32.53010    2.00000
+    4    -31.94761    2.00000
+    5    -31.82751    2.00000
+    6    -31.75343    2.00000
+    7    -31.73567    2.00000
+    8    -31.70231    2.00000
+    9    -31.65840    2.00000
+   10    -31.43604    2.00000
+   11    -31.39917    2.00000
+   12    -21.59451    2.00000
+   13    -21.43196    2.00000
+   14    -19.45660    2.00000
+   15    -19.38122    2.00000
+   16    -17.97236    2.00000
+   17    -17.95703    2.00000
+   18    -17.91967    2.00000
+   19    -17.91742    2.00000
+   20    -17.90930    2.00000
+   21    -17.87225    2.00000
+   22    -17.85229    2.00000
+   23    -17.80885    2.00000
+   24     -9.14830    2.00000
+   25     -7.34555    2.00000
+   26     -7.28295    2.00000
+   27     -6.29599    2.00000
+   28     -5.77536    2.00000
+   29     -5.68352    2.00000
+   30     -5.41023    2.00000
+   31     -4.42924    2.00000
+   32     -4.16125    2.00000
+   33     -3.39413    2.00000
+   34     -3.18103    2.00000
+   35     -3.17039    2.00000
+   36      0.37484    0.00000
+   37      1.68800    0.00000
+   38      1.81006    0.00000
+   39      2.40473    0.00000
+   40      2.51201    0.00000
+   41      3.05833    0.00000
+   42      3.11213    0.00000
+   43      3.69125    0.00000
+   44      4.93878    0.00000
+   45      5.28687    0.00000
+   46      6.34812    0.00000
+   47      6.81473    0.00000
+
+Fermi level: -1.71635
+
+Gap: 3.545 eV
+Transition (v -> c):
+  (s=0, k=0, n=35, [0.00, 0.00, 0.00]) -> (s=0, k=0, n=36, [0.00, 0.00, 0.00])
+No difference between direct/indirect transitions
+
+Forces in eV/Ang:
+  0 Zn    0.00000  467.76534   -1.08190
+  1 Zn    0.00000  467.90822   -1.08386
+  2 O    -0.00000 -468.23276   -0.83996
+  3 O    -0.00000 -467.53465   -0.83747
+  4 Zn    0.00000  467.76534    1.08190
+  5 Zn   -0.00000  467.90822    1.08386
+  6 O     0.00000 -468.23276    0.83996
+  7 O    -0.00000 -467.53465    0.83747
+
+System changes: positions 
+
+Initializing position-dependent things.
+
+Density initialized from wave functions
+    .-------.  
+   /|       |  
+  / |       |  
+ *  |       |  
+ |  |       |  
+ |  |       |  
+ |  |       |  
+ |  |       |  
+ |  |       |  
+ |  |       |  
+ |  |       |  
+ |  |       |  
+ |  |       |  
+ |  |   O   |  
+ |  | OZn   |  
+ |  |Zn     |  
+ |  |       O  
+ |Zn|       |  
+ |O |       |  
+ Zn |       |  
+ |  |       |  
+ |  |       |  
+ |  |       |  
+ |  |       |  
+ |  |       |  
+ |  |       |  
+ |  |       |  
+ |  |       |  
+ |  .-------.  
+ | /       /   
+ |/       /    
+ *-------*     
+
+Atomic positions and initial magnetic moments
+
+Positions:
+   0 Zn     0.000000    0.000000   10.000000    ( 0.0000,  0.0000,  0.0000)
+   1 Zn     0.000000    2.603000   10.000000    ( 0.0000,  0.0000,  0.0000)
+   2 O      0.000000    1.991295   10.000000    ( 0.0000,  0.0000,  0.0000)
+   3 O     -0.000000    4.594295   10.000000    ( 0.0000,  0.0000,  0.0000)
+   4 Zn     1.624500    0.199800   12.814179    ( 0.0000,  0.0000,  0.0000)
+   5 Zn     1.624500    2.802861   12.814179    ( 0.0000,  0.0000,  0.0000)
+   6 O      1.624500    1.791295   12.814075    ( 0.0000,  0.0000,  0.0000)
+   7 O      1.624500    4.394594   12.814074    ( 0.0000,  0.0000,  0.0000)
+
+Unit cell:
+           periodic     x           y           z      points  spacing
+  1. axis:    yes    3.249000    0.000000    0.000000    14     0.2321
+  2. axis:    yes    0.000000    5.206000    0.000000    21     0.2479
+  3. axis:    no     0.000000    0.000000   22.813717    96     0.2376
+
+  Lengths:   3.249000   5.206000  22.813717
+  Angles:   90.000000  90.000000  90.000000
+
+Effective grid spacing dv^(1/3) = 0.2391
+
+     iter     time        total  log10-change:
+                         energy   eigst   dens
+iter:   1 15:25:00   195.387570   +1.89
+iter:   2 15:25:01   392.387599   +1.09  -0.37
+iter:   3 15:25:01   417.774464   +0.82  -0.73
+iter:   4 15:25:01   421.371463   +0.71  -0.89
+iter:   5 15:25:01   434.277057   -0.07  -0.95
+iter:   6 15:25:01   436.710221   -0.51  -1.07
+iter:   7 15:25:02   437.151672   -1.50  -1.36
+iter:   8 15:25:02   437.747213   -1.29  -1.42
+iter:   9 15:25:02   438.676500   -0.94  -1.58
+iter:  10 15:25:02   438.976680   -2.29  -1.78
+iter:  11 15:25:02   439.154882   -1.67  -1.99
+iter:  12 15:25:03   439.175004   -2.47  -2.24
+iter:  13 15:25:03   439.178364c  -3.16  -2.34
+iter:  14 15:25:03   439.176980c  -2.57  -2.42
+iter:  15 15:25:03   439.168145c  -3.09  -2.62
+iter:  16 15:25:04   439.178823c  -3.31  -2.63
+iter:  17 15:25:04   439.180757c  -3.23  -2.84
+iter:  18 15:25:04   439.180073c  -3.94  -3.12
+iter:  19 15:25:04   439.180078c  -4.86  -3.11
+iter:  20 15:25:04   439.179901c  -5.62  -3.12
+iter:  21 15:25:04   439.180601c  -4.13  -3.08
+iter:  22 15:25:05   439.180618c  -4.88  -3.39
+iter:  23 15:25:05   439.180521c  -4.38  -3.37
+iter:  24 15:25:05   439.180625c  -4.91  -3.32
+iter:  25 15:25:05   439.180626c  -5.60  -3.41
+iter:  26 15:25:05   439.180408c  -4.54  -3.44
+iter:  27 15:25:06   439.180621c  -5.04  -3.47
+iter:  28 15:25:06   439.180634c  -5.81  -3.76
+iter:  29 15:25:06   439.180636c  -6.58  -3.81
+iter:  30 15:25:06   439.180643c  -6.18  -3.85
+iter:  31 15:25:06   439.180654c  -6.43  -4.05c
+iter:  32 15:25:06   439.180658c  -5.74  -4.10c
+iter:  33 15:25:07   439.180659c  -6.44  -4.45c
+iter:  34 15:25:07   439.180658c  -6.69  -4.48c
+iter:  35 15:25:07   439.180659c  -7.64c -4.70c
+
+Converged after 35 iterations.
+
+Dipole moment: (0.000000, -1.177194, 0.002113) |e|*Ang
+
+Energy contributions relative to reference atoms: (reference = -203608.715816)
+
+Kinetic:       +1427.100570
+Potential:     -886.206402
+External:        +0.000000
+XC:            -155.083522
+Entropy (-ST):   -0.000000
+Local:          +53.370012
+SIC:             +0.000000
+--------------------------
+Free energy:   +439.180659
+Extrapolated:  +439.180659
+
+ Band  Eigenvalues  Occupancy
+    0    -34.33786    2.00000
+    1    -32.73204    2.00000
+    2    -32.06773    2.00000
+    3    -31.91780    2.00000
+    4    -31.86144    2.00000
+    5    -31.59181    2.00000
+    6    -26.62354    2.00000
+    7    -23.67355    2.00000
+    8    -21.67918    2.00000
+    9    -19.58457    2.00000
+   10    -18.13163    2.00000
+   11    -18.08168    2.00000
+   12    -18.05077    2.00000
+   13    -18.00718    2.00000
+   14    -16.51314    2.00000
+   15    -16.36747    2.00000
+   16    -15.97742    2.00000
+   17    -15.02143    2.00000
+   18    -14.84787    2.00000
+   19    -11.26305    2.00000
+   20    -10.32253    2.00000
+   21    -10.22560    2.00000
+   22    -10.16985    2.00000
+   23    -10.08689    2.00000
+   24     -8.07635    2.00000
+   25     -7.41804    2.00000
+   26     -6.46100    2.00000
+   27     -5.76416    2.00000
+   28     -5.75979    2.00000
+   29     -5.08945    2.00000
+   30     -4.68751    2.00000
+   31     -4.32258    2.00000
+   32     -4.21824    2.00000
+   33     -3.44021    2.00000
+   34     -1.39617    2.00000
+   35     -0.88903    2.00000
+   36      1.18808    0.00000
+   37      1.30141    0.00000
+   38      1.56725    0.00000
+   39      2.22644    0.00000
+   40      2.54827    0.00000
+   41      2.86488    0.00000
+   42      3.34230    0.00000
+   43      3.59823    0.00000
+   44      4.93216    0.00000
+   45      5.26902    0.00000
+   46      5.41920    0.00000
+   47      6.30643    0.00000
+
+Fermi level: 0.14668
+
+Gap: 2.077 eV
+Transition (v -> c):
+  (s=0, k=0, n=35, [0.00, 0.00, 0.00]) -> (s=0, k=0, n=36, [0.00, 0.00, 0.00])
+No difference between direct/indirect transitions
+
+Forces in eV/Ang:
+  0 Zn   -0.00000  466.98191   -0.61740
+  1 Zn    0.00000  467.13984   -0.61807
+  2 O    -0.00000 -467.38999   -0.37046
+  3 O     0.00000 -466.67012   -0.37196
+  4 Zn    0.00000  186.06466    1.10952
+  5 Zn   -0.00000  185.63194    1.10911
+  6 O     0.00000 -185.97426   -0.15750
+  7 O    -0.00000 -185.85783   -0.15816
+
+System changes: positions 
+
+Initializing position-dependent things.
+
+Density initialized from wave functions
+    .-------.  
+   /|       |  
+  / |       |  
+ *  |       |  
+ |  |       |  
+ |  |       |  
+ |  |       |  
+ |  |       |  
+ |  |       |  
+ |  |       |  
+ |  |       |  
+ |  |       |  
+ |  |       |  
+ |  |  O    |  
+ |  | OZn   |  
+ |  |Zn     |  
+ |  |       O  
+ |Zn|       |  
+ |O |       |  
+ Zn |       |  
+ |  |       |  
+ |  |       |  
+ |  |       |  
+ |  |       |  
+ |  |       |  
+ |  |       |  
+ |  |       |  
+ |  |       |  
+ |  .-------.  
+ | /       /   
+ |/       /    
+ *-------*     
+
+Atomic positions and initial magnetic moments
+
+Positions:
+   0 Zn     0.000000    0.000000   10.000000    ( 0.0000,  0.0000,  0.0000)
+   1 Zn     0.000000    2.603000   10.000000    ( 0.0000,  0.0000,  0.0000)
+   2 O      0.000000    1.991295   10.000000    ( 0.0000,  0.0000,  0.0000)
+   3 O     -0.000000    4.594295   10.000000    ( 0.0000,  0.0000,  0.0000)
+   4 Zn     1.624500    0.336755   12.830594    ( 0.0000,  0.0000,  0.0000)
+   5 Zn     1.624500    2.928254   12.830567    ( 0.0000,  0.0000,  0.0000)
+   6 O      1.624500    1.660754   12.802668    ( 0.0000,  0.0000,  0.0000)
+   7 O      1.624500    4.260434   12.802675    ( 0.0000,  0.0000,  0.0000)
+
+Unit cell:
+           periodic     x           y           z      points  spacing
+  1. axis:    yes    3.249000    0.000000    0.000000    14     0.2321
+  2. axis:    yes    0.000000    5.206000    0.000000    21     0.2479
+  3. axis:    no     0.000000    0.000000   22.813717    96     0.2376
+
+  Lengths:   3.249000   5.206000  22.813717
+  Angles:   90.000000  90.000000  90.000000
+
+Effective grid spacing dv^(1/3) = 0.2391
+
+     iter     time        total  log10-change:
+                         energy   eigst   dens
+iter:   1 15:25:07   392.004303   +0.55
+iter:   2 15:25:07   391.824786   -0.21  -1.56
+iter:   3 15:25:08   391.959967   -1.05  -1.57
+iter:   4 15:25:08   392.914071   -1.79  -1.58
+iter:   5 15:25:08   394.206238   -1.36  -1.69
+iter:   6 15:25:08   394.264940   -2.34  -2.06
+iter:   7 15:25:08   394.438719   -1.98  -2.16
+iter:   8 15:25:09   394.444600   -2.59  -2.52
+iter:   9 15:25:09   394.442696c  -3.15  -2.55
+iter:  10 15:25:09   394.446164c  -3.47  -2.74
+iter:  11 15:25:09   394.445614c  -3.49  -2.89
+iter:  12 15:25:09   394.445431c  -4.18  -3.26
+iter:  13 15:25:10   394.445350c  -4.72  -3.31
+iter:  14 15:25:10   394.445420c  -4.97  -3.45
+iter:  15 15:25:10   394.445433c  -5.33  -3.60
+iter:  16 15:25:10   394.445443c  -5.33  -3.64
+iter:  17 15:25:10   394.445437c  -5.51  -3.73
+iter:  18 15:25:10   394.445421c  -5.52  -3.81
+iter:  19 15:25:11   394.445436c  -6.36  -3.85
+iter:  20 15:25:11   394.445454c  -6.35  -3.90
+iter:  21 15:25:11   394.445459c  -6.38  -3.94
+iter:  22 15:25:11   394.445456c  -5.98  -3.98
+iter:  23 15:25:11   394.445458c  -6.53  -4.15c
+iter:  24 15:25:12   394.445463c  -6.09  -4.20c
+iter:  25 15:25:12   394.445463c  -7.12  -4.43c
+iter:  26 15:25:12   394.445465c  -6.62  -4.48c
+iter:  27 15:25:12   394.445465c  -7.48c -4.57c
+
+Converged after 27 iterations.
+
+Dipole moment: (-0.000000, -2.659155, 0.062478) |e|*Ang
+
+Energy contributions relative to reference atoms: (reference = -203608.715816)
+
+Kinetic:       +1214.295364
+Potential:     -731.544039
+External:        +0.000000
+XC:            -140.825444
+Entropy (-ST):   -0.000000
+Local:          +52.519583
+SIC:             +0.000000
+--------------------------
+Free energy:   +394.445465
+Extrapolated:  +394.445465
+
+ Band  Eigenvalues  Occupancy
+    0    -34.14197    2.00000
+    1    -32.53749    2.00000
+    2    -31.87447    2.00000
+    3    -31.71938    2.00000
+    4    -31.66879    2.00000
+    5    -31.39366    2.00000
+    6    -26.28862    2.00000
+    7    -22.73703    2.00000
+    8    -21.48244    2.00000
+    9    -19.38744    2.00000
+   10    -17.93002    2.00000
+   11    -17.87993    2.00000
+   12    -17.84919    2.00000
+   13    -17.80530    2.00000
+   14    -16.57280    2.00000
+   15    -13.39546    2.00000
+   16    -13.22433    2.00000
+   17    -10.25702    2.00000
+   18    -10.19875    2.00000
+   19     -9.51157    2.00000
+   20     -9.32172    2.00000
+   21     -9.19473    2.00000
+   22     -9.13904    2.00000
+   23     -9.04291    2.00000
+   24     -8.03722    2.00000
+   25     -7.31491    2.00000
+   26     -6.62498    2.00000
+   27     -6.59223    2.00000
+   28     -6.27776    2.00000
+   29     -5.97540    2.00000
+   30     -5.50573    2.00000
+   31     -4.44478    2.00000
+   32     -3.99937    2.00000
+   33     -3.24054    2.00000
+   34     -1.26218    2.00000
+   35     -0.75887    2.00000
+   36      1.05083    0.00000
+   37      1.66639    0.00000
+   38      1.66888    0.00000
+   39      2.14949    0.00000
+   40      2.56227    0.00000
+   41      2.88290    0.00000
+   42      3.41001    0.00000
+   43      3.55927    0.00000
+   44      4.89624    0.00000
+   45      5.33747    0.00000
+   46      5.42329    0.00000
+   47      6.04012    0.00000
+
+Fermi level: 0.14585
+
+Gap: 1.810 eV
+Transition (v -> c):
+  (s=0, k=0, n=35, [0.00, 0.00, 0.00]) -> (s=0, k=0, n=36, [0.00, 0.00, 0.00])
+No difference between direct/indirect transitions
+
+Forces in eV/Ang:
+  0 Zn   -0.00000  466.36558   -0.39120
+  1 Zn    0.00000  466.48776   -0.39145
+  2 O     0.00000 -466.74601   -0.25719
+  3 O    -0.00000 -466.05430   -0.25280
+  4 Zn    0.00000    9.26943    2.51613
+  5 Zn    0.00000   14.65515    2.58094
+  6 O     0.00000  -12.86475   -1.95434
+  7 O     0.00000  -11.19253   -1.83049
+
+Timing:                                      incl.     excl.
+-------------------------------------------------------------------
+Density initialized from wave functions:     0.029     0.029   0.1% |
+ Symmetrize density:                         0.000     0.000   0.0% |
+Forces:                                      0.168     0.168   0.3% |
+Hamiltonian:                                 0.372     0.001   0.0% |
+ Atomic:                                     0.267     0.001   0.0% |
+  XC Correction:                             0.265     0.265   0.5% |
+ Calculate atomic Hamiltonians:              0.023     0.023   0.0% |
+ Communicate:                                0.000     0.000   0.0% |
+ Initialize Hamiltonian:                     0.000     0.000   0.0% |
+ Poisson:                                    0.002     0.002   0.0% |
+ XC 3D grid:                                 0.079     0.079   0.2% |
+LCAO initialization:                         0.328     0.034   0.1% |
+ LCAO eigensolver:                           0.111     0.000   0.0% |
+  Calculate projections:                     0.000     0.000   0.0% |
+  DenseAtomicCorrection:                     0.000     0.000   0.0% |
+  Distribute overlap matrix:                 0.000     0.000   0.0% |
+  Orbital Layouts:                           0.001     0.001   0.0% |
+  Potential matrix:                          0.110     0.110   0.2% |
+ LCAO to grid:                               0.132     0.132   0.3% |
+ Set positions (LCAO WFS):                   0.050     0.011   0.0% |
+  Basic WFS set positions:                   0.000     0.000   0.0% |
+  Basis functions set positions:             0.000     0.000   0.0% |
+  P tci:                                     0.017     0.017   0.0% |
+  ST tci:                                    0.017     0.017   0.0% |
+  mktci:                                     0.005     0.005   0.0% |
+PWDescriptor:                                0.262     0.262   0.5% |
+Redistribute:                                0.000     0.000   0.0% |
+SCF-cycle:                                  21.459     0.033   0.1% |
+ Davidson:                                   6.614     1.167   2.3% ||
+  Apply H:                                   1.031     1.000   2.0% ||
+   HMM T:                                    0.032     0.032   0.1% |
+  Subspace diag:                             1.357     0.006   0.0% |
+   calc_h_matrix:                            1.181     0.101   0.2% |
+    Apply H:                                 1.080     1.038   2.0% ||
+     HMM T:                                  0.041     0.041   0.1% |
+   diagonalize:                              0.037     0.037   0.1% |
+   rotate_psi:                               0.133     0.133   0.3% |
+  calc. matrices:                            2.641     0.573   1.1% |
+   Apply H:                                  2.068     2.001   3.9% |-|
+    HMM T:                                   0.067     0.067   0.1% |
+  diagonalize:                               0.181     0.181   0.4% |
+  rotate_psi:                                0.237     0.237   0.5% |
+ Density:                                    1.754     0.001   0.0% |
+  Atomic density matrices:                   0.038     0.038   0.1% |
+  Mix:                                       1.199     1.199   2.4% ||
+  Multipole moments:                         0.009     0.009   0.0% |
+  Pseudo density:                            0.506     0.505   1.0% |
+   Symmetrize density:                       0.001     0.001   0.0% |
+ Hamiltonian:                               13.048     0.044   0.1% |
+  Atomic:                                    9.401     0.053   0.1% |
+   XC Correction:                            9.348     9.348  18.4% |------|
+  Calculate atomic Hamiltonians:             0.847     0.847   1.7% ||
+  Communicate:                               0.001     0.001   0.0% |
+  Poisson:                                   0.052     0.052   0.1% |
+  XC 3D grid:                                2.703     2.703   5.3% |-|
+ Orthonormalize:                             0.010     0.000   0.0% |
+  calc_s_matrix:                             0.002     0.002   0.0% |
+  inverse-cholesky:                          0.000     0.000   0.0% |
+  projections:                               0.006     0.006   0.0% |
+  rotate_psi_s:                              0.002     0.002   0.0% |
+Set symmetry:                                0.000     0.000   0.0% |
+Other:                                      28.167    28.167  55.5% |---------------------|
+-------------------------------------------------------------------
+Total:                                                50.785 100.0%
+
+Memory usage: 281.86 MiB
+Date: Fri Sep 11 15:25:40 2026

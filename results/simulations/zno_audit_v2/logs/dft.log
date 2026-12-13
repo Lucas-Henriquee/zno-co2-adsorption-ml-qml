@@ -1,0 +1,27 @@
+
+[2026-10-26T21:41:35+00:00] mpiexec --mca btl self,vader -n 6 gpaw python -m scripts.simulations.dft.run_dft --materials ZnO --sites top_metal top_oxygen bridge tridentate --fmax 0.05 --steps 180 --ecut 500.0 --kpts 2 3 1 --co2-box-vacuum 8.0 --relax-extra-blocks 1
+
+[START] DFT clean slab → ZnO
+[END] DFT clean slab → ZnO → 875.3289 s
+[dft] ZnO clean slab energy = -66.365937 eV (profile=base)
+
+[START] CO2 reference → base
+[END] CO2 reference → base → 25.7147 s
+[dft] CO2 gas reference energy (base) = -22.739864 eV
+
+[START] DFT adsorption → ZnO | top_metal
+[END] DFT adsorption → ZnO | top_metal → 1808.8578 s
+[dft] ZnO top_metal adsorption energy = 0.041063 eV (profile=base, final_state=physisorbed)
+
+[START] DFT adsorption → ZnO | top_oxygen
+[END] DFT adsorption → ZnO | top_oxygen → 1899.1314 s
+[dft] ZnO top_oxygen adsorption energy = -0.011158 eV (profile=base, final_state=physisorbed)
+
+[START] DFT adsorption → ZnO | bridge
+[END] DFT adsorption → ZnO | bridge → 2016.9957 s
+[dft] ZnO bridge adsorption energy = -0.024738 eV (profile=base, final_state=physisorbed)
+
+[START] DFT adsorption → ZnO | tridentate
+[END] DFT adsorption → ZnO | tridentate → 1904.8926 s
+[dft] ZnO tridentate adsorption energy = -0.636525 eV (profile=base, final_state=chemisorbed)
+[dft] wrote summary: /home/bpdtec/Documents/QML_ZnO/results/simulations/zno_audit_v2/dft_summary.csv

@@ -1,0 +1,29 @@
+{
+  "energy_basis": "free_energy_CHE",
+  "fmax_ev_per_ang": 0.05,
+  "max_steps": 260,
+  "ecut_ev": 500.0,
+  "kpts": [
+    2,
+    3,
+    1
+  ],
+  "molecule_box_vacuum_ang": 8.0,
+  "vibrations": true,
+  "vibration_displacement_angstrom": 0.01,
+  "temperature_kelvin": 298.15,
+  "electrode_potential_v_rhe": 0.0,
+  "partial_pressures_bar": {
+    "CO2": 1.0,
+    "CO": 1.0,
+    "H2": 1.0,
+    "H2O": 0.035
+  },
+  "gas_corrections_ev": {
+    "CO2": 0.0,
+    "CO": 0.0
+  },
+  "o_star_reference": false,
+  "pathway": "* + CO2(g) -> COOH* -> CO* + H2O(g) -> * + CO(g) + H2O(g)",
+  "limiting_potential": "U_L = -max(dG(CO2->COOH*), dG(COOH*->CO*+H2O)) / e at U = 0, V vs RHE"
+}

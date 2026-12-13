@@ -1,0 +1,119 @@
+{
+  "material": "ZnO",
+  "initial_site": "top_metal",
+  "final_site": "bridge",
+  "path": "top_metal_to_bridge",
+  "internal_images": 3,
+  "total_images": 5,
+  "fmax": 0.08,
+  "fmax_ci": 0.05,
+  "dft_fmax": 0.05,
+  "endpoint_energy_tol_ev": 0.02,
+  "endpoint_force_tol": 0.07500000000000001,
+  "max_steps": 300,
+  "ecut": 500.0,
+  "kpts": [
+    2,
+    3,
+    1
+  ],
+  "interpolation": "idpp",
+  "climb": true,
+  "climb_start_fraction": 0.3,
+  "optimizer": "FIRE",
+  "parallel_images": true,
+  "mpi_size": 6,
+  "config_path": "/home/bpdtec/Documents/QML_ZnO/results/simulations/zno_ic_final/config.yaml",
+  "status": "converged",
+  "message": "",
+  "dft_profile_initial": "base",
+  "dft_profile_final": "base",
+  "dft_profile": "base",
+  "endpoint_files": {
+    "initial": {
+      "path": "/home/bpdtec/Documents/QML_ZnO/results/simulations/zno_ic_final/dft/ZnO/top_metal/ZnO_top_metal_optimized.xyz",
+      "sha256": "3481b316bb5bfff3c85b5a8f50055108436d2953f83ce583e97ec67ed933ab6e"
+    },
+    "final": {
+      "path": "/home/bpdtec/Documents/QML_ZnO/results/simulations/zno_ic_final/dft/ZnO/bridge/ZnO_bridge_optimized.xyz",
+      "sha256": "dbc0b5c736821cd750cda8056eabd1f7e1429d45bc58b20e05c158bd8fcd4209"
+    }
+  },
+  "dft_summary_sha256": "693703ff294240580572201870144d129b4ed7e70d24d663575d9c29783b3136",
+  "fixed_indices": [
+    0,
+    1,
+    2,
+    3,
+    8,
+    9,
+    10,
+    11
+  ],
+  "endpoint_max_adsorbate_displacement_ang": 2.9964938446633194,
+  "calculator": {
+    "builder": "scripts.simulations.dft.run_dft.build_calculator",
+    "profile": "base",
+    "ecut": 500.0,
+    "kpts": [
+      2,
+      3,
+      1
+    ],
+    "mode": "pw",
+    "smearing": 0.05,
+    "maxiter": 180,
+    "mixer": [
+      0.05,
+      5,
+      50
+    ]
+  },
+  "endpoints": {
+    "initial": {
+      "site": "top_metal",
+      "energy_ev": -89.06414850032134,
+      "dft_summary_energy_ev": -89.06414718508583,
+      "energy_difference_ev": -1.3152355080592315e-06,
+      "max_free_force_ev_per_ang": 0.04451569063374841
+    },
+    "final": {
+      "site": "bridge",
+      "energy_ev": -89.13053959676856,
+      "dft_summary_energy_ev": -89.13053903677572,
+      "energy_difference_ev": -5.599928414312672e-07,
+      "max_free_force_ev_per_ang": 0.05144424855701162
+    }
+  },
+  "fmax_plain": 0.08,
+  "plain_step_budget": 90,
+  "n_steps_plain": 45,
+  "converged_plain": true,
+  "climb_activated": true,
+  "ci_step_budget": 255,
+  "n_steps_ci": 96,
+  "converged_ci": true,
+  "n_steps_total": 141,
+  "converged": true,
+  "energies_ev": [
+    -89.06414850032134,
+    -89.09769258276445,
+    -89.159468010576,
+    -89.16687241160596,
+    -89.13053959676856
+  ],
+  "relative_energies": [
+    0.0,
+    -0.033544082443114576,
+    -0.09531951025466867,
+    -0.10272391128462743,
+    -0.06639109644721941
+  ],
+  "forward_barrier_eV": -0.033544082443114576,
+  "reverse_barrier_eV": 0.032847014004104835,
+  "reaction_energy_eV": -0.06639109644721941,
+  "highest_image_index": 1,
+  "no_internal_saddle": true,
+  "n_total_images": 5,
+  "n_internal_images": 3
+}

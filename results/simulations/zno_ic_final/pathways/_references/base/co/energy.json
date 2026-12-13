@@ -1,0 +1,57 @@
+{
+  "metadata": {
+    "term": "CO",
+    "profile": "base",
+    "ecut_ev": 500.0,
+    "kpts": [
+      1,
+      1,
+      1
+    ],
+    "fmax_ev_per_ang": 0.05,
+    "n_slab_atoms": 0,
+    "n_atoms": 2,
+    "formula": "CO",
+    "cell_hash": "68edc47a62eda4fb",
+    "initial_magmom_total": 0.0,
+    "box_vacuum_ang": 8.0
+  },
+  "energy_ev": -14.685096200426322,
+  "source": "optimize",
+  "n_steps": 3,
+  "fmax_final_ev_per_ang": 0.007056765581997097,
+  "magmom_final": 0.0,
+  "vibrations": {
+    "delta_ang": 0.01,
+    "indices": [
+      0,
+      1
+    ],
+    "energies_ev": [
+      [
+        0.010928358786230809,
+        0.0
+      ],
+      [
+        0.013403464101712715,
+        0.0
+      ],
+      [
+        0.01506748562379134,
+        0.0
+      ],
+      [
+        0.017380810995988667,
+        0.0
+      ],
+      [
+        0.02562049341484178,
+        0.0
+      ],
+      [
+        0.26418326708735346,
+        0.0
+      ]
+    ]
+  }
+}

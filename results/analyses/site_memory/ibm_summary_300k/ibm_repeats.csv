@@ -1,0 +1,2 @@
+t_start_fs,shots,reps,entanglement,bandwidth,scaling,folder_a,folder_b,ibm_correct_a,ibm_correct_b,kernel_run_to_run_mae,kernel_run_to_run_max,same_predictions,n_trajectories
+160.0,512,1,linear,A,fixed,ibm_300k_bw1_w160,ibm_300k_bw1_w160_rep2,14,14,0.027879901960784315,0.13671875,16,18

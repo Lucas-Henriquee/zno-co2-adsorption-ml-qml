@@ -1,0 +1,256 @@
+{
+  "schema_version": 1,
+  "run_id": "science_validation",
+  "created_at": "2026-09-18T20:17:27+00:00",
+  "updated_at": "2026-09-18T20:17:34+00:00",
+  "status": "completed",
+  "config_path": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/configs/analysis/zno_current.yaml",
+  "config_snapshot": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/analyses/science_validation/config.yaml",
+  "config_sha256": "1be51faed69e9609960da7409e404bc1aac924d29655ad01151c44e723d4819b",
+  "environment": "qml-zno-modeling",
+  "versions": {
+    "python": "3.10.21",
+    "numpy": "2.1.3",
+    "pandas": "2.2.3",
+    "matplotlib": "3.10.9",
+    "pyyaml": "6.0.3"
+  },
+  "scientific_results": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results",
+  "model_run": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/models/zno_md3_local_v1",
+  "selected_methods": [
+    "screening",
+    "co2_reduction",
+    "science_figures"
+  ],
+  "resolved_methods": [
+    "screening",
+    "co2_reduction",
+    "science_figures"
+  ],
+  "inputs": [
+    {
+      "path": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/co2rr_pathway_summary.csv",
+      "bytes": 1040,
+      "sha256": "dcaed3b5696a973fbef8ae7402dcf28dac4bb907c5642a655ca159fabae4e1b7"
+    },
+    {
+      "path": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/dft_summary.csv",
+      "bytes": 880,
+      "sha256": "072cbe3e0e1b25bcfaf528c10d97b9f87516aec06379dd94df8652290891a97a"
+    },
+    {
+      "path": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/tddft/ZnO/bridge/transitions.csv",
+      "bytes": 1086,
+      "sha256": "036a8a064e0a0049f862fce4b5e6d02d4073f67133b3ef610ed56a42ee72d1b8"
+    },
+    {
+      "path": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/tddft/ZnO/top_metal/transitions.csv",
+      "bytes": 1093,
+      "sha256": "12c709687be0f7b6666916bc851c312e76dcbc1280ac2b6d00fd19a147ae14e2"
+    },
+    {
+      "path": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/tddft/ZnO/top_oxygen/transitions.csv",
+      "bytes": 1105,
+      "sha256": "b111b7bf916748de9adba0b1ea76132fb8a18e89235d440d088a36a029a1e6ad"
+    },
+    {
+      "path": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/tddft_summary.csv",
+      "bytes": 463,
+      "sha256": "be124f90e04b88f257874f6ab249e6e5e97863689c1aacbcf56a7941f360845e"
+    }
+  ],
+  "methods": {
+    "screening": {
+      "status": "completed",
+      "started_at": "2026-09-18T20:17:27+00:00",
+      "commands": [
+        [
+          "/home/lucas/anaconda3/envs/qml-zno-modeling/bin/python",
+          "-m",
+          "scripts.analysis.analyze_results",
+          "--results-dir",
+          "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results",
+          "--output-dir",
+          "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/analyses/science_validation/science/screening"
+        ]
+      ],
+      "input_files": [
+        "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/dft_summary.csv",
+        "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/tddft_summary.csv"
+      ],
+      "outputs": [
+        {
+          "path": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/analyses/science_validation/science/screening/ranked_candidates.csv",
+          "bytes": 805,
+          "sha256": "e244fa9de12ce1a9de8c0bfed020cbddbdd7bd8418370c063b5acbaa7bb32d1f"
+        },
+        {
+          "path": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/analyses/science_validation/science/screening/ranking_report.md",
+          "bytes": 405,
+          "sha256": "a4bf631157f4d8b5c099704e00a8718848ff7ede920c8e03f47563cd60ec8c17"
+        }
+      ],
+      "completed_at": "2026-09-18T20:17:27+00:00"
+    },
+    "co2_reduction": {
+      "status": "completed",
+      "started_at": "2026-09-18T20:17:27+00:00",
+      "commands": [
+        [
+          "/home/lucas/anaconda3/envs/qml-zno-modeling/bin/python",
+          "-m",
+          "scripts.analysis.analysis_co2_reduction",
+          "--results-dir",
+          "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results",
+          "--output-dir",
+          "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/analyses/science_validation/science/co2_reduction"
+        ]
+      ],
+      "input_files": [
+        "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/dft_summary.csv",
+        "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/tddft_summary.csv",
+        "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/co2rr_pathway_summary.csv"
+      ],
+      "outputs": [
+        {
+          "path": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/analyses/science_validation/science/co2_reduction/co2_reduction_table.csv",
+          "bytes": 1282,
+          "sha256": "42d70a8e9f4d06edd8b488c50ad5c7deaa56309c9eff0a028cb475abbf4e6fc1"
+        },
+        {
+          "path": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/analyses/science_validation/science/co2_reduction/co2rr_pathway_template.csv",
+          "bytes": 970,
+          "sha256": "d1e182353661f809128fce287113ad6470a3cf80961af2c57b9381301bd64f8a"
+        },
+        {
+          "path": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/analyses/science_validation/science/co2_reduction/figure_activation_scatter.csv",
+          "bytes": 437,
+          "sha256": "da3d6c2e55de8afe3757cc736274b505b2b32ff43f8bcd72f774973fc8d97c07"
+        },
+        {
+          "path": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/analyses/science_validation/science/co2_reduction/figure_adsorption_heatmap.csv",
+          "bytes": 221,
+          "sha256": "30531cd096bec5f44e3ba1a7a9d3e5587fd191c07d2f35b3bb6a0e799507fb3c"
+        },
+        {
+          "path": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/analyses/science_validation/science/co2_reduction/figure_manifest.md",
+          "bytes": 1860,
+          "sha256": "88f128d826ad17404295da7dcbafc82f5a70e6661ab53194bc9445d870bcf20e"
+        },
+        {
+          "path": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/analyses/science_validation/science/co2_reduction/figure_photo_thermo_map.csv",
+          "bytes": 426,
+          "sha256": "9b792ff0f48f837b582a1bb1bd4938fd57735eb3ad0a1ea706148c4918846db3"
+        },
+        {
+          "path": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/analyses/science_validation/science/co2_reduction/figure_site_ranking.csv",
+          "bytes": 173,
+          "sha256": "ade1049b103fcb69b801802836f9a38908d5bfaeeaad51bc2275f146f674b837"
+        }
+      ],
+      "completed_at": "2026-09-18T20:17:27+00:00"
+    },
+    "science_figures": {
+      "status": "completed",
+      "started_at": "2026-09-18T20:17:27+00:00",
+      "commands": [
+        [
+          "/home/lucas/anaconda3/envs/qml-zno-modeling/bin/python",
+          "-m",
+          "scripts.visualization.render_publication_figures",
+          "--analysis-dir",
+          "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/analyses/science_validation/science/co2_reduction",
+          "--tddft-dir",
+          "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/tddft",
+          "--output-dir",
+          "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/analyses/science_validation/science/figures",
+          "--dpi",
+          "600"
+        ]
+      ],
+      "input_files": [
+        "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/tddft/ZnO/bridge/transitions.csv",
+        "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/tddft/ZnO/top_metal/transitions.csv",
+        "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/tddft/ZnO/top_oxygen/transitions.csv"
+      ],
+      "outputs": [
+        {
+          "path": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/analyses/science_validation/science/figures/fig01_adsorption_heatmap.pdf",
+          "bytes": 18223,
+          "sha256": "55f6597f86a9372a996ca065d040cd7d64ec9b056f0a7c6fc52b94c1a3f1dcd2"
+        },
+        {
+          "path": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/analyses/science_validation/science/figures/fig01_adsorption_heatmap.png",
+          "bytes": 230917,
+          "sha256": "b170be3b08ddd65eed85965becd3c340c5ac7687adb03adf910e3ac2c7649b97"
+        },
+        {
+          "path": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/analyses/science_validation/science/figures/fig01_adsorption_heatmap.svg",
+          "bytes": 36961,
+          "sha256": "a14ff5a05c6039b1230d48aaec8c3da1abd81ed77d507842ef26fabc008c0376"
+        },
+        {
+          "path": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/analyses/science_validation/science/figures/fig02_activation_scatter.pdf",
+          "bytes": 20984,
+          "sha256": "f1f3d061976f05005a93c4506d3390fe273157b95289989f36cb0985b682551d"
+        },
+        {
+          "path": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/analyses/science_validation/science/figures/fig02_activation_scatter.png",
+          "bytes": 327330,
+          "sha256": "d645dbe83fa1a2d8c0a3cf18ed98059b6a15513d8e0432dc2395fc20c9f92752"
+        },
+        {
+          "path": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/analyses/science_validation/science/figures/fig02_activation_scatter.svg",
+          "bytes": 51011,
+          "sha256": "1feeec248997d625279deab2ae87d1a9fc9aa03236420dd02b30f75014fa0daf"
+        },
+        {
+          "path": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/analyses/science_validation/science/figures/fig03_photo_thermo_map.pdf",
+          "bytes": 17794,
+          "sha256": "1430e63464308c76f95b353c7d37080a882aa99d321aa71ef89b1052307cefbc"
+        },
+        {
+          "path": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/analyses/science_validation/science/figures/fig03_photo_thermo_map.png",
+          "bytes": 365184,
+          "sha256": "2d7f45c24fc55d26868807a948124ae7a06d344ae344dfb4713167363c75c1b1"
+        },
+        {
+          "path": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/analyses/science_validation/science/figures/fig03_photo_thermo_map.svg",
+          "bytes": 47171,
+          "sha256": "1c4821a303a4a386b986dbec7bc407b770cf1128317d7a84627254b7298f2c96"
+        },
+        {
+          "path": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/analyses/science_validation/science/figures/fig04_site_ranking.pdf",
+          "bytes": 14786,
+          "sha256": "f269420efc4ee1b0648ca99f461bb3a0ed408c3a25b411bb00b513de301a1f46"
+        },
+        {
+          "path": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/analyses/science_validation/science/figures/fig04_site_ranking.png",
+          "bytes": 255414,
+          "sha256": "bbe6fb51f695e95d3943de2b40ae53f1c7daa39bbaf0426fa39c250dac4ef225"
+        },
+        {
+          "path": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/analyses/science_validation/science/figures/fig04_site_ranking.svg",
+          "bytes": 38553,
+          "sha256": "0f1d32a3287aee0f06c8f61ba69e6e3bef4fc644946f74c12121c52e3e1fa856"
+        },
+        {
+          "path": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/analyses/science_validation/science/figures/fig05_tddft_gaussian_spectra.pdf",
+          "bytes": 39136,
+          "sha256": "32601a6b8d7203536cc506eb1791fc6f43b1483d218f66dd8a89846bd761d5fa"
+        },
+        {
+          "path": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/analyses/science_validation/science/figures/fig05_tddft_gaussian_spectra.png",
+          "bytes": 443377,
+          "sha256": "615fa609c8d9852915220ab2a0dfefbe82611a5bbc4757b194556f308fb8cf2b"
+        },
+        {
+          "path": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/results/analyses/science_validation/science/figures/fig05_tddft_gaussian_spectra.svg",
+          "bytes": 116614,
+          "sha256": "50579982958078e848c974814d1c1d78f1f5e48e5eb451c37ecd00e7d5f0373a"
+        }
+      ],
+      "completed_at": "2026-09-18T20:17:34+00:00"
+    }
+  }
+}

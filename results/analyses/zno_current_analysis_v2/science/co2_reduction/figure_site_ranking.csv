@@ -1,0 +1,4 @@
+rank,material,site,reduction_proxy_score,quality_flag
+1,ZnO,top_oxygen,0.20522412668617238,ok
+2,ZnO,bridge,0.0910910181796861,ok
+3,ZnO,top_metal,0.029393367230994512,ok

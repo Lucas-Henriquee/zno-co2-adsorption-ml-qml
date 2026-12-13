@@ -1,0 +1,79 @@
+{
+  "created_at": "2026-11-15T23:32:43.417580+00:00",
+  "runs": [
+    "/home/bpdtec/Documents/QML_ZnO/results/simulations/zno_md_100k"
+  ],
+  "inputs": [
+    {
+      "path": "/home/bpdtec/Documents/QML_ZnO/results/simulations/zno_md_100k/md/ZnO/top_metal/md_frame_analysis.csv",
+      "sha256": "36c046ccc11b64988f84ad135c9537c79f75bf33ca86f59e5cb93935be1c5811"
+    },
+    {
+      "path": "/home/bpdtec/Documents/QML_ZnO/results/simulations/zno_md_100k/md/ZnO/top_oxygen/md_frame_analysis.csv",
+      "sha256": "9720bb638647c55d0f06c416edb36ca4e8d8d42d24c9745ed21c02f89d900fb1"
+    },
+    {
+      "path": "/home/bpdtec/Documents/QML_ZnO/results/simulations/zno_md_100k/md/ZnO/bridge/md_frame_analysis.csv",
+      "sha256": "5ead706f4dddb6f83898d5640fb1d43feff2d018ad08a2cfd3cc2c9125587b22"
+    }
+  ],
+  "md_settings": {
+    "temperature_kelvin": 100.0,
+    "timestep_fs": 1.0,
+    "log_interval": 20.0,
+    "equilibration_steps": 500.0
+  },
+  "material": "ZnO",
+  "sites": [
+    "top_metal",
+    "top_oxygen",
+    "bridge"
+  ],
+  "seeds": [
+    1234,
+    2345,
+    3456
+  ],
+  "seeds_left_out": [],
+  "features": [
+    "c_height_top_plane_ang",
+    "c_min_slab_distance_ang",
+    "c_o_min_slab_distance_ang"
+  ],
+  "window_fs": 40.0,
+  "t_max_fs": 1040.0,
+  "models": [
+    "majority",
+    "nearest_centroid",
+    "logistic",
+    "svm_rbf",
+    "qsvm",
+    "qsvm_bw"
+  ],
+  "c": 1.0,
+  "preprocessing": "MinMax to [0, pi/2] fitted on the training seeds of each split (same for every model)",
+  "validation": "leave one seed out; one row per trajectory per window",
+  "permutation": "site labels permuted within each seed; whole evaluation rerun",
+  "qsvm_kernel": {
+    "name": "statevector",
+    "feature_map": "zz_feature_map",
+    "reps": 1,
+    "entanglement": "linear",
+    "qubits": 3,
+    "bandwidth": {
+      "qsvm": 1.0,
+      "qsvm_bw": "per split, from the training features only: the lambda in [0.02, 1] whose ZZ kernel on lambda * x has the mean off-diagonal entry of the RBF (gamma = scale) kernel; the mean per window is in site_memory_windows.csv"
+    }
+  },
+  "alpha": 0.05,
+  "chance_level": 0.3333333333333333,
+  "memory_time_fs": {
+    "nearest_centroid": 80.0,
+    "logistic": 80.0,
+    "svm_rbf": 80.0,
+    "qsvm": 40.0,
+    "qsvm_bw": 80.0
+  },
+  "memory_time_definition": "end of the last window of the run of consecutive windows from t = 0 with p <= alpha",
+  "note": "t = 0 is the DFT geometry of each site, so the first windows are identifiable by construction."
+}

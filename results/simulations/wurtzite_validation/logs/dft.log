@@ -1,0 +1,21 @@
+
+[2026-09-11T18:28:38+00:00] /home/lucas/anaconda3/envs/qml-zno-simulation/bin/python -m scripts.simulations.dft.run_dft --materials ZnO --sites top_metal bridge --fmax 0.2 --steps 2 --ecut 300.0 --kpts 1 1 1 --co2-box-vacuum 6.0
+
+[START] DFT clean slab → ZnO
+[END] DFT clean slab → ZnO → 44.3617 s
+[dft] ZnO clean slab failed: RuntimeError: All optimization profiles failed for clean_slab. Last error: clean_slab: geometry optimization reached its step limit before convergence.
+[dft] wrote summary: /home/lucas/Documents/GitHub_Repository/QML_ZnO/qml-co2-splitting-mo/results/simulations/wurtzite_validation/dft_summary.csv
+Traceback (most recent call last):
+  File "/home/lucas/anaconda3/envs/qml-zno-simulation/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/home/lucas/anaconda3/envs/qml-zno-simulation/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/lucas/Documents/GitHub_Repository/QML_ZnO/qml-co2-splitting-mo/scripts/simulations/dft/run_dft.py", line 507, in <module>
+    main()
+  File "/home/lucas/Documents/GitHub_Repository/QML_ZnO/qml-co2-splitting-mo/scripts/simulations/dft/run_dft.py", line 503, in main
+    run_dft_workflow(args)
+  File "/home/lucas/Documents/GitHub_Repository/QML_ZnO/qml-co2-splitting-mo/scripts/simulations/dft/run_dft.py", line 496, in run_dft_workflow
+    require_success(list(rows_by_key.values()), "dft_status",
+  File "/home/lucas/Documents/GitHub_Repository/QML_ZnO/qml-co2-splitting-mo/scripts/common/validation.py", line 24, in require_success
+    raise RuntimeError(f"Missing or unsuccessful {status_column} cases: {failed}")
+RuntimeError: Missing or unsuccessful dft_status cases: [('ZnO', 'top_metal'), ('ZnO', 'bridge')]

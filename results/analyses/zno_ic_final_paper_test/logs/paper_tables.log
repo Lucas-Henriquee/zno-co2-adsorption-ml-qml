@@ -1,0 +1,4 @@
+[2026-11-03T10:16:47+00:00] /home/bpdtec/miniconda3/envs/gpaw-dft/bin/python -m scripts.analysis.paper_tables --results-dir /home/bpdtec/Documents/QML_ZnO/results/simulations/zno_ic_final --analysis-dir /home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_test --output-dir /home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_test/paper --material ZnO --co2rr-variant c
+[paper] wrote /home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_test/paper/table02_site_summary.csv
+[paper] wrote /home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_test/paper/table02_site_summary.md
+[paper] wrote /home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_test/paper/table02_site_summary.tex

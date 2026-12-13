@@ -1,0 +1,9 @@
+{
+  "run_id": "zno_wurtzite_production",
+  "created_at": "2026-09-12T00:04:32+00:00",
+  "status": "failed",
+  "simulation_config": "/home/lucas/Documents/GitHub_Repository/QML_ZnO/configs/simulations/zno_production.yaml",
+  "stages": {},
+  "error": "KeyboardInterrupt: ",
+  "updated_at": "2026-09-12T00:09:47+00:00"
+}

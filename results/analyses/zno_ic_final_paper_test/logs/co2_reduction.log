@@ -1,0 +1,10 @@
+[2026-11-03T10:16:01+00:00] /home/bpdtec/miniconda3/envs/gpaw-dft/bin/python -m scripts.analysis.analysis_co2_reduction --results-dir /home/bpdtec/Documents/QML_ZnO/results/simulations/zno_ic_final --output-dir /home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_test/science/co2_reduction --co2rr-variant c --corrected-summary /home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_test/science/co2rr/co2rr_corrected_summary.csv
+[co2-analysis] pathway values from /home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_test/science/co2rr/co2rr_corrected_summary.csv (variant c)
+[co2-analysis] ZnO top_metal: E_ads = +0.042 eV, not bound at PBE level (E_ads > 0); |E_ads| below the ~0.05 eV numerical uncertainty
+[co2-analysis] wrote /home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_test/science/co2_reduction/co2_reduction_table.csv
+[co2-analysis] wrote /home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_test/science/co2_reduction/figure_adsorption_heatmap.csv
+[co2-analysis] wrote /home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_test/science/co2_reduction/figure_activation_scatter.csv
+[co2-analysis] wrote /home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_test/science/co2_reduction/figure_photo_thermo_map.csv
+[co2-analysis] wrote /home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_test/science/co2_reduction/figure_site_ranking.csv
+[co2-analysis] wrote /home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_test/science/co2_reduction/co2rr_pathway_template.csv
+[co2-analysis] wrote /home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_test/science/co2_reduction/figure_manifest.md

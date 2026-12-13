@@ -1,0 +1,15 @@
+
+[2026-10-26T14:45:16+00:00] mpiexec --mca btl self,vader -n 6 gpaw python -m scripts.simulations.dft.run_dft --materials ZnO --sites carbonate --fmax 0.05 --steps 180 --ecut 500.0 --kpts 2 3 1 --co2-box-vacuum 8.0
+
+[START] DFT clean slab → ZnO
+[END] DFT clean slab → ZnO → 845.7444 s
+[dft] ZnO clean slab energy = -66.365937 eV (profile=base)
+
+[START] CO2 reference → base
+[END] CO2 reference → base → 25.7588 s
+[dft] CO2 gas reference energy (base) = -22.739864 eV
+
+[START] DFT adsorption → ZnO | carbonate
+[END] DFT adsorption → ZnO | carbonate → 2143.3828 s
+[dft] ZnO carbonate adsorption energy = 0.010054 eV (profile=base)
+[dft] wrote summary: /home/bpdtec/Documents/QML_ZnO/results/simulations/zno_2x1_carbonate/dft_summary.csv

@@ -1,0 +1,4 @@
+material,site,x_adsorption_scaled,x_band_gap_scaled,x_onset_scaled,target_score_scaled,target_score_raw
+ZnO,top_oxygen,0.0,1.0,1.0,1.0,0.3205688295537474
+ZnO,top_metal,1.0,0.6226427736276098,0.8900495496327904,0.09297938847452365,0.10718455411331825
+ZnO,bridge,0.3413411462439842,0.0,0.0,0.0,0.08531036604259529

@@ -1,0 +1,2 @@
+window,t_start_fs,kernel_mae,kernel_rmse,kernel_bias,kernel_max_abs,kernel_entries
+4,160.0,0.04376917258379558,0.06138363486532873,-0.03663532199398219,0.15923082573377267,306

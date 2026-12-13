@@ -1,0 +1,53 @@
+[2026-12-13T13:31:24+00:00] /home/bpdtec/miniconda3/envs/gpaw-dft/bin/python -m scripts.analysis.neb_energy_table --base /home/bpdtec/Documents/QML_ZnO/results/simulations/zno_ic_final/neb/ZnO --output-dir /home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_v2/science/neb
+Barrier resolution: 0.030 eV (E_max over all images, endpoints included)
+
+pair                        image   abs_energy_eV   rel_energy_eV
+-----------------------------------------------------------------
+bridge_to_top_oxygen            0      -89.130540        0.000000
+bridge_to_top_oxygen            1      -89.130215        0.000325
+bridge_to_top_oxygen            2      -89.117568        0.012972
+bridge_to_top_oxygen            3      -89.101796        0.028743
+bridge_to_top_oxygen            4      -89.116965        0.013575
+  -> forward barrier = 0.0287 eV  |  reverse barrier = 0.0152 eV  |  reaction dE = 0.0136 eV  |  E_max image 3  [below 0.030 eV resolution]
+  -> status = converged  |  climb_activated = True  |  fmax CI = 0.05
+
+top_metal_to_bridge             0      -89.064149        0.000000
+top_metal_to_bridge             1      -89.097693       -0.033544
+top_metal_to_bridge             2      -89.159468       -0.095320
+top_metal_to_bridge             3      -89.166872       -0.102724
+top_metal_to_bridge             4      -89.130540       -0.066391
+  -> forward barrier = 0.0000 eV  |  reverse barrier = 0.0664 eV  |  reaction dE = -0.0664 eV  |  E_max image 0  [endpoint not a minimum along the band: initial dip 0.103 eV, final dip 0.036 eV; no internal saddle]
+  -> lowest image 3  |  E_max - E_min = 0.1027 eV (band not anchored on the DFT endpoints; no migration barrier reported)
+  -> status = converged  |  climb_activated = True  |  fmax CI = 0.05
+
+Complete table saved to: /home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_v2/science/neb/neb_image_energies.csv
+Recomputed barriers saved to: /home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_v2/science/neb/neb_barriers.csv
+[2026-12-13T13:31:26+00:00] /home/bpdtec/miniconda3/envs/gpaw-dft/bin/python -m scripts.visualization.plot_neb --base /home/bpdtec/Documents/QML_ZnO/results/simulations/zno_ic_final/neb/ZnO --output-dir /home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_v2/science/neb --smooth-band --dpi 600
+======================================================================
+NEB ANALYSIS
+======================================================================
+Base directory: /home/bpdtec/Documents/QML_ZnO/results/simulations/zno_ic_final/neb/ZnO
+
+Found 2 NEB runs:
+  bridge_to_top_oxygen  status=converged
+  top_metal_to_bridge  status=converged
+
+Barrier resolution: 0.030 eV (E_max over all images, endpoints included)
+bridge_to_top_oxygen           Ea_fwd=  0.0287 eV   Ea_rev=  0.0152 eV   DeltaE=  0.0136 eV   E_max image=3   [no resolved barrier]
+top_metal_to_bridge            Ea_fwd=  0.0000 eV   Ea_rev=  0.0664 eV   DeltaE= -0.0664 eV   E_max image=0   [no internal saddle]   [endpoint not a minimum along the band: initial dip 0.103 eV, final dip 0.036 eV]   [no resolved barrier]
+
+Successfully analyzed 2 runs.
+
+Energy table saved -> /home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_v2/science/neb/neb_energy_table.csv
+Summary table saved -> /home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_v2/science/neb/neb_summary_table.csv
+
+Generating individual profiles...
+
+Generating migration barrier comparison...
+Barrier comparison saved -> /home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_v2/science/neb/migration_barrier_comparison.png
+
+======================================================================
+NEB ANALYSIS COMPLETED
+======================================================================
+Results saved in:
+/home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_v2/science/neb

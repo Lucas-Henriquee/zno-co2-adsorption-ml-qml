@@ -1,0 +1,16 @@
+[2026-11-03T10:16:03+00:00] /home/bpdtec/miniconda3/envs/gpaw-dft/bin/python -m scripts.visualization.render_publication_figures --analysis-dir /home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_test/science/co2_reduction --tddft-dir /home/bpdtec/Documents/QML_ZnO/results/simulations/zno_ic_final/tddft --output-dir /home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_test/science/figures --dpi 600
+[figures] wrote /home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_test/science/figures/fig01_adsorption_heatmap.png
+[figures] wrote /home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_test/science/figures/fig01_adsorption_heatmap.pdf
+[figures] wrote /home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_test/science/figures/fig01_adsorption_heatmap.svg
+[figures] wrote /home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_test/science/figures/fig02_activation_scatter.png
+[figures] wrote /home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_test/science/figures/fig02_activation_scatter.pdf
+[figures] wrote /home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_test/science/figures/fig02_activation_scatter.svg
+[figures] wrote /home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_test/science/figures/fig03_photo_thermo_map.png
+[figures] wrote /home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_test/science/figures/fig03_photo_thermo_map.pdf
+[figures] wrote /home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_test/science/figures/fig03_photo_thermo_map.svg
+[figures] wrote /home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_test/science/figures/fig04_site_ranking.png
+[figures] wrote /home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_test/science/figures/fig04_site_ranking.pdf
+[figures] wrote /home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_test/science/figures/fig04_site_ranking.svg
+[figures] wrote /home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_test/science/figures/fig05_tddft_gaussian_spectra.png
+[figures] wrote /home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_test/science/figures/fig05_tddft_gaussian_spectra.pdf
+[figures] wrote /home/bpdtec/Documents/QML_ZnO/results/analyses/zno_ic_final_paper_test/science/figures/fig05_tddft_gaussian_spectra.svg

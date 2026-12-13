@@ -1,0 +1,3 @@
+[2026-09-11T18:26:00+00:00] /home/lucas/anaconda3/envs/qml-zno-modeling/bin/python -m scripts.analysis.analyze_results --results-dir /home/lucas/Documents/GitHub_Repository/QML_ZnO/qml-co2-splitting-mo/results --output-dir /home/lucas/Documents/GitHub_Repository/QML_ZnO/qml-co2-splitting-mo/results/analyses/validation_run/science/screening
+[analysis] wrote /home/lucas/Documents/GitHub_Repository/QML_ZnO/qml-co2-splitting-mo/results/analyses/validation_run/science/screening/ranked_candidates.csv
+[analysis] wrote /home/lucas/Documents/GitHub_Repository/QML_ZnO/qml-co2-splitting-mo/results/analyses/validation_run/science/screening/ranking_report.md

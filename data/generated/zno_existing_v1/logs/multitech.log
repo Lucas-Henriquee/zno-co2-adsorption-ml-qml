@@ -1,0 +1,34 @@
+[2026-09-10T23:45:26+00:00] /home/lucas/anaconda3/envs/qml-zno-modeling/bin/python -m scripts.datasets.prepare_multitech_dataset --results-dir /home/lucas/Documents/GitHub_Repository/QML_ZnO/qml-co2-splitting-mo/results --output-dir /home/lucas/Documents/GitHub_Repository/QML_ZnO/qml-co2-splitting-mo/data/generated/zno_existing_v1/multitech --targets summary expanded md_windows --md-windows-per-site 10
+
+Saved: /home/lucas/Documents/GitHub_Repository/QML_ZnO/qml-co2-splitting-mo/data/generated/zno_existing_v1/multitech/multitech_selected_features_dataset.csv
+Samples: 3
+Columns: 16
+Features: 12
+Labels: 2
+label_site
+bridge        1
+top_metal     1
+top_oxygen    1
+Name: count, dtype: int64
+
+Saved: /home/lucas/Documents/GitHub_Repository/QML_ZnO/qml-co2-splitting-mo/data/generated/zno_existing_v1/multitech/multitech_expanded_ml_dataset_clean.csv
+Samples: 960
+Columns: 16
+Features: 12
+Labels: 2
+label_site
+bridge        320
+top_metal     320
+top_oxygen    320
+Name: count, dtype: int64
+
+Saved: /home/lucas/Documents/GitHub_Repository/QML_ZnO/qml-co2-splitting-mo/data/generated/zno_existing_v1/multitech/md_window_unique_dataset.csv
+Samples: 30
+Columns: 8
+Features: 3
+Labels: 2
+label_site
+bridge        10
+top_metal     10
+top_oxygen    10
+Name: count, dtype: int64

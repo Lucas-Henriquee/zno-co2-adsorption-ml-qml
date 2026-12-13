@@ -1,0 +1,28 @@
+[2026-11-06T19:10:39+00:00] /home/bpdtec/miniconda3/envs/gpaw-dft/bin/python -m scripts.analysis.co2rr_corrections --results-dir /home/bpdtec/Documents/QML_ZnO/results/simulations/zno_ic_final --output-dir /home/bpdtec/Documents/QML_ZnO/results/analyses/ic_final_v2/science/co2rr
+[co2rr-corrections] variant a vs co2rr_pathway_summary.csv: max |difference| = 0.00e+00 eV
+[co2rr-corrections] ZnO base variant a: dG_overall = +0.681 eV
+[co2rr-corrections] ZnO base variant b: dG_overall = +0.681 eV
+[co2rr-corrections] ZnO base variant c: dG_overall = +0.251 eV (experiment +0.20 eV)
+[co2rr-corrections] ZnO top_metal [a] ok: CO2_to_COOH=+2.282 COOH_to_CO=-1.407 CO_desorption=-0.194 U_L=-2.282 V floored=0
+[co2rr-corrections] ZnO top_metal [b] ok: CO2_to_COOH=+2.172 COOH_to_CO=-1.298 CO_desorption=-0.194 U_L=-2.172 V floored=3
+[co2rr-corrections] ZnO top_metal [c] ok: CO2_to_COOH=+1.982 COOH_to_CO=-1.298 CO_desorption=-0.434 U_L=-1.982 V floored=3
+[co2rr-corrections] ZnO top_oxygen [a] unbound: CO2_to_COOH=+2.744 COOH_to_CO=-1.633 CO_desorption=-0.430 U_L=n/a floored=0
+[co2rr-corrections] ZnO top_oxygen [b] unbound: CO2_to_COOH=+2.708 COOH_to_CO=-1.627 CO_desorption=-0.399 U_L=n/a floored=3
+[co2rr-corrections] ZnO top_oxygen [c] unbound: CO2_to_COOH=+2.518 COOH_to_CO=-1.627 CO_desorption=-0.639 U_L=n/a floored=3
+[co2rr-corrections] ZnO bridge [a] ok: CO2_to_COOH=+2.310 COOH_to_CO=-1.383 CO_desorption=-0.246 U_L=-2.310 V floored=0
+[co2rr-corrections] ZnO bridge [b] ok: CO2_to_COOH=+2.237 COOH_to_CO=-1.347 CO_desorption=-0.210 U_L=-2.237 V floored=4
+[co2rr-corrections] ZnO bridge [c] ok: CO2_to_COOH=+2.047 COOH_to_CO=-1.347 CO_desorption=-0.450 U_L=-2.047 V floored=4
+[co2rr-corrections] wrote /home/bpdtec/Documents/QML_ZnO/results/analyses/ic_final_v2/science/co2rr/co2rr_corrected_summary.csv
+[co2rr-corrections] wrote /home/bpdtec/Documents/QML_ZnO/results/analyses/ic_final_v2/science/co2rr/co2rr_corrections_note.md
+[2026-11-06T19:10:41+00:00] /home/bpdtec/miniconda3/envs/gpaw-dft/bin/python -m scripts.visualization.plot_co2rr_pathway --summary /home/bpdtec/Documents/QML_ZnO/results/simulations/zno_ic_final/co2rr_pathway_summary.csv --corrected /home/bpdtec/Documents/QML_ZnO/results/analyses/ic_final_v2/science/co2rr/co2rr_corrected_summary.csv --variant c --material ZnO --output-dir /home/bpdtec/Documents/QML_ZnO/results/analyses/ic_final_v2/science/co2rr
+Site: top_metal (free_energy_CHE, corrected variant c)
+  Limiting step: CO2_to_COOH, U_L = -1.982 V vs RHE
+  Profile (ΔG, eV): [0.0, 1.9823, 0.6846, 0.251]
+Site: top_oxygen (free_energy_CHE, corrected variant c)
+  unbound: no limiting potential
+  Profile (ΔG, eV): [0.0, 2.5177, 0.8903, 0.251]
+Site: bridge (free_energy_CHE, corrected variant c)
+  Limiting step: CO2_to_COOH, U_L = -2.047 V vs RHE
+  Profile (ΔG, eV): [0.0, 2.0474, 0.7007, 0.251]
+wrote /home/bpdtec/Documents/QML_ZnO/results/analyses/ic_final_v2/science/co2rr/co2rr_pathway_profile_table.csv
+wrote /home/bpdtec/Documents/QML_ZnO/results/analyses/ic_final_v2/science/co2rr/co2rr_pathway.png
