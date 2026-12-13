@@ -391,11 +391,13 @@ def evaluate(job: WindowJob, kernels_by_model: dict, args, rng) -> tuple[list[di
         observed = sm.balanced_accuracy(job.y, predicted)
         null = np.array([sm.balanced_accuracy(labels, predict(job, labels, model, kernels, args))
                          for labels in labelings])
+        p_value = float((1 + np.sum(null >= observed - 1e-12)) / (1 + len(null))) if len(null) else float("nan")
+        null_mean = float(null.mean()) if len(null) else float("nan")
         rows.append({"window": job.window, "t_start_fs": job.t_start, "t_end_fs": job.t_end, "model": model,
                      "balanced_accuracy": observed, "n_correct": int(np.sum(predicted == job.y)),
                      "n_trajectories": int(len(job.y)),
-                     "p_value": float((1 + np.sum(null >= observed - 1e-12)) / (1 + len(null))),
-                     "null_mean": float(null.mean()), "n_null": int(len(null)), "exact_null": bool(exact),
+                     "p_value": p_value, "null_mean": null_mean,
+                     "n_null": int(len(null)), "exact_null": bool(exact),
                      "qsvm_bandwidth_mean": float(np.mean(job.bandwidths)) if model != "svm_rbf" else float("nan")})
         predictions += [{"window": job.window, "model": model, "seed": int(s), "site": args.sites[int(t)],
                          "predicted_site": args.sites[int(p)]}
@@ -424,6 +426,8 @@ def plan(jobs: list[WindowJob], args) -> dict:
 
 def main(argv=None) -> int:
     args = parse_args(argv)
+    if args.n_permutations < 0:
+        raise SystemExit("[site-memory-ibm] --n-permutations must be >= 0.")
     if args.submit and args.reuse_hardware is not None:
         raise SystemExit("[site-memory-ibm] use either --submit or --reuse-hardware, not both.")
     if args.refresh_usage and args.reuse_hardware is None:

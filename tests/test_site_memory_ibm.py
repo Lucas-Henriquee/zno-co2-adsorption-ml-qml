@@ -56,6 +56,18 @@ class SiteMemoryIBMTests(unittest.TestCase):
         early = windows[(windows["t_start_fs"] == 0) & (windows["model"] == "svm_rbf")].iloc[0]
         self.assertEqual(int(early["n_correct"]), 9)
 
+    def test_zero_permutations_leave_significance_unset(self):
+        out = self.root / "no_permutations"
+        smi.main(["--runs", self.run, "--output-dir", str(out), *BASE, "--n-permutations", "0"])
+        windows = pd.read_csv(out / "site_memory_ibm_windows.csv")
+        self.assertTrue((windows["n_null"] == 0).all())
+        self.assertTrue(windows[["p_value", "null_mean"]].isna().all().all())
+        self.assertTrue(windows["balanced_accuracy"].notna().all())
+
+    def test_negative_permutations_are_refused(self):
+        with self.assertRaisesRegex(SystemExit, "n-permutations must be >= 0"):
+            smi.main(["--runs", self.run, "--output-dir", str(self.root / "x"), *BASE, "--n-permutations", "-1"])
+
     def test_train_scaling_needs_one_kernel_per_split(self):
         out = self.root / "plan_train"
         smi.main(["--runs", self.run, "--output-dir", str(out), "--scaling", "train", *BASE])
