@@ -8,7 +8,7 @@ source "${PROJECT_DIR}/scripts/environment/conda_tools.sh"
 SIM_ENVIRONMENT="${QML_ZNO_SIM_ENV:-qml-zno-simulation}"
 MODEL_ENVIRONMENT="${QML_ZNO_MODEL_ENV:-qml-zno-modeling}"
 
-INPUT_NOTEBOOK="${1:-zno-co2-lucas.ipynb}"
+INPUT_NOTEBOOK="${1:-zno-co2-simulations.ipynb}"
 OUTPUT_NOTEBOOK="${2:-${INPUT_NOTEBOOK%.ipynb}.executed.ipynb}"
 # Per-cell timeout in seconds; -1 disables it (a DFT/MD cell can run for days).
 NB_TIMEOUT="${NB_TIMEOUT:--1}"

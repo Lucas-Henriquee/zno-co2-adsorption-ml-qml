@@ -25,13 +25,13 @@ class OrganizationTests(unittest.TestCase):
                 ast.parse(path.read_text(), filename=str(path))
 
     def test_notebook_syntax(self):
-        notebook = ROOT / "notebooks/zno-co2-lucas.ipynb"
+        notebook = ROOT / "notebooks/zno-co2-simulations.ipynb"
         for cell in json.loads(notebook.read_text())["cells"]:
             if cell["cell_type"] == "code":
                 ast.parse("".join(cell["source"]))
 
     def test_notebook_resolves_root_from_both_locations(self):
-        notebook = json.loads((ROOT / "notebooks/zno-co2-lucas.ipynb").read_text())
+        notebook = json.loads((ROOT / "notebooks/zno-co2-simulations.ipynb").read_text())
         initialization = next(cell for cell in notebook["cells"] if cell["cell_type"] == "code")
         previous = Path.cwd()
         try:
@@ -40,7 +40,7 @@ class OrganizationTests(unittest.TestCase):
                     os.chdir(directory)
                     namespace = {}
                     exec("".join(initialization["source"]), namespace)
-                    self.assertEqual(namespace["LUCAS_DIR"], ROOT)
+                    self.assertEqual(namespace["PROJECT_ROOT"], ROOT)
                     self.assertEqual(namespace["NOTEBOOK_DIR"], ROOT / "notebooks")
         finally:
             os.chdir(previous)
@@ -69,7 +69,7 @@ class OrganizationTests(unittest.TestCase):
 
     def test_notebook_runs_the_workflow_with_the_yaml(self):
         """The notebook drives run_simulations with the reference YAML; it holds no method settings."""
-        notebook = json.loads((ROOT / "notebooks/zno-co2-lucas.ipynb").read_text())
+        notebook = json.loads((ROOT / "notebooks/zno-co2-simulations.ipynb").read_text())
         values = {}
         sources = []
         for cell in notebook["cells"]:

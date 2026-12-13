@@ -23,7 +23,7 @@ QML_ZnO/
 │   ├── models/<run-id>/
 │   ├── analyses/<run-id>/
 │   └── workflows/<run-id>/    # run_all.sh manifests and logs
-├── notebooks/                 # zno-co2-lucas.ipynb, zno-co2-analysis.ipynb, launchers
+├── notebooks/                 # zno-co2-simulations.ipynb, zno-co2-analysis.ipynb, launchers
 ├── docs/
 └── tests/
 ```

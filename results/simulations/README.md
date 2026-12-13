@@ -2,7 +2,7 @@
 
 One directory per run of `./run_simulations.sh` (or
 `python -m scripts.workflows.run_simulations`, also used by
-`notebooks/zno-co2-lucas.ipynb`). Progress:
+`notebooks/zno-co2-simulations.ipynb`). Progress:
 `python -m scripts.workflows.run_status <run-id>`.
 
 ```text

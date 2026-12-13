@@ -4,7 +4,7 @@ The notebooks call the same Python modules as the command line. Open them from t
 
 | Notebook | Use | Environment |
 | --- | --- | --- |
-| [zno-co2-lucas.ipynb](zno-co2-lucas.ipynb) | Build geometries and run the GPAW simulations | Simulation |
+| [zno-co2-simulations.ipynb](zno-co2-simulations.ipynb) | Build geometries and run the GPAW simulations | Simulation |
 | [zno-co2-analysis.ipynb](zno-co2-analysis.ipynb) | Inspect saved runs and rebuild the figures and tables | Analysis |
 | [zno-co2-models.ipynb](zno-co2-models.ipynb) | Compute site memory, plan IBM jobs, or replay saved kernels | Modeling |
 

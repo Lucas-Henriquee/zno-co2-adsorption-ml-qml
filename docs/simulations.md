@@ -13,7 +13,7 @@ isolated run directory, `results/simulations/<run-id>/`.
 ```
 
 Environment selection: [environments/README.md](../environments/README.md).
-`notebooks/zno-co2-lucas.ipynb` calls the same module.
+`notebooks/zno-co2-simulations.ipynb` calls the same module.
 
 ## Methods
 

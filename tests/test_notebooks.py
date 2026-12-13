@@ -17,7 +17,7 @@ from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 NOTEBOOKS = {
-    "simulation": ROOT / "notebooks" / "zno-co2-lucas.ipynb",
+    "simulation": ROOT / "notebooks" / "zno-co2-simulations.ipynb",
     "analysis": ROOT / "notebooks" / "zno-co2-analysis.ipynb",
     "models": ROOT / "notebooks" / "zno-co2-models.ipynb",
 }
@@ -144,7 +144,7 @@ class AnalysisNotebookDryRunTest(unittest.TestCase):
                     os.chdir(previous)
                 run.assert_not_called()
                 popen.assert_not_called()
-                self.assertEqual(namespace["LUCAS_DIR"], ROOT)
+                self.assertEqual(namespace["PROJECT_ROOT"], ROOT)
                 self.assertEqual(namespace["NOTEBOOK_DIR"], ROOT / "notebooks")
                 self.assertEqual(namespace["RUN_DIR"], ROOT / "results" / "simulations" / namespace["RUN_ID"])
                 self.assertEqual(namespace["POST_ENV"]["QML_ZNO_RESULTS_DIR"], str(namespace["RUN_DIR"]))
@@ -190,7 +190,7 @@ class ModelsNotebookTest(unittest.TestCase):
                     os.chdir(previous)
                 run.assert_not_called()
                 popen.assert_not_called()
-                self.assertEqual(namespace["LUCAS_DIR"], ROOT)
+                self.assertEqual(namespace["PROJECT_ROOT"], ROOT)
 
     def test_commands_with_every_flag(self):
         commands, namespace = models_commands()
