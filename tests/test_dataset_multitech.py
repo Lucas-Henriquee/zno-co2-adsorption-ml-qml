@@ -91,6 +91,7 @@ def write_co2rr_summary(root: Path) -> None:
             row[f"{prefix}{step}_ev"] = 0.1 * (index + 1)
         rows.append(row)
     rows[1]["pathway_validity"] = "unbound"  # top_oxygen: COOH*/CO* desorbed
+    rows[1]["geometry_flags"] = "cooh_desorbed"  # Blank flags elsewhere are read as NaN.
     rows.append({**rows[0], "site": "top_metal", "pathway_status": "inconsistent"})
     pd.DataFrame(rows).to_csv(root / "co2rr_pathway_summary.csv", index=False)
 

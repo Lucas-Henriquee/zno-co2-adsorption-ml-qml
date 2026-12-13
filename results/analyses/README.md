@@ -1,27 +1,8 @@
 # Analysis runs
 
-One directory per run of `./run_analysis.sh`.
+- [Site memory](site_memory/) contains the saved study outputs, including the IBM kernels.
+- [Atomistic manuscript figures](zno_ic_final_paper_v2/paper/) contains the reference figures and their data.
 
-```text
-<run-id>/
-├── config.yaml
-├── run_manifest.json
-├── logs/
-├── science/
-│   ├── screening/
-│   ├── co2rr/
-│   ├── co2_reduction/
-│   ├── neb/
-│   ├── md/
-│   └── structures/
-├── paper/
-│   ├── fig01_pymol/
-│   └── figure_registry.csv
-└── models/
-    ├── tables/
-    └── figures/
-```
+New runs of `python -m scripts.workflows.run_analysis` write a configuration, manifest and logs under `results/analyses/<run-id>/`. Results go to `science/`, `paper/` or `models/`, depending on the selected method. The paper directory includes a figure registry with the input and checksum for each output.
 
-Method directories exist only for the selected methods. Run directories are ignored by
-Git. Analyses made before the 2026-10 audit read the invalid first campaign; keep them,
-if at all, in `results/_local_archive_pre_audit/`.
+Commands and options: [Analysis](../../docs/analysis.md) and [Figures](../../docs/figures.md).

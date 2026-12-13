@@ -6,6 +6,7 @@ PROJECT_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
 CHECK_SCRIPT="${PROJECT_DIR}/scripts/environment/check_environment.sh"
 source "${PROJECT_DIR}/scripts/environment/conda_tools.sh"
 SIM_ENVIRONMENT="${QML_ZNO_SIM_ENV:-qml-zno-simulation}"
+MODEL_ENVIRONMENT="${QML_ZNO_MODEL_ENV:-qml-zno-modeling}"
 
 INPUT_NOTEBOOK="${1:-zno-co2-lucas.ipynb}"
 OUTPUT_NOTEBOOK="${2:-${INPUT_NOTEBOOK%.ipynb}.executed.ipynb}"
@@ -19,16 +20,12 @@ NB_TIMEOUT="${NB_TIMEOUT:--1}"
 select_manager
 cd "${SCRIPT_DIR}"
 
-# The analysis notebook only reads saved results; the simulation notebook needs GPAW; the
-# models notebook needs scikit-learn and Qiskit. Environment: QML_ZNO_MODEL_ENV (default
-# qml-zno-modeling) for the models notebook; QML_ZNO_ANALYSIS_ENV, then QML_ZNO_SIM_ENV for
-# the analysis notebook (the simulation environment also has the analysis packages);
-# QML_ZNO_SIM_ENV for the simulation notebook.
+# Saved-data notebooks use the modeling environment unless an analysis override is set.
 if [[ "${INPUT_NOTEBOOK}" == *models* ]]; then
-  ENVIRONMENT_NAME="${QML_ZNO_MODEL_ENV:-qml-zno-modeling}"
+  ENVIRONMENT_NAME="${MODEL_ENVIRONMENT}"
   "${CHECK_SCRIPT}" modeling --env "${ENVIRONMENT_NAME}"
 elif [[ "${INPUT_NOTEBOOK}" == *analysis* ]]; then
-  ENVIRONMENT_NAME="${QML_ZNO_ANALYSIS_ENV:-${SIM_ENVIRONMENT}}"
+  ENVIRONMENT_NAME="${QML_ZNO_ANALYSIS_ENV:-${MODEL_ENVIRONMENT}}"
   "${CHECK_SCRIPT}" analysis --env "${ENVIRONMENT_NAME}"
 else
   ENVIRONMENT_NAME="${SIM_ENVIRONMENT}"

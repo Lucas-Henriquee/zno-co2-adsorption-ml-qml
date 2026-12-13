@@ -822,8 +822,10 @@ def pathway_validity(geometry_flags) -> str:
 
     O* flags (o_star_peroxo) are ignored: O* is not part of the CO2 -> CO profile.
     """
-    if isinstance(geometry_flags, str) or geometry_flags is None:
-        flags = str(geometry_flags or "").split(";")
+    if geometry_flags is None or (isinstance(geometry_flags, float) and math.isnan(geometry_flags)):
+        flags = []
+    elif isinstance(geometry_flags, str):
+        flags = geometry_flags.split(";")
     else:
         flags = list(geometry_flags)
     flags = [str(flag).strip() for flag in flags if str(flag).strip()]

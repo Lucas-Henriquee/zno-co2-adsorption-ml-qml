@@ -1,15 +1,7 @@
-# Dataset runs
+# Generated datasets
 
-One directory per run of `./run_datasets.sh` (or `python -m scripts.workflows.run_datasets`).
+[zno_ic_final_datasets](zno_ic_final_datasets/) is the saved dataset from the reference simulation. Generate a new dataset with `python -m scripts.workflows.run_datasets`.
 
-```text
-<run-id>/
-├── config.yaml
-├── run_manifest.json     # inputs with SHA-256, commands, versions, method status
-├── logs/
-├── tddft/
-└── multitech/
-```
+Each run stores its configuration, manifest and logs under `data/generated/<run-id>/`. The `tddft/` and `multitech/` subdirectories are written only when selected. New run directories are ignored by Git.
 
-Method directories exist only for the selected methods. Run directories are ignored by
-Git.
+See the [dataset workflow](../../docs/datasets.md) for inputs and commands.

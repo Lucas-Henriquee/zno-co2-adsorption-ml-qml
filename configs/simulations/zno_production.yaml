@@ -107,7 +107,7 @@ methods:
     temperature_kelvin: 300.0
     # Deprecated alias of production_steps, kept for the workflow command line.
     steps: 1500
-    equilibration_steps: 500  # 0.5 ps at 1 fs (5 x the thermostat time); not used for descriptors
+    equilibration_steps: 500  # Included in site memory; production-only datasets exclude these frames.
     production_steps: 1500
     timestep_fs: 1.0
     friction_per_fs: 0.01  # Langevin friction in fs^-1 (tau = 100 fs)

@@ -1026,6 +1026,9 @@ def main():
         print(f"Shot sensitivity will be saved at: {suite_dir / 'shot_sensitivity.csv'}")
     print(f"Suite directory: {suite_dir}")
     print(f"SUITE_DIR={suite_dir}")
+    failed = sum(row["return_code"] != 0 for row in records)
+    if failed:
+        raise SystemExit(f"[benchmark] {failed} model command(s) failed. See {suite_dir / 'benchmark_summary.csv'}.")
 
 
 if __name__ == "__main__":

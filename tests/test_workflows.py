@@ -1,4 +1,4 @@
-"""Read-only checks for organization and preservation of original experiments."""
+"""Checks for workflow entry points and repository layout."""
 
 import ast
 from contextlib import redirect_stdout
@@ -7,7 +7,6 @@ import io
 import json
 import os
 from pathlib import Path
-import subprocess
 import sys
 import unittest
 from unittest.mock import patch
@@ -17,67 +16,9 @@ import yaml
 from scripts.workflows import run_simulations as simulations
 
 ROOT = Path(__file__).resolve().parents[1]
-BASELINE = "4a2ff4a"
-# The simulation scripts corrected by the IC audit (build_geometries, run_dft, run_md,
-# run_neb, run_tddft, run_co2rr_pathways) are deliberately excluded; their physics is
-# covered by tests/test_geometry.py, tests/test_dft_*.py, tests/test_md_run.py,
-# tests/test_neb_*.py, tests/test_tddft_run.py and tests/test_co2rr_*.py.
-# The SVM, QSVM, IBM QSVM and benchmark scripts are excluded too: they now split
-# and cross-validate by trajectory group; see tests/test_models_grouped_split.py.
-SOURCES = {
-}
-
-
-def relocated_source(name, source):
-    source = source.replace("from utils.timer import", "from scripts.common.timer import")
-    source = source.replace("from project_config import", "from scripts.common.project_config import")
-    source = source.replace("from run_dft import", "from scripts.simulations.dft.run_dft import")
-    if name == "run_benchmarks.py":
-        source = source.replace("script_dir = Path(__file__).resolve().parent",
-                                "script_dir = Path(__file__).resolve().parent.parent")
-        for filename, folder in [("classical_svm_baseline.py", "ml"),
-                                 ("qsvm_baseline.py", "qml"), ("qsvm_ibm_hardware.py", "qml_ibm")]:
-            source = source.replace(f'script_dir / "{filename}"', f'script_dir / "{folder}" / "{filename}"')
-    return source
-
-
-def scientific_ast(name, source):
-    """Check scientific code independently of output-name construction."""
-    tree = ast.parse(source)
-    for node in tree.body:
-        if isinstance(node, ast.FunctionDef) and node.name == "make_run_dir":
-            node.body = [ast.Pass()]
-        if name == "run_benchmarks.py" and isinstance(node, ast.FunctionDef) and node.name == "main":
-            body = []
-            for statement in node.body:
-                if isinstance(statement, ast.Assign) and len(statement.targets) == 1:
-                    target = statement.targets[0]
-                    if isinstance(target, ast.Name) and target.id == "index":
-                        continue
-                    if isinstance(target, ast.Name) and target.id == "suite_dir":
-                        statement.value = ast.Constant("output_directory")
-                if isinstance(statement, ast.While) and "args.output_root" in ast.unparse(statement.test):
-                    continue
-                if isinstance(statement, ast.Expr) and isinstance(statement.value, ast.Call):
-                    call = statement.value
-                    if isinstance(call.func, ast.Attribute) and ast.unparse(call.func) == "suite_dir.mkdir":
-                        call.keywords = [kw for kw in call.keywords if kw.arg != "exist_ok"]
-                body.append(statement)
-            node.body = body
-    return ast.dump(tree)
 
 
 class OrganizationTests(unittest.TestCase):
-    def test_original_scientific_sources_preserved(self):
-        for original, current in SOURCES.items():
-            with self.subTest(source=original):
-                # This path addresses the historical Git tree, not the filesystem.
-                baseline = subprocess.check_output(
-                    ["git", "show", f"{BASELINE}:qml-co2-splitting-mo/{original}"], cwd=ROOT, text=True)
-                expected = scientific_ast(original, relocated_source(original, baseline))
-                actual = scientific_ast(original, (ROOT / current).read_text())
-                self.assertEqual(actual, expected)
-
     def test_python_syntax(self):
         for path in (ROOT / "scripts").rglob("*.py"):
             with self.subTest(path=path):
@@ -153,6 +94,31 @@ class OrganizationTests(unittest.TestCase):
         self.assertEqual(config["execution"]["mpi"]["processes"], 6)
         self.assertNotIn("random_seed", config["methods"]["md"])
         self.assertEqual(config["execution"]["mpi"]["extra_args"], ["--mca", "btl", "self,vader"])
+
+
+def test_failed_benchmark_writes_report_and_exits_nonzero(tmp_path, monkeypatch):
+    import csv
+
+    import pytest
+
+    from scripts.models.benchmarks import run_benchmarks
+
+    dataset = ROOT / "data/generated/zno_ic_final_datasets/multitech/md_window_unique_dataset.csv"
+    monkeypatch.setattr(sys, "argv", [
+        "run_benchmarks", "--models", "qsvm", "--csv", str(dataset),
+        "--qsvm-scalers", "minmax", "--output-root", str(tmp_path), "--fail-fast",
+    ])
+    monkeypatch.setattr(
+        run_benchmarks, "run_streaming", lambda *args: (1, None, "failed", 0.0),
+    )
+
+    with pytest.raises(SystemExit, match=r"model command\(s\) failed"):
+        run_benchmarks.main()
+
+    with (tmp_path / "benchmark_01" / "benchmark_summary.csv").open() as handle:
+        records = list(csv.DictReader(handle))
+    assert [row["status"] for row in records] == ["failed"]
+
 
 if __name__ == "__main__":
     unittest.main()

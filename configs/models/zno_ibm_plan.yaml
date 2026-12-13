@@ -7,8 +7,7 @@ project:
 input:
   # Grouped MD-window dataset of a dataset run: data/generated/<dataset-run-id>/...
   # Override with --dataset. Every row must carry 'group' (material/site/seed);
-  # train/test and CV keep each trajectory on one side. The legacy
-  # zno_existing_v1 dataset has no group column and is rejected.
+  # train/test and CV keep each trajectory on one side.
   dataset: data/generated/zno_ic_final_datasets/multitech/md_window_unique_dataset.csv
   label: label_site_id
   # Independent-trajectory column. Documentation only: run_benchmarks.py uses
@@ -40,9 +39,9 @@ common:
 
 svm:
   kernels: [rbf]
-  # Same preprocessing as the QSVM (power transform, MinMax to [0, pi]) so the
-  # models differ only in the kernel.
-  scalers: [power_minmax]
+  # Use the same training-fold MinMax scaling for SVM and QSVM. Small grouped
+  # folds can make a fitted power transform numerically unstable.
+  scalers: [minmax]
   gamma: scale
   degree: 3
   # Grouped CV folds (StratifiedGroupKFold) on the training trajectories,
@@ -52,7 +51,7 @@ svm:
   cv_folds: 5
 
 qsvm:
-  scalers: [power_minmax]
+  scalers: [minmax]
   entanglements: [linear]
   reps: [1]
   qubits: [0]

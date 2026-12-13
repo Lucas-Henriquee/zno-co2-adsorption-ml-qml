@@ -1,13 +1,10 @@
 # Results
 
-| Path | Content |
+| Path | Contents |
 | --- | --- |
-| `simulations/<run-id>/` | Simulation runs ([layout](simulations/README.md)) |
-| `models/<run-id>/` | Model runs ([layout](models/README.md)) |
-| `analyses/<run-id>/` | Analysis runs ([layout](analyses/README.md)) |
-| `workflows/<run-id>/` | `run_all.sh` manifests and stage logs |
-| `_invalid_ic_v1/` | First campaign, invalid ([README](_invalid_ic_v1/README.md)) |
-| `_local_archive_pre_audit/` | Untracked local runs made before the 2026-10 audit, invalid; ignored by Git |
+| [Simulation runs](simulations/README.md) | Geometry, DFT, TDDFT, CO₂ reduction, AIMD and NEB outputs |
+| [Site-memory study](analyses/site_memory/) | Features, predictions, per-window statistics, IBM kernels and figures |
+| [Atomistic figures](analyses/zno_ic_final_paper_v2/paper/) | Figures and data from the reference simulation analysis |
+| [Model runs](models/README.md) | Output layout for newly generated model runs |
 
-Run directories are ignored by Git. Manuscript figures must be regenerated from new
-runs ([docs/figures.md](../docs/figures.md)).
+The manuscript runs are versioned here. New run directories are ignored by Git.

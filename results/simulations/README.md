@@ -19,6 +19,4 @@ One directory per run of `./run_simulations.sh` (or
 └── failed_attempts/        # only after --resume --retry-failed
 ```
 
-Method directories exist only for the selected methods. Run directories are ignored by
-Git (GPAW outputs are large). Do not combine files of runs with different configuration
-hashes.
+Method directories exist only for the selected methods. The manuscript runs are tracked; new run directories are ignored by Git. For reproduction settings, use the configuration stored with each run.
