@@ -20,12 +20,12 @@ GPAW in dry-run mode only.
 ```bash
 RUN=results/simulations/<run-id>
 DATASET=data/generated/<dataset-run-id>/multitech/md_window_unique_dataset.csv
-./run_simulations.sh all --dry-run
-./run_analysis.sh science --scientific-results $RUN --dry-run
-./run_analysis.sh paper --scientific-results $RUN --dry-run
-./run_datasets.sh tddft multitech --source-results $RUN --dry-run
-./run_models.sh local --dataset $DATASET --dry-run
-./run_models.sh ibm-plan --config configs/models/zno_ibm_plan.yaml --dataset $DATASET --dry-run
+bin/run_simulations.sh all --dry-run
+bin/run_analysis.sh science --scientific-results $RUN --dry-run
+bin/run_analysis.sh paper --scientific-results $RUN --dry-run
+bin/run_datasets.sh tddft multitech --source-results $RUN --dry-run
+bin/run_models.sh local --dataset $DATASET --dry-run
+bin/run_models.sh ibm-plan --config configs/models/zno_ibm_plan.yaml --dataset $DATASET --dry-run
 ```
 
 Each command must end with `[dry-run] Validation completed`. The downstream commands
@@ -35,7 +35,7 @@ Nothing is simulated, trained or submitted.
 ## 3. Local workflow on a saved simulation run
 
 ```bash
-./run_all.sh --run-id manual_local_01 \
+bin/run_all.sh --run-id manual_local_01 \
   --source-results $RUN \
   --dataset-config configs/datasets/zno_existing_results.yaml \
   --model-config configs/models/zno_local.yaml \
@@ -51,7 +51,7 @@ Produces science tables, datasets, SVM/QSVM results and model figures.
 ## 4. IBM plan
 
 ```bash
-./run_models.sh ibm-plan --config configs/models/zno_ibm_plan.yaml \
+bin/run_models.sh ibm-plan --config configs/models/zno_ibm_plan.yaml \
   --dataset data/generated/manual_local_01/multitech/md_window_unique_dataset.csv \
   --run-id manual_ibm_plan_01
 ```
@@ -64,7 +64,7 @@ Needs no account and does not validate hardware access. Real submission:
 Runs every method at the production settings; MD and NEB can run for days.
 
 ```bash
-./run_simulations.sh all --run-id manual_simulation_01
+bin/run_simulations.sh all --run-id manual_simulation_01
 ```
 
 Check `results/simulations/manual_simulation_01/run_manifest.json` and the method logs.

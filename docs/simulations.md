@@ -1,15 +1,15 @@
 # Simulations
 
-`run_simulations.sh` (or `python -m scripts.workflows.run_simulations` inside the
+`bin/run_simulations.sh` (or `python -m scripts.workflows.run_simulations` inside the
 simulation environment) runs the GPAW methods of `scripts/simulations/` into an
 isolated run directory, `results/simulations/<run-id>/`.
 
 ```bash
-./run_simulations.sh all --dry-run
-./run_simulations.sh dft --run-id zno_dft_01
-./run_simulations.sh dft tddft --run-id zno_optical_01
-./run_simulations.sh md neb --run-id zno_dynamics_01
-./run_simulations.sh all --run-id zno_dft_01 --resume
+bin/run_simulations.sh all --dry-run
+bin/run_simulations.sh dft --run-id zno_dft_01
+bin/run_simulations.sh dft tddft --run-id zno_optical_01
+bin/run_simulations.sh md neb --run-id zno_dynamics_01
+bin/run_simulations.sh all --run-id zno_dft_01 --resume
 ```
 
 Environment selection: [environments/README.md](../environments/README.md).
@@ -54,7 +54,7 @@ Prerequisites are added automatically: `geometry` -> `dft` -> {`tddft`, `co2rr`,
   If the recorded name differs (`environment` in `run_manifest.json`) but it is the
   same environment, set `QML_ZNO_ACTIVE_ENVIRONMENT=<recorded name>`.
 - `run_simulations` writes only the method outputs. The CO₂RR corrections, NEB tables
-  and MD trajectory analysis are analysis methods (`run_analysis.sh science` or
+  and MD trajectory analysis are analysis methods (`bin/run_analysis.sh science` or
   `paper`, [analysis](analysis.md)).
 - One invocation per run: `run_simulations` holds an exclusive lock on
   `<run>/.run_simulations.lock` until it exits. A second invocation on the same run
@@ -154,7 +154,7 @@ reference YAML except for `dispersion: d3bj`. Run only the NEB, which pulls in g
 and DFT:
 
 ```bash
-./run_simulations.sh neb --config configs/simulations/zno_d3_stage1.yaml --run-id zno_d3_stage1
+bin/run_simulations.sh neb --config configs/simulations/zno_d3_stage1.yaml --run-id zno_d3_stage1
 ```
 
 ## Optional: relax a NEB image

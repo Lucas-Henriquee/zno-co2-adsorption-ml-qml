@@ -43,7 +43,7 @@ The saved runs include the inputs used for analysis. GPAW checkpoints and verbos
 ## Tests
 
 ```bash
-python -m pip install -r requirements-dev.txt
+python -m pip install -r environments/requirements-dev.txt
 python -m pytest tests -q
 ```
 

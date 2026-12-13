@@ -9,7 +9,7 @@ AIMD runs (500 + 500 steps) for the site-memory analysis: 100 K with seeds 1234,
 rules: [docs/simulations.md](../../docs/simulations.md).
 
 ```bash
-./run_simulations.sh all --dry-run
+bin/run_simulations.sh all --dry-run
 ```
 
 - Every run copies the file to `results/simulations/<run-id>/config.yaml`; a resumed run

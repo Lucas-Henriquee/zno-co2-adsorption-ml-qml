@@ -5,9 +5,9 @@ The project separates GPAW simulations from analysis and quantum machine learnin
 | Task | Environment |
 | --- | --- |
 | Datasets, saved-data analysis and figures | Python 3.10+ with `requirements.txt` |
-| Site-memory QSVMs and IBM workflows | [modeling.yaml](modeling.yaml), or `requirements-modeling.txt` |
+| Site-memory QSVMs and IBM workflows | [modeling.yaml](modeling.yaml), or [requirements-modeling.txt](requirements-modeling.txt) |
 | GPAW simulations and the simulation notebook | [simulation.yaml](simulation.yaml), with Python 3.10, GPAW 25.7 and Open MPI |
-| Tests | `requirements-dev.txt`; install the modeling profile to exercise the real Qiskit backend |
+| Tests | [requirements-dev.txt](requirements-dev.txt); install the modeling profile to exercise the real Qiskit backend |
 
 For analysis from a virtual environment:
 

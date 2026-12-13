@@ -20,11 +20,11 @@ Validate an environment without running a scientific calculation.
 
 Profiles:
   simulation    GPAW, ASE, PAW datasets, compiled features, and the APIs the
-                simulation scripts use (run_simulations.sh, notebooks)
+                simulation scripts use (bin/run_simulations.sh, notebooks)
   analysis      numpy, scipy, pandas, matplotlib, PyYAML, and ASE
-                (run_analysis.sh; also enough for run_datasets.sh)
+                (bin/run_analysis.sh; also enough for bin/run_datasets.sh)
   modeling      analysis packages plus scikit-learn and the Qiskit stack
-                (run_models.sh, run_all.sh)
+                (bin/run_models.sh, bin/run_all.sh)
 
 Options:
   --env NAME|PATH  Environment to check, by name or prefix path. Default: the

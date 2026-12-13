@@ -147,7 +147,8 @@ def requirement_packages(filename: str) -> dict[str, list[str]]:
 
 
 ENVIRONMENT_FILES = ("simulation.yaml", "modeling.yaml")
-REQUIREMENT_FILES = ("requirements.txt", "requirements-modeling.txt", "requirements-dev.txt")
+REQUIREMENT_FILES = ("requirements.txt", "environments/requirements-modeling.txt",
+                     "environments/requirements-dev.txt")
 
 
 class EnvironmentFilesTest(unittest.TestCase):
@@ -196,7 +197,7 @@ class EnvironmentFilesTest(unittest.TestCase):
         cases = {
             "requirements.txt": ("scripts/analysis", "scripts/visualization", "scripts/datasets",
                                  "scripts/common", "scripts/workflows"),
-            "requirements-modeling.txt": ("scripts",),
+            "environments/requirements-modeling.txt": ("scripts",),
         }
         for filename, directories in cases.items():
             with self.subTest(filename=filename):
@@ -204,7 +205,7 @@ class EnvironmentFilesTest(unittest.TestCase):
                 used = set(imports_in(*directories)) - GPAW_ONLY
                 missing = sorted(m for m in used if package_for(m) not in provided)
                 self.assertEqual(missing, [])
-        provided = set(requirement_packages("requirements-dev.txt"))
+        provided = set(requirement_packages("environments/requirements-dev.txt"))
         # qiskit imports in tests are optional (skipped or guarded when absent).
         test_imports = set(imports_in("tests")) - GPAW_ONLY - {"qiskit", "qiskit_machine_learning"}
         self.assertEqual(sorted(m for m in test_imports if package_for(m) not in provided), [])
@@ -224,7 +225,7 @@ class EnvironmentFilesTest(unittest.TestCase):
 
         checks = (
             ("requirements.txt", ("modeling.yaml", "simulation.yaml")),
-            ("requirements-modeling.txt", ("modeling.yaml",)),
+            ("environments/requirements-modeling.txt", ("modeling.yaml",)),
         )
         for requirements, environments in checks:
             pip = requirement_packages(requirements)
@@ -247,7 +248,7 @@ class EnvironmentFilesTest(unittest.TestCase):
 
 class ShellScriptsTest(unittest.TestCase):
     def shell_scripts(self) -> list[Path]:
-        return [*sorted(ROOT.glob("*.sh")), *sorted((ROOT / "scripts").rglob("*.sh")),
+        return [*sorted((ROOT / "bin").glob("*.sh")), *sorted((ROOT / "scripts").rglob("*.sh")),
                 *sorted((ROOT / "notebooks").glob("*.sh"))]
 
     def test_shell_scripts_parse(self):
@@ -287,12 +288,12 @@ class ShellScriptsTest(unittest.TestCase):
         if bash is None:
             self.skipTest("bash is not available")
         env = {**os.environ, "QML_ZNO_CONDA": "/nonexistent/conda"}
-        for path in sorted(ROOT.glob("run_*.sh")):
+        for path in sorted((ROOT / "bin").glob("run_*.sh")):
             with self.subTest(launcher=path.name):
                 result = subprocess.run([bash, str(path), "--help"], capture_output=True, text=True,
                                         env=env, cwd=ROOT, timeout=60)
                 self.assertEqual(result.returncode, 0, result.stderr)
-                self.assertIn(f"Usage: ./{path.name}", result.stdout)
+                self.assertIn(f"Usage: bin/{path.name}", result.stdout)
                 self.assertIn("python -m scripts.workflows.", result.stdout)
 
     def test_no_capture_output_for_conda_and_mamba1_only(self):

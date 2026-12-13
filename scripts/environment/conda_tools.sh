@@ -130,12 +130,12 @@ wants_help() {
   return 1
 }
 
-# Usage of a root launcher (no conda needed), then exit 0. When a manager and the
+# Usage of a launcher in bin/ (no conda needed), then exit 0. When a manager and the
 # environment exist, the workflow's own --help follows.
 launcher_help() {
   local environment="$1" profile="$2" module="$3"
   shift 3
-  echo "Usage: ./$(basename "$0") [ARGUMENTS...]"
+  echo "Usage: bin/$(basename "$0") [ARGUMENTS...]"
   echo
   echo "Runs 'python -m ${module} ARGUMENTS...' in the conda environment '${environment}'."
   echo "Select another environment with the variable in environments/README.md; create it"
@@ -150,7 +150,7 @@ launcher_help() {
   exit 0
 }
 
-# Root launchers: check the modules ($2, space separated) in the environment ($1), record
+# Launchers in bin/: check the modules ($2, space separated) in the environment ($1), record
 # the environment for the run manifest, then replace this shell by `python -m $4 ...`.
 # $3 is the setup/check profile named in the messages. -h/--help: launcher_help.
 launch_in_env() {

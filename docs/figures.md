@@ -7,7 +7,7 @@ submits IBM jobs.
 ## Paper (simulation run)
 
 ```bash
-./run_analysis.sh paper --scientific-results results/simulations/<run-id> --run-id <run-id>_paper
+bin/run_analysis.sh paper --scientific-results results/simulations/<run-id> --run-id <run-id>_paper
 ```
 
 Every file in A/`paper/` is listed in `figure_registry.csv` (producer, inputs, sha256);
@@ -69,7 +69,7 @@ from the paper stage above.
 ## Model run
 
 ```bash
-./run_analysis.sh models --model-run results/models/<run-id> --run-id <run-id>_figures
+bin/run_analysis.sh models --model-run results/models/<run-id> --run-id <run-id>_figures
 ```
 
 `plot_current_model_results.py` renders the local model comparison and confusion

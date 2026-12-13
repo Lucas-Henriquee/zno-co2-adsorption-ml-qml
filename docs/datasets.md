@@ -1,14 +1,14 @@
 # Datasets
 
-`run_datasets.sh` builds datasets from one simulation run into
+`bin/run_datasets.sh` builds datasets from one simulation run into
 `data/generated/<run-id>/`. Configuration: `configs/datasets/zno_existing_results.yaml`;
 inputs, outputs and block selection: [configs/datasets/README.md](../configs/datasets/README.md).
 
 ```bash
 RUN=results/simulations/<run-id>
-./run_datasets.sh tddft multitech --source-results $RUN --dry-run
-./run_datasets.sh tddft multitech --source-results $RUN --run-id zno_descriptors_01
-./run_datasets.sh all --source-results $RUN --run-id zno_descriptors_02
+bin/run_datasets.sh tddft multitech --source-results $RUN --dry-run
+bin/run_datasets.sh tddft multitech --source-results $RUN --run-id zno_descriptors_01
+bin/run_datasets.sh all --source-results $RUN --run-id zno_descriptors_02
 ```
 
 | Option | Effect |

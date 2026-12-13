@@ -1,20 +1,20 @@
 # Analysis
 
-`run_analysis.sh` builds tables and figures from one simulation run (and, for `models`,
+`bin/run_analysis.sh` builds tables and figures from one simulation run (and, for `models`,
 one model run) into a new directory `results/analyses/<run-id>/`. One configuration,
 `configs/analysis/zno_current.yaml`, is the default for every method
 ([keys](../configs/analysis/README.md)).
 
 ```bash
 RUN=results/simulations/<run-id>
-./run_analysis.sh paper --scientific-results $RUN --dry-run
-./run_analysis.sh paper --scientific-results $RUN --run-id zno_paper_01
-./run_analysis.sh science --scientific-results $RUN --run-id zno_science_01
-./run_analysis.sh models --model-run results/models/<run-id> --run-id zno_models_analysis_01
+bin/run_analysis.sh paper --scientific-results $RUN --dry-run
+bin/run_analysis.sh paper --scientific-results $RUN --run-id zno_paper_01
+bin/run_analysis.sh science --scientific-results $RUN --run-id zno_science_01
+bin/run_analysis.sh models --model-run results/models/<run-id> --run-id zno_models_analysis_01
 ```
 
 `python -m scripts.workflows.run_analysis` takes the same arguments in an environment
-that already has the analysis packages. `./run_analysis.sh --help` works without conda.
+that already has the analysis packages. `bin/run_analysis.sh --help` works without conda.
 
 ## Aliases
 

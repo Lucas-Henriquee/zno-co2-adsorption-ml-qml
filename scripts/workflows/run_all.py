@@ -64,16 +64,16 @@ def build_plan(args):
     model_analysis = outputs["analysis"].with_name(args.run_id + "_models")
     commands = []
     if args.simulate:
-        commands.append(("simulations", [str(ROOT / "run_simulations.sh"), "all", "--config",
+        commands.append(("simulations", [str(ROOT / "bin/run_simulations.sh"), "all", "--config",
                                          str(configs["simulation"]), "--run-id", args.run_id]))
     commands.extend([
-        ("science", [str(ROOT / "run_analysis.sh"), "science", "--config", str(configs["analysis"]),
+        ("science", [str(ROOT / "bin/run_analysis.sh"), "science", "--config", str(configs["analysis"]),
                      "--scientific-results", str(science), "--run-id", science_analysis.name]),
-        ("datasets", [str(ROOT / "run_datasets.sh"), "all", "--config", str(configs["dataset"]),
+        ("datasets", [str(ROOT / "bin/run_datasets.sh"), "all", "--config", str(configs["dataset"]),
                       "--source-results", str(science), "--run-id", args.run_id]),
-        ("models", [str(ROOT / "run_models.sh"), "local", "--config", str(configs["model"]),
+        ("models", [str(ROOT / "bin/run_models.sh"), "local", "--config", str(configs["model"]),
                     "--dataset", str(outputs["dataset"] / relative), "--run-id", args.run_id]),
-        ("model_analysis", [str(ROOT / "run_analysis.sh"), "models", "--config", str(configs["analysis"]),
+        ("model_analysis", [str(ROOT / "bin/run_analysis.sh"), "models", "--config", str(configs["analysis"]),
                             "--model-run", str(outputs["model"]), "--run-id", model_analysis.name]),
     ])
     destinations = [outputs["dataset"], outputs["model"], science_analysis, model_analysis]

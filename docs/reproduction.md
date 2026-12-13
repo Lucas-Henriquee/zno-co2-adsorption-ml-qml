@@ -1,12 +1,12 @@
 # Combined workflow
 
-`run_all.sh` chains the stage launchers for one run ID: science analysis, datasets,
+`bin/run_all.sh` chains the stage launchers for one run ID: science analysis, datasets,
 local models, model analysis, optionally preceded by new simulations. It runs in
 `QML_ZNO_MODEL_ENV`; each stage launcher uses its own environment variable
 ([environments/README.md](../environments/README.md)).
 
 ```bash
-./run_all.sh --run-id local_reproduction_01 \
+bin/run_all.sh --run-id local_reproduction_01 \
   --source-results results/simulations/<run-id> \
   --dataset-config configs/datasets/zno_existing_results.yaml \
   --model-config configs/models/zno_local.yaml \
@@ -20,10 +20,10 @@ validate inputs that later stages generate.
 
 | Stage | Command | Output |
 | --- | --- | --- |
-| Science analysis | `run_analysis.sh science` | `results/analyses/<ID>_science/` |
-| Datasets | `run_datasets.sh all`, ranking from the science analysis | `data/generated/<ID>/` |
-| Local SVM and QSVM | `run_models.sh local` on `--model-dataset` | `results/models/<ID>/` |
-| Model analysis | `run_analysis.sh models` | `results/analyses/<ID>_models/` |
+| Science analysis | `bin/run_analysis.sh science` | `results/analyses/<ID>_science/` |
+| Datasets | `bin/run_datasets.sh all`, ranking from the science analysis | `data/generated/<ID>/` |
+| Local SVM and QSVM | `bin/run_models.sh local` on `--model-dataset` | `results/models/<ID>/` |
+| Model analysis | `bin/run_analysis.sh models` | `results/analyses/<ID>_models/` |
 
 - `--run-id` and the dataset, model and analysis configs are required. The plan is
   refused when any stage output of that run ID already exists.
@@ -43,7 +43,7 @@ Replace `--source-results results/simulations/<run-id>` with:
 --simulate --simulation-config configs/simulations/zno_production.yaml
 ```
 
-This first runs `run_simulations.sh all` into `results/simulations/<ID>/`
+This first runs `bin/run_simulations.sh all` into `results/simulations/<ID>/`
 ([simulations.md](simulations.md)).
 
 ## Reproducing a specific result

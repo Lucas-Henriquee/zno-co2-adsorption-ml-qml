@@ -1,6 +1,6 @@
 # Model runs
 
-One directory per run of `./run_models.sh`.
+One directory per run of `bin/run_models.sh`.
 
 ```text
 <run-id>/

@@ -1,4 +1,4 @@
-# GPAW/ASE/MPI environment for run_simulations.sh and the notebooks. It also has the
+# GPAW/ASE/MPI environment for bin/run_simulations.sh and the notebooks. It also has the
 # analysis packages, so QML_ZNO_ANALYSIS_ENV may point at it.
 # Solves on linux-64, linux-aarch64 and osx-64. GPAW 25.7 has no osx-arm64 build:
 # on Apple Silicon setup_environment.sh builds it from osx-64 (CONDA_SUBDIR=osx-64).

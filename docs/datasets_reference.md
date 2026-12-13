@@ -1,7 +1,7 @@
 # Dataset and feature reference
 
 Columns written by `scripts/datasets/prepare_multitech_dataset.py` (method `multitech`
-of `run_datasets.sh`). Inputs and options: [configs/datasets/README.md](../configs/datasets/README.md).
+of `bin/run_datasets.sh`). Inputs and options: [configs/datasets/README.md](../configs/datasets/README.md).
 Feature sets used by the models: [configs/models/README.md](../configs/models/README.md).
 
 ## Datasets

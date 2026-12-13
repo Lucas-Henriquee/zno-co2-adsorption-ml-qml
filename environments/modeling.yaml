@@ -1,5 +1,5 @@
-# Datasets, analyses, classical ML, local QML and IBM Runtime (run_datasets.sh,
-# run_analysis.sh, run_models.sh, run_all.sh). No GPAW. Solves on Linux, macOS
+# Datasets, analyses, classical ML, local QML and IBM Runtime (bin/run_datasets.sh,
+# bin/run_analysis.sh, bin/run_models.sh, bin/run_all.sh). No GPAW. Solves on Linux, macOS
 # (Intel and Apple Silicon) and Windows; the launchers need bash (WSL on Windows).
 name: qml-zno-modeling
 

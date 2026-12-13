@@ -1,15 +1,15 @@
 # Models
 
-`run_models.sh` runs classical SVM, local QSVM, IBM planning and IBM submission on one
+`bin/run_models.sh` runs classical SVM, local QSVM, IBM planning and IBM submission on one
 dataset into `results/models/<run-id>/`. Configuration and evaluation protocol:
 [configs/models/README.md](../configs/models/README.md).
 
 ```bash
 DATASET=data/generated/<run-id>/multitech/md_window_unique_dataset.csv
-./run_models.sh local --dataset $DATASET --dry-run
-./run_models.sh local --dataset $DATASET --run-id zno_md3_local_01
-./run_models.sh svm --dataset $DATASET --run-id zno_md3_svm_01
-./run_models.sh qsvm --dataset $DATASET --run-id zno_md3_qsvm_01
+bin/run_models.sh local --dataset $DATASET --dry-run
+bin/run_models.sh local --dataset $DATASET --run-id zno_md3_local_01
+bin/run_models.sh svm --dataset $DATASET --run-id zno_md3_svm_01
+bin/run_models.sh qsvm --dataset $DATASET --run-id zno_md3_qsvm_01
 ```
 
 | Method | Run |
@@ -35,16 +35,16 @@ With `evaluation.protocol: grouped_27` (default in `zno_local.yaml`) `svm`, `qsv
 ## IBM
 
 ```bash
-./run_models.sh ibm-plan --config configs/models/zno_ibm_plan.yaml \
+bin/run_models.sh ibm-plan --config configs/models/zno_ibm_plan.yaml \
   --dataset $DATASET --run-id zno_ibm_plan_01
-./run_models.sh ibm --config configs/models/zno_ibm_plan.yaml \
+bin/run_models.sh ibm --config configs/models/zno_ibm_plan.yaml \
   --dataset $DATASET --backend BACKEND_NAME --submit-ibm --run-id zno_ibm_hw_01
 ```
 
 - `ibm` needs `--submit-ibm` and a backend (`--backend` or `ibm.backend`).
 - No tokens, API keys or instance credentials in YAML; use a saved Qiskit Runtime
   account ([how to save one](analysis.md#ibm-quantum-account-once-per-machine)).
-- IBM execution is never part of `run_all.sh`.
+- IBM execution is never part of `bin/run_all.sh`.
 
 ## Scope
 
