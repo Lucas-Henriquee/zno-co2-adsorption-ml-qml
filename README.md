@@ -12,9 +12,9 @@ The study asks whether three starting configurations of CO₂ on ZnO(10-10), top
 
 ## Main results
 
-- The three configurations are nearly linear and physisorbed. Their adsorption energies differ by less than 0.07 eV with PBE and with PBE-D3(BJ), and no migration barrier was resolved along the NEB paths examined.
-- The classical SVM recovers the starting configuration for 320 fs at 300 K and for at least 1 ps at 100 K.
-- The standard quantum-kernel SVM loses the site information earlier; widening the kernel or changing the entanglement extends its memory.
+- The three configurations are nearly linear and physisorbed. The adsorption energy spread is below 0.07 eV with PBE and below 0.05 eV with PBE-D3(BJ). The dispersion correction strengthens adsorption by 0.12–0.22 eV. No migration barrier was resolved along the NEB paths examined.
+- The classical SVM recovers the starting configuration above random guessing through 320 fs at 300 K, during equilibration, and for at least 1 ps at 100 K.
+- The standard quantum-kernel SVM loses site information earlier. Widening its kernel or changing the entanglement extends site memory.
 - In 25 hardware runs, the hardware and ideal quantum-kernel SVMs differ by at most two correct classifications out of 18 trajectories. The results show no quantum advantage for this task.
 
 ## Quick start
@@ -32,7 +32,7 @@ python -m scripts.workflows.run_analysis paper \
   --run-id zno_paper_reproduction
 ```
 
-`zno_ic_final` is the reference simulation run of the manuscript. Choose a new run ID to repeat the analysis; the paper workflow writes its figures and tables to `results/analyses/zno_paper_reproduction/paper/`.
+`zno_ic_final` is the reference simulation run. Use a new run ID for each analysis. The command above writes figures and tables to `results/analyses/zno_paper_reproduction/paper/` and refreshes the per-frame AIMD descriptor CSVs in the selected simulation run.
 
 ## Saved results
 
