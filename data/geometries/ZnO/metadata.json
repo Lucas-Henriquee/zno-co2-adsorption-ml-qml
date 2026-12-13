@@ -33,17 +33,17 @@
     ]
   },
   "generated_structures": {
-    "clean_slab": "/home/lucas/Music/QML_ZnO/data/geometries/ZnO/clean_slab.traj",
-    "clean_slab_cif": "/home/lucas/Music/QML_ZnO/data/geometries/ZnO/clean_slab.cif",
-    "top_metal": "/home/lucas/Music/QML_ZnO/data/geometries/ZnO/co2_top_metal.traj",
-    "top_metal_cif": "/home/lucas/Music/QML_ZnO/data/geometries/ZnO/co2_top_metal.cif",
-    "top_oxygen": "/home/lucas/Music/QML_ZnO/data/geometries/ZnO/co2_top_oxygen.traj",
-    "top_oxygen_cif": "/home/lucas/Music/QML_ZnO/data/geometries/ZnO/co2_top_oxygen.cif",
-    "bridge": "/home/lucas/Music/QML_ZnO/data/geometries/ZnO/co2_bridge.traj",
-    "bridge_cif": "/home/lucas/Music/QML_ZnO/data/geometries/ZnO/co2_bridge.cif",
-    "carbonate": "/home/lucas/Music/QML_ZnO/data/geometries/ZnO/co2_carbonate.traj",
-    "carbonate_cif": "/home/lucas/Music/QML_ZnO/data/geometries/ZnO/co2_carbonate.cif",
-    "tridentate": "/home/lucas/Music/QML_ZnO/data/geometries/ZnO/co2_tridentate.traj",
-    "tridentate_cif": "/home/lucas/Music/QML_ZnO/data/geometries/ZnO/co2_tridentate.cif"
+    "clean_slab": "clean_slab.traj",
+    "clean_slab_cif": "clean_slab.cif",
+    "top_metal": "co2_top_metal.traj",
+    "top_metal_cif": "co2_top_metal.cif",
+    "top_oxygen": "co2_top_oxygen.traj",
+    "top_oxygen_cif": "co2_top_oxygen.cif",
+    "bridge": "co2_bridge.traj",
+    "bridge_cif": "co2_bridge.cif",
+    "carbonate": "co2_carbonate.traj",
+    "carbonate_cif": "co2_carbonate.cif",
+    "tridentate": "co2_tridentate.traj",
+    "tridentate_cif": "co2_tridentate.cif"
   }
 }

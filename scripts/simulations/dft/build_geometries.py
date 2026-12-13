@@ -190,9 +190,10 @@ def save_material_geometries(material: str) -> None:
         "material": material,
         "miller_index": list(spec.miller_index),
         "site_positions_angstrom": {},
+        # File names relative to this metadata.json, so the file does not record local paths.
         "generated_structures": {
-            "clean_slab": str(clean_traj_path),
-            "clean_slab_cif": str(clean_cif_path),
+            "clean_slab": clean_traj_path.name,
+            "clean_slab_cif": clean_cif_path.name,
         },
     }
 
@@ -203,8 +204,8 @@ def save_material_geometries(material: str) -> None:
         write(case_traj_path, case_atoms)
         write(case_cif_path, case_atoms)
         metadata["site_positions_angstrom"][site_name] = _as_float_list(sites[site_name])
-        metadata["generated_structures"][site_name] = str(case_traj_path)
-        metadata["generated_structures"][f"{site_name}_cif"] = str(case_cif_path)
+        metadata["generated_structures"][site_name] = case_traj_path.name
+        metadata["generated_structures"][f"{site_name}_cif"] = case_cif_path.name
 
     with (material_dir / "metadata.json").open("w", encoding="utf-8") as handle:
         json.dump(metadata, handle, indent=2)
