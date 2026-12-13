@@ -1,4 +1,0 @@
-material,site,tddft_status,tddft_mode,error_message,co2_isolated_first_excitation_ev,co2_isolated_onset_ev,co2_isolated_peak_ev,co2_isolated_peak_f,co2_isolated_total_f,co2_isolated_num_transitions,co2_isolated_num_transitions_computed,trk_sum,trk_valence_electrons,trk_fraction,gs_xc,gs_grid_spacing_ang,gs_box_size_ang,gs_smearing_width_ev,gs_nbands,gs_converged_bands,lr_energy_window_ev,osc_threshold,max_transitions
-ZnO,top_metal,failed,none,KohnShamConvergenceError: Did not converge!  See text output for help.,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,PBE,0.25,18.0,0.1,68,68,30.0,0.001,50
-ZnO,top_oxygen,failed,none,KohnShamConvergenceError: Did not converge!  See text output for help.,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,PBE,0.25,18.0,0.1,68,68,30.0,0.001,50
-ZnO,bridge,failed,none,KohnShamConvergenceError: Did not converge!  See text output for help.,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,PBE,0.25,18.0,0.1,68,68,30.0,0.001,50
