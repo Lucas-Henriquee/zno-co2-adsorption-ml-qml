@@ -114,7 +114,7 @@ def merge_results(
             "site": dft_row["site"],
             "final_state": dft_row.get("final_state", ""),
             "adsorption_energy_ev": adsorption_energy,
-            # PBE Kohn-Sham gaps on a Gamma-centred grid; not comparable to 3.37 eV.
+            # PBE Kohn-Sham gaps on a Gamma-centered grid; not comparable to 3.37 eV.
             "clean_band_gap_gamma_ev": clean_gap,
             "adsorbed_band_gap_gamma_ev": adsorbed_gap,
             "pbe_gap_change_ev": adsorbed_gap - clean_gap,
@@ -162,7 +162,7 @@ def write_markdown_report(rows: list[dict[str, float | str]], path: Path) -> Non
     )
     lines.append("")
     lines.append(
-        "Band gaps are PBE Kohn-Sham gaps on a Gamma-centred grid. PBE underestimates "
+        "Band gaps are PBE Kohn-Sham gaps on a Gamma-centered grid. PBE underestimates "
         "the experimental ZnO gap (3.37 eV); use them only to compare sites. TDDFT "
         "values describe the isolated CO2 molecule and are not photocatalyst absorption "
         "energies."

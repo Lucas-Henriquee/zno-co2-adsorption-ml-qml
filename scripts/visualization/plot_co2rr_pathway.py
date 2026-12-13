@@ -5,8 +5,8 @@ The y axis says dG (CHE free energy) or dE (electronic energy only) from the
 summary's energy_basis column; O* is never part of this profile. When the corrected file
 of co2rr_corrections.py exists its variant (default c) is drawn at U = 0 V vs RHE.
 Sites whose COOH* or CO* desorbed ("unbound") or whose relaxed structure is not COOH*/CO*
-("wrong_intermediate", see run_co2rr_pathways.pathway_validity) are drawn in grey
-(wrong intermediates with dotted levels), labelled, and without U_L.
+("wrong_intermediate", see run_co2rr_pathways.pathway_validity) are drawn in gray
+(wrong intermediates with dotted levels), labeled, and without U_L.
 """
 from __future__ import annotations
 
@@ -61,7 +61,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         choices=("grey", "hide"),
         default="grey",
         help="Sites without a valid pathway (COOH*/CO* desorbed, or not COOH*/CO* after relaxation): "
-             "draw greyed and labelled, or leave out.",
+             "draw grayed and labeled, or leave out.",
     )
     parser.add_argument("--output-dir", type=Path, default=RESULTS_DIR / "analysis" / "co2rr")
     parser.add_argument("--material", default="ZnO")
@@ -171,7 +171,7 @@ def main(argv: list[str] | None = None) -> None:
         label = SITE_LABELS.get(str(item["site"]), str(item["site"]))
         level_style = "solid"
         if item["validity"] != VALIDITY_OK:
-            # Not a valid COOH*/CO* pathway: grey, no U_L, behind the valid sites; wrong
+            # Not a valid COOH*/CO* pathway: gray, no U_L, behind the valid sites; wrong
             # intermediates with dotted levels.
             label += f" ({VALIDITY_LABELS.get(str(item['validity']), str(item['validity']))})"
             color, alpha, zorder = "0.6", 0.7, 1

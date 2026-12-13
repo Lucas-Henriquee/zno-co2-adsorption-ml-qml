@@ -13,7 +13,7 @@ they share temperature, time step, log interval and equilibration length.
 
 Samples. In each window, one row per trajectory: the mean of its frames in the window.
 A trajectory is never split across rows of the same window, and every window is
-analysed on its own, so no frame of a test trajectory is used in training.
+analyzed on its own, so no frame of a test trajectory is used in training.
 
 Features (``--features``): geometry of the CO2 only, never the site assignment columns
 (nearest site, lateral distance to a site, lateral displacement), which would leak the
@@ -100,7 +100,7 @@ def parse_args(argv=None) -> argparse.Namespace:
     parser.add_argument("--features", default="geometry3", choices=sorted(FEATURE_SETS))
     parser.add_argument("--window-fs", type=float, default=40.0, help="Window width in fs (default 40 = 2 frames).")
     parser.add_argument("--t-max-fs", type=float, default=None,
-                        help="Last time analysed (default: the shortest trajectory).")
+                        help="Last time analyzed (default: the shortest trajectory).")
     parser.add_argument("--models", nargs="+", default=list(DEFAULT_MODELS), choices=MODELS)
     parser.add_argument("--c", type=float, default=1.0, help="C of every SVM-type model and of the logistic model.")
     parser.add_argument("--qsvm-kernel", default="statevector", choices=["statevector", "zz_exact"],

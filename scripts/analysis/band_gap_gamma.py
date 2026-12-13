@@ -1,4 +1,4 @@
-"""Recompute Kohn-Sham band gaps of a finished DFT run on a Gamma-centred grid.
+"""Recompute Kohn-Sham band gaps of a finished DFT run on a Gamma-centered grid.
 
 Reads the saved .gpw files, so the relaxations are not repeated. The relaxation
 mesh is taken from the run's config.yaml unless --kpts is given.

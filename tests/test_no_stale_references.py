@@ -8,9 +8,9 @@ ROOT = Path(__file__).resolve().parents[1]
 STALE_PATTERNS = (
     "my_analysis",            # hand-renamed CSVs of the first campaign
     "neb_iddp",               # first-campaign NEB folder
-    "deltaG_",                # electronic energies labelled as free energies
+    "deltaG_",                # electronic energies labeled as free energies
     "O_removal",              # O* step summed into the CO2 -> CO profile
-    "tddft_onset_ev",         # TDDFT energies in Hartree labelled as eV
+    "tddft_onset_ev",         # TDDFT energies in Hartree labeled as eV
     "reduction_proxy_score",  # ad hoc score with a -0.70 eV target
     "run_pipeline.py",        # flat-layout pipeline writing into results/
     "TARGET_ADSORPTION_ENERGY_EV",  # screening targets of the frozen first campaign

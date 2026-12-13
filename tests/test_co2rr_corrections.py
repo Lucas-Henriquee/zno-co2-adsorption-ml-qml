@@ -222,7 +222,7 @@ def test_plot_uses_corrected_variant_and_greys_unbound(run_dir):
     profiles, basis = plot.site_profiles(rows, "ZnO", include_unbound=False)
     assert basis == "free_energy_CHE"
     assert [item["site"] for item in profiles] == ["top_metal", "top_oxygen"]
-    # Uncorrected summary: the desorbed site is still recognised from geometry_flags.
+    # Uncorrected summary: the desorbed site is still recognized from geometry_flags.
     with (run_dir / "co2rr_pathway_summary.csv").open() as handle:
         summary = list(csv.DictReader(handle))
     profiles, _ = plot.site_profiles(summary, "ZnO")
@@ -357,7 +357,7 @@ def test_plot_marks_wrong_intermediate(run_dir):
     assert math.isfinite(by_site["top_metal"]["limiting_potential_v"])
     hidden, _ = plot.site_profiles(rows, "ZnO", include_unbound=False)
     assert [item["site"] for item in hidden] == ["top_metal"]
-    # --uncorrected summary: recognised from pathway_validity / geometry_flags.
+    # --uncorrected summary: recognized from pathway_validity / geometry_flags.
     with (run_dir / "co2rr_pathway_summary.csv").open() as handle:
         summary = list(csv.DictReader(handle))
     profiles, _ = plot.site_profiles(summary, "ZnO")

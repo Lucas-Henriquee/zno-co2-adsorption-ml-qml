@@ -69,7 +69,7 @@ ibm:
   # ideal (unchanged): training diagonal K(x,x) fixed to 1, while test entries
   # are noisy hardware estimates (K(x,x) < 1 on hardware). measured: measure the
   # training diagonal; measured_normalized: measure train and test diagonals and
-  # normalise both kernels by sqrt(K(x,x) K(y,y)). Both add circuits.
+  # normalize both kernels by sqrt(K(x,x) K(y,y)). Both add circuits.
   kernel_diagonal: ideal
   qubits: [3]
   shots: [512]

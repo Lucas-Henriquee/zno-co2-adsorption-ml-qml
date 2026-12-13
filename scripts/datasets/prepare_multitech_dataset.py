@@ -315,7 +315,7 @@ def save_dataset(df: pd.DataFrame, path: Path, columns: list[str]) -> None:
 def load_dft_features(results_dir: Path) -> pd.DataFrame:
     """One row per successful DFT calculation, without the exploratory sites.
 
-    Band gaps are PBE Kohn-Sham gaps on a Gamma-centred grid (*_band_gap_gamma_ev).
+    Band gaps are PBE Kohn-Sham gaps on a Gamma-centered grid (*_band_gap_gamma_ev).
     They underestimate the experimental ZnO gap (3.37 eV) and are used only as a
     gap change on CO2 adsorption, never compared with an absorption target.
     """
@@ -519,7 +519,7 @@ def load_md_trajectories(
     ``equilibration_fs`` are discarded instead. A table without a ``seed`` column
     is treated as a single trajectory with group = material/site. When the site
     folder has md_frame_analysis.csv, its ``nearest_site`` and ``desorbed``
-    columns are joined frame by frame (seed, time_fs); frames not analysed yet
+    columns are joined frame by frame (seed, time_fs); frames not analyzed yet
     keep NaN.
     """
     trajectories: list[dict] = []
@@ -586,7 +586,7 @@ def load_md_trajectories(
 
 
 def autocorrelation(values: np.ndarray, max_lag: int) -> np.ndarray:
-    """Normalised autocorrelation rho_k for k = 0..max_lag (biased estimator)."""
+    """Normalized autocorrelation rho_k for k = 0..max_lag (biased estimator)."""
     x = np.asarray(values, dtype=float)
     x = x[np.isfinite(x)]
     n = len(x)
@@ -739,7 +739,7 @@ def choose_common_block_length(
 
 
 def _site_fractions(trajectory: dict, window: pd.DataFrame) -> dict:
-    """Nearest-site diagnostics of a window (NaN when no frame has been analysed)."""
+    """Nearest-site diagnostics of a window (NaN when no frame has been analyzed)."""
     if "nearest_site" not in window.columns:
         return {}
     sites = window["nearest_site"].dropna().astype(str)

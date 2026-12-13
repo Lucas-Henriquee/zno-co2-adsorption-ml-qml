@@ -394,7 +394,7 @@ def build_pathway_table(
     the geometry flags.
     """
     # Summaries without energy_basis predate the CHE fix (O* summed into the profile,
-    # dE labelled dG, wrong limiting potential) and are not used.
+    # dE labeled dG, wrong limiting potential) and are not used.
     current = [row for row in pathway_rows if "energy_basis" in row]
     legacy = len(pathway_rows) - len(current)
     if legacy:

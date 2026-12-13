@@ -67,8 +67,8 @@ from scripts.visualization.paper_figures import (  # noqa: E402
 ITEMS = ("adsorption_pbe_d3", "neb_pbe_d3", "site_memory", "ibm_hardware", "table_site_memory",
          "table_adsorption", "supp_band_gap", "supp_height_time", "supp_qsvm_sensitivity", "supp_ibm_runs")
 METHODS = {"PBE": "#9e9e9e", "PBE-D3": "#3949ab"}
-# Models in black and greys (line style and marker tell them apart), so that the site
-# colours (blue, orange, green) keep meaning sites in every figure.
+# Models in black and grays (line style and marker tell them apart), so that the site
+# colors (blue, orange, green) keep meaning sites in every figure.
 MODEL_STYLE = {
     "svm_rbf": ("SVM (RBF)", "#000000", "s", "-"),
     "qsvm": ("QSVM (ZZ, standard)", "#616161", "o", "--"),

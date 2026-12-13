@@ -234,7 +234,7 @@ def test_analysis_reads_new_columns_and_ignores_legacy_rows():
     ]
     table = analysis.build_pathway_table(merged, pathway)
     assert table[0]["dG_CO2_to_COOH_ev"] == 0.4
-    # Old summary without pathway_validity: the desorbed CO* is recognised from the flags,
+    # Old summary without pathway_validity: the desorbed CO* is recognized from the flags,
     # so the site gets no U_L (formal value kept) even though pathway_status is ok.
     assert table[0]["pathway_validity"] == "unbound"
     assert math.isnan(table[0]["limiting_potential_v"])

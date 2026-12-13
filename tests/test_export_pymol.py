@@ -78,7 +78,7 @@ def test_files_written_for_ok_sites(run, tmp_path):
     atoms = read(out / "bridge.pdb", format="proteindatabank")
     source = read(run / "dft" / MAT / "bridge" / f"{MAT}_bridge_optimized.xyz")
     assert atoms.get_chemical_symbols() == source.get_chemical_symbols()
-    # Lateral periodic shift only: z unchanged, carbon at the cell centre, CO2 intact.
+    # Lateral periodic shift only: z unchanged, carbon at the cell center, CO2 intact.
     assert atoms.positions[:, 2] == pytest.approx(source.positions[:, 2], abs=1e-3)
     assert atoms.positions[-2, :2] == pytest.approx([3.0, 3.0], abs=1e-3)
     assert atoms.get_distance(-2, -3) == pytest.approx(1.16, abs=1e-3)

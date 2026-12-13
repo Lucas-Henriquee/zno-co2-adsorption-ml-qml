@@ -2,7 +2,7 @@
 
 What this script computes
 -------------------------
-For every requested (material, site) case it takes the DFT-optimised adsorbed
+For every requested (material, site) case it takes the DFT-optimized adsorbed
 structure of the same run, extracts the CO2 molecule (by construction the last
 three atoms, O-C-O), places it alone in a cubic non-periodic box and computes
 its LrTDDFT (Casida) excitation spectrum with GPAW in fd mode at Gamma.
@@ -103,7 +103,7 @@ def is_master() -> bool:
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description=(
-            "LrTDDFT excitation spectrum of the adsorbed CO2 molecule (DFT-optimised geometry), "
+            "LrTDDFT excitation spectrum of the adsorbed CO2 molecule (DFT-optimized geometry), "
             "isolated in a box without the slab. Not the optical response of the ZnO-CO2 system."
         )
     )

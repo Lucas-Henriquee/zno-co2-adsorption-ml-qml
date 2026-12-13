@@ -5,15 +5,15 @@ For every site with ``dft_status`` ok in ``--summary`` it reads
 
 * ``<site>.pdb`` (residue ``SLB`` = slab, ``CO2`` = adsorbate; read by the script) and
   ``<site>.cif``: the relaxed structure translated laterally (a lattice-periodic shift,
-  slab wrapped into the cell) so that the CO2 carbon sits at the cell centre; the
+  slab wrapped into the cell) so that the CO2 carbon sits at the cell center; the
   coordinates are otherwise the saved DFT ones;
 * ``fig01_adsorption_structures.pml``: loads the PDB files and sets one publication view
-  (sticks + spheres, element colours, white background, orthographic, the same tilted
+  (sticks + spheres, element colors, white background, orthographic, the same tilted
   side view for every site); only the exposed surface layer (slab atoms above a z
   threshold computed from each structure and written into the script) and CO2 are shown;
   commented ``ray``/``png`` lines save ``fig01_<site>.png``;
 * ``fig01_<site>.png`` and ``fig01_adsorption_structures.png`` (panels side by side,
-  labelled (a), (b), (c); C-O lengths written beside the bonds), and
+  labeled (a), (b), (c); C-O lengths written beside the bonds), and
   ``fig01_<site>_contact.png`` and ``fig01_adsorption_structures_contact.png`` (the same
   views; instead of the C-O lengths, the shortest CO2-surface contact: a thin dashed line
   from the CO2 atom to the slab atom, minimum image, with its length in A), drawn by the
@@ -22,7 +22,7 @@ For every site with ``dft_status`` ok in ``--summary`` it reads
   - ``pymol``: PyMOL (``pymol-open-source`` as a Python package) run headless, executing
     the same commands as the ``.pml`` (one command list drives both);
   - ``ase``: a ball-and-stick renderer that needs only ASE + matplotlib (same atoms, same
-    orientation, element colours, sticks, C-O lengths or contact line);
+    orientation, element colors, sticks, C-O lengths or contact line);
   - ``auto`` (default): ``pymol`` when ``import pymol`` works, else ``ase``;
   - ``none``: no PNG (structures + script only);
 * ``render_info.json``: the renderer used and the PNG names (``panels`` / ``combined`` for the
@@ -66,7 +66,7 @@ DEFAULT_DPI = 600
 FALLBACK_DEPTH_ANG = 1.0
 RAY_SIZE_PX = (1600, 1600)
 ZOOM_BUFFER_ANG = 1.5
-# RGB of the element colours (Zn grey-violet, O red, C dark grey), as in the draft Fig. 1.
+# RGB of the element colors (Zn gray-violet, O red, C dark gray), as in the draft Fig. 1.
 ELEMENT_COLORS = {
     "Zn": (0.49, 0.50, 0.69),
     "O": (0.80, 0.22, 0.24),
@@ -114,7 +114,7 @@ def check_co2(atoms: Atoms, site: str) -> None:
 
 
 def centred(atoms: Atoms) -> Atoms:
-    """Lattice-periodic lateral shift putting the carbon at the cell centre; CO2 kept whole."""
+    """Lattice-periodic lateral shift putting the carbon at the cell center; CO2 kept whole."""
     atoms = atoms.copy()
     pbc = atoms.get_pbc()
     if not pbc[:2].all():
@@ -449,7 +449,7 @@ def _draw_stick(ax, p, q, zorder):
     n = np.array([-d[1], d[0]]) / length
     if n @ np.array([-0.45, 0.55]) < 0:  # highlight on the lit side, the same for both halves
         n = -n
-    # (half width as a fraction of the radius, offset of the strip centre, grey level)
+    # (half width as a fraction of the radius, offset of the strip center, gray level)
     for fraction, offset, grey in ((1.0, 0.0, 0.50), (0.82, 0.08, 0.66), (0.55, 0.20, 0.80), (0.25, 0.30, 0.93)):
         centre = offset * STICK_RADIUS_ANG * n
         w = fraction * STICK_RADIUS_ANG * n
@@ -516,7 +516,7 @@ def draw_structure(ax, view: dict, centre: np.ndarray, half: np.ndarray, label_s
     for order, (_depth, kind, data) in enumerate(sorted(items, key=lambda item: item[0])):
         if kind == "stick":
             i, mid = data
-            # The stick leaves the sphere at its surface (not at its centre).
+            # The stick leaves the sphere at its surface (not at its center).
             direction = (mid - xyz[i]) / np.linalg.norm(mid - xyz[i])
             # A small overlap at the midpoint hides the joint of the two halves.
             _draw_stick(ax, xyz[i] + 0.92 * radii[i] * direction, mid + 0.03 * direction, zorder=order)
@@ -566,7 +566,7 @@ def render_ase(entries: list[dict], output_dir: Path, tilt_deg: float, dpi: int)
 
 
 def compose_figure(panels: dict[str, Path], output: Path, dpi: int, note: str = LEGEND_NOTES["co"]) -> Path:
-    """Panels side by side, labelled (a), (b), ... below, with an element legend."""
+    """Panels side by side, labeled (a), (b), ... below, with an element legend."""
     from matplotlib.backends.backend_agg import FigureCanvasAgg
     from matplotlib.figure import Figure
     from matplotlib.image import imread
@@ -611,9 +611,9 @@ README_TEXT = """Fig. 1 (3D adsorption structures): files written by scripts.vis
 
 Files
   <site>.pdb / <site>.cif   relaxed DFT structure of each site (lateral periodic shift only:
-                            CO2 carbon at the cell centre); residue SLB = slab, CO2 = adsorbate
+                            CO2 carbon at the cell center); residue SLB = slab, CO2 = adsorbate
   {pml}   PyMOL script: loads the PDB files and sets one view
-                            (sticks + spheres, element colours, white background, orthographic,
+                            (sticks + spheres, element colors, white background, orthographic,
                             same tilted side view for every site, only the exposed surface
                             layer + CO2; the z threshold of each site is written in the script)
   fig01_<site>.png          rendered panel of each site (C-O lengths)

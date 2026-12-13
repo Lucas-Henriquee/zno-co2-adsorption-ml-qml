@@ -57,7 +57,7 @@ methods:
     # dftd3-python). The NEB reads it from dft_summary.csv.
     dispersion: d3bj
 
-  # LrTDDFT spectrum of the CO2 molecule in its adsorbed (DFT-optimised)
+  # LrTDDFT spectrum of the CO2 molecule in its adsorbed (DFT-optimized)
   # geometry, isolated in a non-periodic box WITHOUT the slab (fd mode, Gamma).
   # It is not the optical response of ZnO-CO2; do not compare it with a
   # photocatalyst onset target. All energies are written in eV.

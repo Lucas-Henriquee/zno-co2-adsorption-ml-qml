@@ -373,7 +373,7 @@ def compute_band_gap_safe(calc) -> float:
 
 
 def compute_band_gap_gamma(calc, kpts, txt_file) -> float:
-    """Kohn-Sham gap on a Gamma-centred grid of the same size as the relaxation mesh.
+    """Kohn-Sham gap on a Gamma-centered grid of the same size as the relaxation mesh.
 
     An even Monkhorst-Pack mesh skips Gamma, where the ZnO gap lies, so the gap on
     the relaxation mesh is only an upper bound. A non-self-consistent (fixed-density)

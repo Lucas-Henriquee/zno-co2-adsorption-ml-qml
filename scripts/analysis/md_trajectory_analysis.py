@@ -709,7 +709,7 @@ def analyze_run(
     persistence_frames: int = DEFAULT_DESORPTION_PERSISTENCE_FRAMES,
     site_radius: float = DEFAULT_SITE_RADIUS_ANG,
 ) -> tuple[dict[str, pd.DataFrame], pd.DataFrame]:
-    """Analyse every seed of every site; write md_frame_analysis.csv per site.
+    """Analyze every seed of every site; write md_frame_analysis.csv per site.
 
     Returns ({site: frame table}, summary table). Every configured site
     (``settings["sites"]``, default project_config.ADSORPTION_SITES) appears in

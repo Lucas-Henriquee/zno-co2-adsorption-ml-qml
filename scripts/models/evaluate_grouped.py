@@ -556,7 +556,7 @@ def select_params(spec: ModelSpec, settings: ProtocolSettings, cache: _Cache, y:
                   groups: np.ndarray, train_idx: np.ndarray) -> tuple[dict, float | None]:
     """Choose hyperparameters without looking at the outer test fold.
 
-    Nested tuning maximises the mean inner window-level balanced accuracy; ties
+    Nested tuning maximizes the mean inner window-level balanced accuracy; ties
     go to the earlier grid entry (grids are listed from most to least
     regularised C).
     """

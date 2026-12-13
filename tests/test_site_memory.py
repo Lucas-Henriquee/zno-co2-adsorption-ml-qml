@@ -26,7 +26,7 @@ class ZZKernelTests(unittest.TestCase):
                 self.assertGreater(np.linalg.eigvalsh(K).min(), -1e-10)
                 self.assertTrue(((K >= -1e-12) & (K <= 1 + 1e-12)).all())
 
-    def test_states_are_normalised_and_match_a_hand_built_circuit(self):
+    def test_states_are_normalized_and_match_a_hand_built_circuit(self):
         x = np.array([0.3, 1.1])
         # H on both qubits, phases P(2 x_i), then CX P(2 (pi - x0)(pi - x1)) CX on (0, 1).
         H = np.array([[1, 1], [1, -1]]) / np.sqrt(2)

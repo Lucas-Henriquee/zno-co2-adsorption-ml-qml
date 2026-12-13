@@ -4,7 +4,7 @@ This project studies how long the initial CO₂ adsorption site on ZnO (10-10) r
 
 ## Quick start
 
-Use Python 3.10 or newer to analyse the saved data. GPAW is only needed to rerun the simulations.
+Use Python 3.10 or newer to analyze the saved data. GPAW is only needed to rerun the simulations.
 
 ```bash
 python3 -m venv .venv

@@ -111,7 +111,7 @@ def analyze_runs(
     """Barrier metrics per pair, recomputed from the stored band energies.
 
     The metrics stored in neb_run_summary.json are not used, so runs written with an
-    older barrier definition are re-analysed consistently. Non-converged pairs are
+    older barrier definition are re-analyzed consistently. Non-converged pairs are
     reported and skipped unless requested.
     """
     results = []

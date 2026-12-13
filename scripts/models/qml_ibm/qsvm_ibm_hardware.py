@@ -5,7 +5,7 @@ circuits as the frequency of the all-zero bitstring. On noisy hardware this
 estimate is biased low: even K(x, x), ideally 1, comes out below 1 (decoherence,
 gate and readout errors) and fluctuates with shot noise.
 
-By default (``--kernel-diagonal ideal``, unchanged behaviour) the training
+By default (``--kernel-diagonal ideal``, unchanged behavior) the training
 diagonal is fixed to 1 without running circuits, while every off-diagonal
 training entry and every test entry is a noisy hardware estimate. Training and
 test kernels are therefore not treated identically: the training Gram matrix has
@@ -15,7 +15,7 @@ consistent, at the cost of extra circuits:
 * ``measured``: run the n_train self-fidelity circuits and put the measured
   values on the training diagonal (test entries unchanged).
 * ``measured_normalized``: also run the n_test self-fidelity circuits and apply
-  the same normalisation to train and test, K'(x, y) = K(x, y) / sqrt(K(x, x) K(y, y)),
+  the same normalization to train and test, K'(x, y) = K(x, y) / sqrt(K(x, x) K(y, y)),
   so both use hardware estimates scaled in the same way.
 
 With the small subsamples affordable on hardware (``--max-samples`` 12 by
@@ -94,7 +94,7 @@ FEATURE_SETS = {
 SCALERS = ["none", "standard", "minmax", "minmax_pi", "power", "power_minmax"]
 ENTANGLEMENTS = ["linear", "circular", "full"]
 KERNEL_DIAGONAL_MODES = ["ideal", "measured", "measured_normalized"]
-# Lower bound on measured self-fidelities used for normalisation.
+# Lower bound on measured self-fidelities used for normalization.
 MIN_SELF_FIDELITY = 1e-3
 
 
@@ -141,7 +141,7 @@ def parse_args():
         help=(
             "ideal (default, unchanged): training diagonal fixed to 1, test entries noisy. "
             "measured: measure K(x,x) on hardware for the training diagonal. "
-            "measured_normalized: measure K(x,x) for train and test points and normalise "
+            "measured_normalized: measure K(x,x) for train and test points and normalize "
             "both kernels by sqrt(K(x,x) K(y,y))."
         ),
     )

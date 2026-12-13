@@ -204,7 +204,7 @@ def test_figures_written_with_plotted_data(full):
     assert fig04["main_peak_2_energy_ev"].to_numpy() == pytest.approx(11.0, abs=0.01)
     assert fig04["site_peak_2_energy_ev"].to_numpy() == pytest.approx(11.0, abs=0.01)
     assert fig04["main_peak_2_absorption_au"].max() == pytest.approx(1.0, abs=1e-3)
-    # One common normalisation factor: the global maximum is 1 and the ratio is the raw one.
+    # One common normalization factor: the global maximum is 1 and the ratio is the raw one.
     assert fig04["absorption_au"].max() == pytest.approx(1.0)
     ratio = fig04["absorption_au"] / fig04["intensity_per_ev"]
     assert ratio[fig04["intensity_per_ev"] > 1e-6].std() < 1e-9
@@ -438,7 +438,7 @@ def test_fig04_layout(full):
     assert ax.get_ylabel() == "Normalized absorption (a.u.)"
     texts = [t.get_text() for t in ax.texts]
     assert "UV" in texts and "Vacuum UV" in texts
-    # Each main peak labelled once (not once per site), without site names.
+    # Each main peak labeled once (not once per site), without site names.
     assert sorted(t for t in texts if t.endswith(" eV")) == ["11.00 eV", "9.52 eV"]
     legend = [t.get_text() for t in ax.get_legend().get_texts()]
     assert legend == ["Top metal", "Top oxygen", "Bridge"]

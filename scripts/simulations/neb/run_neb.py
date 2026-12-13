@@ -50,7 +50,7 @@ NEB_SPRING_CONSTANT = 0.1
 SUMMARY_JSON = "neb_run_summary.json"
 FINAL_IMAGES_TRAJ = "neb_final_images.traj"
 PATHS_SUMMARY_CSV = "neb_paths_summary.csv"
-# Written by rank 0 at every phase change, read by run_status while the band is optimised.
+# Written by rank 0 at every phase change, read by run_status while the band is optimized.
 PHASE_JSON = "neb_phase.json"
 
 PHASE_PLAIN = "plain"
@@ -730,7 +730,7 @@ def write_json(path: Path, payload: dict):
 
 
 def write_phase_marker(path: Path, world, info: dict) -> None:
-    """Current optimisation phase of a pair (rank 0), for the live status dashboard."""
+    """Current optimization phase of a pair (rank 0), for the live status dashboard."""
     if world.rank == 0:
         write_json(path, info)
 

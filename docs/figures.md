@@ -17,8 +17,8 @@ methods and the collection step: [analysis](analysis.md).
 | --- | --- | --- | --- |
 | fig01 | `export_pymol` (`structures`) | Relaxed geometries, (a) top metal, (b) top oxygen, (c) bridge, same tilted side view; CO₂ and the exposed surface layer. Two files: `fig01_adsorption_structures.png` (C–O lengths) and `fig01_adsorption_structures_contact.png` (shortest CO₂–surface contact, dashed line with its length in Å) | Site names are starting positions |
 | fig03 | `paper_figures` | (a) E_ads, (b) C height above the topmost surface atom (`c_surface_distance_ang`), (c) Γ gap clean vs adsorbed; `dft_status` ok only | E_ads differences up to ~0.05 eV are not resolved; PBE without dispersion |
-| fig04 | `paper_figures` | Broadened TDDFT spectra (sigma 0.10 eV, `methods.paper_figures.tddft_sigma_ev`), x from 3 eV to the last written transition + 4 sigma; the two main peaks labelled once | Isolated CO₂ in the adsorbed geometries, not the ZnO–CO₂ response |
-| fig05 | `paper_figures` | ΔG at 0 V vs RHE, CO₂ → COOH* → CO* → CO, variant c; invalid sites labelled in the legend | U_L differences up to ~0.1 V are not resolved |
+| fig04 | `paper_figures` | Broadened TDDFT spectra (sigma 0.10 eV, `methods.paper_figures.tddft_sigma_ev`), x from 3 eV to the last written transition + 4 sigma; the two main peaks labeled once | Isolated CO₂ in the adsorbed geometries, not the ZnO–CO₂ response |
+| fig05 | `paper_figures` | ΔG at 0 V vs RHE, CO₂ → COOH* → CO* → CO, variant c; invalid sites labeled in the legend | U_L differences up to ~0.1 V are not resolved |
 | fig06 | `paper_figures` | Shortest CO₂–surface distance (`c_o_min_slab_distance_ang`) vs production time, one line per site | One seed (`methods.paper_figures.md_seed`); state it in the caption |
 | fig07 | `paper_figures` | NEB path top metal → bridge → top oxygen chained, energies relative to the first image | Barriers below 0.03 eV or with an endpoint that is not a minimum are not barriers |
 | table02 | `paper_tables` | Per site: E_ads, shortest C–surface distance (`c_min_slab_distance_ang`), U_L, NEB, MD fractions as mean (per-seed range, n), TDDFT | No rank column |

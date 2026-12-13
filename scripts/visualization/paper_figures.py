@@ -7,9 +7,9 @@ Inputs (RUN = simulation run, A = analysis run):
   shortest C-surface distance of Table 2) and the Gamma gap of the clean and adsorbed slab;
   only rows with ``dft_status`` ok.
 * fig04: ``RUN/tddft_summary.csv`` and ``RUN/tddft/<MAT>/<site>/transitions.csv``: Gaussian
-  broadened spectra of the three sites on one common normalisation, x axis from 3 eV to the
+  broadened spectra of the three sites on one common normalization, x axis from 3 eV to the
   last written transition + 4 sigma; the two main peaks (highest local maxima of the mean
-  curve; the sites coincide within ~0.02 eV) are labelled once for all sites.
+  curve; the sites coincide within ~0.02 eV) are labeled once for all sites.
 * fig05: ``A/science/co2rr/co2rr_corrected_summary.csv`` (one variant, default c); validity
   from ``co2rr_corrections.row_validity``.
 * fig06: ``A/science/md/md_trajectory_analysis_summary.csv`` and
@@ -88,7 +88,7 @@ FIG04_N_PEAKS = 2
 # 300 nm is left out: on a window up to ~30 eV its label overlaps the 400 nm one.
 FIG04_WAVELENGTH_TICKS_NM = (400, 200, 150, 120, 100, 80, 60)
 FIG04_REGIONS = (
-    # (label, lower eV, upper eV or None = window end, colour). The wavelength limits are
+    # (label, lower eV, upper eV or None = window end, color). The wavelength limits are
     # read on the top axis; a longer UV label would spill over the y-axis tick labels.
     ("UV", HC_EV_NM / 400.0, HC_EV_NM / 200.0, "#ede7f6"),
     ("Vacuum UV", HC_EV_NM / 200.0, None, "#eceff1"),
@@ -211,7 +211,7 @@ def plot_fig03(data: pd.DataFrame, material: str):
             bars = ax.bar(x, values, 0.6, color=[site_color(s, i) for i, s in enumerate(sites)])
             annotate_bars(ax, bars, values, "{:+.3f}" if panel == "adsorption_energy" else "{:.2f}")
         if panel == "adsorption_energy":
-            # Symmetric axis around zero: bars may point up (unfavourable) or down (favourable).
+            # Symmetric axis around zero: bars may point up (unfavorable) or down (favorable).
             finite = [abs(v) for v in part["value"] if is_finite(v)]
             limit = max(0.1, 1.2 * max(finite, default=0.0))
             ax.axhline(0.0, color="#444444", linewidth=0.6)

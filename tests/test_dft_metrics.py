@@ -42,7 +42,7 @@ class _GapCalc:
 
 @unittest.skipIf(Atoms is None, "ASE is required")
 class GammaGapTests(unittest.TestCase):
-    def test_even_mesh_uses_gamma_centred_fixed_density(self):
+    def test_even_mesh_uses_gamma_centered_fixed_density(self):
         calc = _GapCalc()
         gap = run_dft.compute_band_gap_gamma(calc, (2, 3, 1), "gap.txt")
         self.assertAlmostEqual(gap, 0.6)

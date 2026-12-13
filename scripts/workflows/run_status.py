@@ -528,7 +528,7 @@ def neb_phase(ctx: Context, material: str, pair: str, steps: int, plain_budget: 
 
     Sources, in order: <pair>/neb_phase.json (written at every phase change), the
     "[neb] Phase" lines of logs/neb.log after the "[neb] Start" line of the pair, and only
-    then the plain step budget (labelled as an estimate). Returns label, phase key, the
+    then the plain step budget (labeled as an estimate). Returns label, phase key, the
     step at which the phase started (None if unknown) and the source.
     """
     marker = load_json(ctx.root / "neb" / material / pair / "neb_phase.json")
@@ -743,7 +743,7 @@ def optimizer_live(ctx: Context, log: Path, optimizer: str, fmax_target: float, 
 def scf_live(path: Path) -> None:
     iterations = lines_starting(path, ("iter:",))
     if not iterations:
-        print("   SCF        " + dim("initialising"))
+        print("   SCF        " + dim("initializing"))
         return
     last = iterations[-1].split()
     magmom = last[-1] if len(last) >= 7 else "—"
