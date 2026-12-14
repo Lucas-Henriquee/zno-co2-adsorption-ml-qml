@@ -274,8 +274,10 @@ def plot_memory(runs: list[dict]):
         ax.set_title(f"{run['temperature']:g} K", fontsize=9.5)
         ax.set_xlabel("Time from the start of the AIMD (fs)")
         ax.set_ylim(0.0, 1.05)
+        # Each panel has its own y tick labels and y label, as in the height-time figure.
+        ax.tick_params(labelleft=True)
+        ax.set_ylabel("Balanced accuracy")
         panel_letter(ax, letter)
-    axes[0][0].set_ylabel("Balanced accuracy")
     handles = [Line2D([], [], color=MODEL_STYLE[m][1], marker=MODEL_STYLE[m][2], linestyle=MODEL_STYLE[m][3],
                       markersize=4.5, label=MODEL_STYLE[m][0]) for m in MEMORY_MODELS]
     handles.append(Line2D([], [], color="#c62828", linestyle="--", label=CHANCE_LABEL.format(n=n_sites)))
