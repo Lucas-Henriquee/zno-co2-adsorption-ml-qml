@@ -25,14 +25,16 @@ def adsorbed_structure():
     return slab + co2
 
 
-def make_results(tmp_path, sites=None):
+def make_results(tmp_path, sites=None, dispersion=None):
     """Fake run directory: dft_summary.csv plus one optimized structure per site."""
     sites = sites or {"bridge": ("ok", "base")}
+    fields = ["material", "site", "dft_status", "dft_profile"] + (["dispersion"] if dispersion else [])
     with (tmp_path / "dft_summary.csv").open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.DictWriter(handle, fieldnames=["material", "site", "dft_status", "dft_profile"])
+        writer = csv.DictWriter(handle, fieldnames=fields)
         writer.writeheader()
         for site, (status, profile) in sites.items():
-            writer.writerow({"material": "ZnO", "site": site, "dft_status": status, "dft_profile": profile})
+            row = {"material": "ZnO", "site": site, "dft_status": status, "dft_profile": profile}
+            writer.writerow({**row, "dispersion": dispersion} if dispersion else row)
             case = tmp_path / "dft" / "ZnO" / site
             case.mkdir(parents=True)
             write(case / f"ZnO_{site}_optimized.xyz", adsorbed_structure())
@@ -334,3 +336,78 @@ def test_entry_points_default_to_one_openmp_thread(module):
                                           capture_output=True, text=True, check=True).stdout.strip()
     assert run_once(env) == "1"
     assert run_once({**env, "OMP_NUM_THREADS": "4"}) == "4"  # an explicit value is kept
+
+
+class ConstantD3:
+    """Stand-in for simple-dftd3: constant energy and a uniform force on every atom."""
+
+    def __new__(cls, method=None, damping=None):
+        from ase.calculators.calculator import Calculator, all_changes
+
+        class _D3(Calculator):
+            implemented_properties = ["energy", "forces"]
+
+            def calculate(self, atoms=None, properties=("energy",), system_changes=all_changes):
+                super().calculate(atoms, properties, system_changes)
+                self.results = {"energy": -0.25, "forces": np.full((len(self.atoms), 3), 0.1)}
+
+        calculator = _D3()
+        calculator.method, calculator.damping = method, damping
+        return calculator
+
+
+@pytest.fixture
+def fake_dftd3(monkeypatch):
+    import types
+
+    package, module = types.ModuleType("dftd3"), types.ModuleType("dftd3.ase")
+    module.DFTD3 = ConstantD3
+    package.ase = module
+    monkeypatch.setitem(sys.modules, "dftd3", package)
+    monkeypatch.setitem(sys.modules, "dftd3.ase", module)
+
+
+def test_d3_row_adds_the_dispersion_to_every_md_force(results, fake_dftd3, monkeypatch):
+    make_results(results, dispersion="d3bj")
+    seen = []
+    original = run_md.run_phase
+
+    def spy(dyn, atoms, *args, **kwargs):
+        # The integrator sees PBE + D3 forces: EMT plus the constant 0.1 eV/Ang of the fake D3.
+        emt = EMT()
+        reference = atoms.copy()
+        reference.calc = emt
+        seen.append(np.allclose(atoms.get_forces(apply_constraint=False),
+                                reference.get_forces(apply_constraint=False) + 0.1))
+        return original(dyn, atoms, *args, **kwargs)
+
+    monkeypatch.setattr(run_md, "run_phase", spy)
+    assert run(["--site", "bridge", "--seeds", "3", *FAST]) == 0
+    assert seen == [True, True]
+    summary = read_rows(results / "md/ZnO/bridge/md_site_summary.csv")[0]
+    assert summary["dispersion"] == "d3bj"
+
+
+def test_pbe_rows_stay_without_dispersion_and_are_recorded(results):
+    make_results(results)
+    assert run(["--site", "bridge", "--seeds", "3", *FAST]) == 0
+    assert read_rows(results / "md/ZnO/bridge/md_site_summary.csv")[0]["dispersion"] == "none"
+
+
+def test_a_seed_recorded_with_another_dispersion_is_not_reused(results):
+    make_results(results)
+    assert run(["--site", "bridge", "--seeds", "3", *FAST]) == 0
+    site_dir = results / "md/ZnO/bridge"
+    settings = run_md.resolve_settings(run_md.parse_args(FAST), {})
+    assert run_md.seed_state(site_dir, 3, {**settings, "dispersion": "none"}, "base")[0] == "complete"
+    assert run_md.seed_state(site_dir, 3, {**settings, "dispersion": "d3bj"}, "base") == (
+        "different", "recorded with different dispersion")
+    # Rows written before the dispersion column existed count as PBE.
+    rows = read_rows(site_dir / "md_site_summary.csv")
+    for row in rows:
+        row.pop("dispersion")
+    with (site_dir / "md_site_summary.csv").open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)
+    assert run_md.seed_state(site_dir, 3, settings, "base")[0] == "complete"

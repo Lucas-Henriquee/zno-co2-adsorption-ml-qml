@@ -3,7 +3,8 @@
 Each site runs one or more independent trajectories (one per seed). Every trajectory
 has an equilibration phase (written separately, never used for descriptors) followed
 by a production phase. The calculator uses the same GPAW profile (smearing, mixer,
-maxiter) that the DFT run used for that site, read from dft_summary.csv.
+maxiter) and dispersion correction (none or d3bj, added to the forces at every step)
+that the DFT run used for that site, read from dft_summary.csv.
 
 Parameters are resolved as: command-line flag > methods.md in the run configuration
 (RESULTS_DIR/config.yaml, written by run_simulations.py, or --config) > defaults below,
@@ -46,6 +47,8 @@ from scripts.simulations.dft.run_dft import (
     adsorption_geometry_metrics,
     apply_bottom_layer_constraint,
     build_calculator,
+    dispersion_name,
+    with_dispersion,
 )
 
 
@@ -308,13 +311,8 @@ def read_dft_row(results_dir: Path, material: str, site: str) -> dict:
     with path.open("r", newline="", encoding="utf-8") as handle:
         for row in csv.DictReader(handle):
             if row.get("material") == material and row.get("site") == site:
-                dispersion = str(row.get("dispersion", "") or "none").strip().lower()
-                if dispersion not in ("none", "nan"):
-                    # The MD calculator is plain PBE; a D3 geometry would start out of equilibrium.
-                    raise RuntimeError(
-                        f"{material} | {site} was relaxed with dispersion {dispersion!r}; "
-                        "the MD supports PBE without dispersion only."
-                    )
+                # The MD uses the dispersion of this row (none or d3bj), so it starts from a
+                # geometry relaxed with the same energy surface it integrates.
                 return row
     raise RuntimeError(f"No row for {material} | {site} in {path}.")
 
@@ -432,6 +430,7 @@ def run_phase(dyn, atoms, steps, log_interval, timestep_fs, seed, phase, top_lay
 
 
 def run_trajectory(input_xyz, out_dir, settings, profile, seed, site, top_layer=None):
+    """One Langevin trajectory; settings["dispersion"] (none or d3bj) is added to the PBE forces."""
     from ase import units
     from ase.io import write
     from ase.io.trajectory import Trajectory
@@ -445,7 +444,7 @@ def run_trajectory(input_xyz, out_dir, settings, profile, seed, site, top_layer=
     rng = make_rng(seed, site, settings["rng_stream"])
     initialize_velocities(atoms, settings["temperature_kelvin"], rng)
 
-    atoms.calc = build_calculator(
+    atoms.calc = with_dispersion(build_calculator(
         ecut=settings["ecut_ev"],
         kpts=settings["kpoints"],
         txt_file=out_dir / "md_gpaw.txt",
@@ -453,7 +452,7 @@ def run_trajectory(input_xyz, out_dir, settings, profile, seed, site, top_layer=
         smearing=float(profile["smearing"]),
         maxiter=int(profile["maxiter"]),
         mixer=profile.get("mixer"),
-    )
+    ), settings.get("dispersion", "none"))
 
     timestep_fs = settings["timestep_fs"]
     # ASE expects friction in inverse ASE time units: 0.01 / units.fs is 0.01 fs^-1 (tau = 100 fs).
@@ -535,6 +534,9 @@ def recorded_setting_differences(row: dict, settings: dict, profile_name: str) -
         differences.append("kpoints")
     if row.get("dft_profile") != profile_name:
         differences.append("dft_profile")
+    # Rows written before the dispersion column existed were plain PBE.
+    if dispersion_name(row.get("dispersion")) != dispersion_name(settings.get("dispersion")):
+        differences.append("dispersion")
     # Rows written before rng_stream existed used the shared stream.
     if (row.get("rng_stream") or LEGACY_RNG_STREAM) != settings["rng_stream"]:
         differences.append("rng_stream")
@@ -590,10 +592,12 @@ def run_site(material: str, site: str, settings: dict, results_dir: Path, overwr
     profile = dft_profile_for(dft_row)
     if not input_xyz.exists():
         raise RuntimeError(f"Missing optimized DFT structure: {input_xyz}. Run DFT first for {material} | {site}.")
+    settings = {**settings, "dispersion": dispersion_name(dft_row.get("dispersion"))}
 
     print0(
         f"[md] {material} | {site}: profile={profile['name']} smearing={profile['smearing']} eV "
-        f"ecut={settings['ecut_ev']} eV kpts={settings['kpoints']} rng_stream={settings['rng_stream']}"
+        f"ecut={settings['ecut_ev']} eV kpts={settings['kpoints']} rng_stream={settings['rng_stream']} "
+        f"dispersion={settings['dispersion']}"
     )
 
     site_dir.mkdir(parents=True, exist_ok=True)
@@ -640,6 +644,7 @@ def run_site(material: str, site: str, settings: dict, results_dir: Path, overwr
                     "production_time_fs": settings["production_steps"] * settings["timestep_fs"],
                     "force_evaluations": force_evaluations_per_trajectory(settings),
                     "rng_stream": settings["rng_stream"],
+                    "dispersion": settings["dispersion"],
                     "omp_num_threads": os.environ.get("OMP_NUM_THREADS", ""),
                     **summarize(production_rows),
                 }
@@ -677,7 +682,7 @@ def run_nve_test(material: str, site: str, settings: dict, results_dir: Path) ->
     for timestep_fs in settings["nve_test_timesteps_fs"]:
         atoms = prepare_atoms(input_xyz)
         initialize_velocities(atoms, settings["temperature_kelvin"], np.random.default_rng(seed))
-        atoms.calc = build_calculator(
+        atoms.calc = with_dispersion(build_calculator(
             ecut=settings["ecut_ev"],
             kpts=settings["kpoints"],
             txt_file=out_dir / f"nve_dt{timestep_fs:g}fs_gpaw.txt",
@@ -685,7 +690,7 @@ def run_nve_test(material: str, site: str, settings: dict, results_dir: Path) ->
             smearing=float(profile["smearing"]),
             maxiter=int(profile["maxiter"]),
             mixer=profile.get("mixer"),
-        )
+        ), dispersion_name(dft_row.get("dispersion")))
         dyn = VelocityVerlet(atoms, timestep=timestep_fs * units.fs)
         times, energies = [], []
 

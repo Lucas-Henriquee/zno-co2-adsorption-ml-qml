@@ -154,16 +154,27 @@ class GuardTests(unittest.TestCase):
             writer.writeheader()
             writer.writerow({"material": "ZnO", "site": "bridge", "dft_profile": "base", "dispersion": dispersion})
 
-    def test_md_refuses_a_dispersion_corrected_site(self):
+    def test_md_accepts_a_dispersion_corrected_site(self):
         with tempfile.TemporaryDirectory() as tmp:
             self.write_summary(Path(tmp), "d3bj")
-            with self.assertRaisesRegex(RuntimeError, "PBE without dispersion only"):
-                run_md.read_dft_row(Path(tmp), "ZnO", "bridge")
+            self.assertEqual(run_md.read_dft_row(Path(tmp), "ZnO", "bridge")["dispersion"], "d3bj")
 
     def test_md_accepts_rows_without_dispersion(self):
         with tempfile.TemporaryDirectory() as tmp:
             self.write_summary(Path(tmp), "none")
             self.assertEqual(run_md.read_dft_row(Path(tmp), "ZnO", "bridge")["site"], "bridge")
+
+
+class MdD3ConfigTests(unittest.TestCase):
+    def test_md_d3_config_differs_from_300k_extra_only_in_name_and_dispersion(self):
+        import yaml
+
+        extra = yaml.safe_load((ROOT / "configs/simulations/zno_md_300k_extra.yaml").read_text())
+        d3 = yaml.safe_load((ROOT / "configs/simulations/zno_md_300k_d3.yaml").read_text())
+        self.assertEqual(d3["methods"]["dft"].pop("dispersion"), "d3bj")
+        for config in (extra, d3):
+            config.pop("project")
+        self.assertEqual(d3, extra)
 
 
 if __name__ == "__main__":

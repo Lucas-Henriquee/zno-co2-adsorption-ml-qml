@@ -146,7 +146,10 @@ gaps and `.gpw` files are those of PBE.
   dispersion are not merged into a run.
 - NEB and `relax_neb_image` read the dispersion of the endpoints from
   `dft_summary.csv` and stop when the two endpoints differ.
-- CO₂RR and MD support PBE without dispersion only and stop on a `d3bj` row.
+- MD reads the dispersion of each site from `dft_summary.csv` and adds it to the
+  forces at every step; `md_site_summary.csv` records it, and a seed recorded with
+  another dispersion is not reused.
+- CO₂RR supports PBE without dispersion only and stops on a `d3bj` row.
 - The lattice constant and the initial geometries are those of the PBE runs.
 
 `configs/simulations/zno_d3_stage1.yaml` (branch `explore/pbe-d3-sites`) equals the
@@ -155,6 +158,14 @@ and DFT:
 
 ```bash
 bin/run_simulations.sh neb --config configs/simulations/zno_d3_stage1.yaml --run-id zno_d3_stage1
+```
+
+`configs/simulations/zno_md_300k_d3.yaml` repeats the 300 K AIMD of
+`zno_md_300k_extra` (seeds 4567, 5678, 6789) with `dispersion: d3bj`, as a sensitivity
+test of the site memory to dispersion:
+
+```bash
+bin/run_simulations.sh md --config configs/simulations/zno_md_300k_d3.yaml --run-id zno_md_300k_d3
 ```
 
 ## Optional: relax a NEB image

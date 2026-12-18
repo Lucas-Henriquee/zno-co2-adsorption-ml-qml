@@ -5,8 +5,9 @@ MPI settings and output root once, then one section per method. `zno_d3_stage1.y
 is the same with `methods.dft.dispersion: d3bj`, for DFT and NEB only (PBE-D3
 exploration). `zno_md_100k.yaml`, `zno_md_100k_extra.yaml` and `zno_md_300k_extra.yaml` are short
 AIMD runs (500 + 500 steps) for the site-memory analysis: 100 K with seeds 1234, 2345,
-3456 and 4567, 5678, 6789, and 300 K with the new seeds 4567, 5678, 6789. Values and resume
-rules: [docs/simulations.md](../../docs/simulations.md).
+3456 and 4567, 5678, 6789, and 300 K with the new seeds 4567, 5678, 6789.
+`zno_md_300k_d3.yaml` repeats `zno_md_300k_extra.yaml` with `dispersion: d3bj` in the
+DFT and the MD. Values and resume rules: [docs/simulations.md](../../docs/simulations.md).
 
 ```bash
 bin/run_simulations.sh all --dry-run
