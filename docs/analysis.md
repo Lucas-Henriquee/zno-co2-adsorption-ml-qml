@@ -126,7 +126,8 @@ also contribute the frame at 1020 fs. When significance persists through the
 observed interval at 100 K, the manuscript reports a lower bound of 1 ps.
 
 - Rows: one per trajectory per window (mean of its frames; default 40 fs windows);
-  features: C height, shortest C–slab and CO₂ O–slab distances (`geometry3`). Site
+  features: C height, shortest C–slab distance and shortest distance
+  between any CO₂ atom and the slab (`geometry3`). Site
   assignment columns are refused as features.
 - Validation: leave one seed out; MinMax to [0, π/2] fitted on the training seeds
   (P(2x) of the ZZ map has period π); the same C (1) for every model, no tuning.

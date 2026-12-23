@@ -18,7 +18,7 @@ analyzed on its own, so no frame of a test trajectory is used in training.
 Features (``--features``): geometry of the CO2 only, never the site assignment columns
 (nearest site, lateral distance to a site, lateral displacement), which would leak the
 label. ``geometry3`` = C height above the top plane, shortest C-slab distance and
-shortest CO2-O-slab distance; ``height`` = the first one.
+shortest distance between any CO2 atom (O, C, O) and the slab; ``height`` = the first one.
 
 Validation. Leave one seed out: the test set holds the trajectories of one seed (one
 per site) and the training set every other seed. Trajectories with the same seed share

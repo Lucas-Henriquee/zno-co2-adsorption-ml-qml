@@ -60,6 +60,19 @@ python -m scripts.visualization.paper_site_memory_figures \
 | `table_site_memory`, `table_adsorption` | Memory time and accuracies per model and temperature; E_ads PBE and PBE-D3 | Use the recorded trajectory limit as a lower bound when all windows are significant |
 | `supp_band_gap`, `supp_height_time`, `supp_qsvm_sensitivity`, `supp_ibm_runs` | Γ gap (PBE); C height against time (mean and seed range); QSVM feature-map sensitivity; every IBM window | Supplementary |
 
+The dispersion comparison at 300 K (same three seeds with PBE and PBE-D3(BJ)) has its own
+script:
+
+```bash
+python -m scripts.visualization.md_dispersion_comparison \
+  --pbe-run results/simulations/zno_md_300k_extra --d3-run results/simulations/zno_md_300k_d3 \
+  --output-dir results/analyses/site_memory/d3_sensitivity_300k
+```
+
+It writes `supp_md_d3` (PNG and PDF), the plotted values and the production means of each
+seed-matched pair. `pbe/` and `d3bj/` in that folder hold the RBF SVM site memory of the
+same three seeds.
+
 "Scaled" is the QSVM whose features are multiplied by λ ≤ 1, chosen from the training
 features only to match the mean off-diagonal value of the RBF kernel as closely as possible (bandwidth; Shaydulin &
 Wild 2022). Figures come as PNG and PDF with a `_data.csv`; `registry.csv` lists every
