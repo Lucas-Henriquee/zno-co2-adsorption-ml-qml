@@ -227,3 +227,17 @@ python -m scripts.analysis.site_memory_ibm --runs results/simulations/zno_md_100
 - Hardware kernels: training diagonal 1, training matrix projected onto the PSD cone,
   test entries as measured. The off-diagonal deviation from the ideal kernel (MAE,
   RMSE, bias) and the reported quantum time are saved.
+
+### RBF kernel width
+
+`scripts/analysis/rbf_gamma_sweep.py` repeats the RBF SVM of a finished site-memory run
+with other values of gamma, on the same windows, splits and labelings:
+
+```bash
+python -m scripts.analysis.rbf_gamma_sweep --memory results/analyses/site_memory/300k_v2 \
+  --output-dir results/analyses/site_memory/rbf_gamma_300k
+```
+
+`scale_x<f>` multiplies gamma = scale by `f`; `zz_linear` and `zz_circular` match the mean
+off-diagonal training entry of the standard ZZ kernel. The sweep is a sensitivity check
+and does not select a model. The saved runs are `rbf_gamma_100k/` and `rbf_gamma_300k/`.
