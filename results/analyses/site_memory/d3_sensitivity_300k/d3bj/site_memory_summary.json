@@ -1,0 +1,60 @@
+{
+  "created_at": "2026-12-23T19:10:55.753752+00:00",
+  "runs": [
+    "results/simulations/zno_md_300k_d3"
+  ],
+  "inputs": [
+    {
+      "path": "results/simulations/zno_md_300k_d3/md/ZnO/top_metal/md_frame_analysis.csv",
+      "sha256": "84346fc2e10aeb199b2769fad577829bd7dcdceb6e60bfb7d0a57f9527c06fc6"
+    },
+    {
+      "path": "results/simulations/zno_md_300k_d3/md/ZnO/top_oxygen/md_frame_analysis.csv",
+      "sha256": "67ce3a106957e65b3da9245b759a8966e2dc1b1fd5635948c05e778d8ce9d67c"
+    },
+    {
+      "path": "results/simulations/zno_md_300k_d3/md/ZnO/bridge/md_frame_analysis.csv",
+      "sha256": "a0cbd24b2f584cac54d5952b3d342896d911fb8f7cf3a52954f1cf4452e33df0"
+    }
+  ],
+  "md_settings": {
+    "temperature_kelvin": 300.0,
+    "timestep_fs": 1.0,
+    "log_interval": 20.0,
+    "equilibration_steps": 500.0
+  },
+  "material": "ZnO",
+  "sites": [
+    "top_metal",
+    "top_oxygen",
+    "bridge"
+  ],
+  "seeds": [
+    4567,
+    5678,
+    6789
+  ],
+  "seeds_left_out": [],
+  "features": [
+    "c_height_top_plane_ang",
+    "c_min_slab_distance_ang",
+    "c_o_min_slab_distance_ang"
+  ],
+  "window_fs": 40.0,
+  "t_max_fs": 1040.0,
+  "models": [
+    "svm_rbf"
+  ],
+  "c": 1.0,
+  "preprocessing": "MinMax to [0, pi/2] fitted on the training seeds of each split (same for every model)",
+  "validation": "leave one seed out; one row per trajectory per window",
+  "permutation": "site labels permuted within each seed; whole evaluation rerun",
+  "qsvm_kernel": null,
+  "alpha": 0.05,
+  "chance_level": 0.3333333333333333,
+  "memory_time_fs": {
+    "svm_rbf": 120.0
+  },
+  "memory_time_definition": "end of the last window of the run of consecutive windows from t = 0 with p <= alpha",
+  "note": "t = 0 is the DFT geometry of each site, so the first windows are identifiable by construction."
+}
